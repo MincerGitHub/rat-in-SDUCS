@@ -158,5 +158,3 @@ func box(parent: Node3D, object_name: String, size: Vector3, pos: Vector3, color
 	collision.shape = collider
 	body.add_child(collision)
 	return body
-
-

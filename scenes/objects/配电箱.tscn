@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://dbm1isqkvsb7p"]
-
-[ext_resource type="PackedScene" uid="uid://cl1e5m5sq7xec" path="res://assets/models/配电箱-纹理-100/配电箱-纹理-100.glb" id="1_6gl0j"]
-
-[node name="配电箱" type="Node3D" unique_id=1415500742]
-
-[node name="配电箱-纹理-100" parent="." unique_id=617338409 instance=ExtResource("1_6gl0j")]

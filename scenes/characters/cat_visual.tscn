@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://4ug6cjd84asb"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j1p1q"]
 albedo_color = Color(0.65882355, 0.45490196, 0.2627451, 1)
@@ -14,19 +14,11 @@ albedo_color = Color(0.7294118, 0.54509807, 0.3529412, 1)
 material = SubResource("StandardMaterial3D_u8tsu")
 size = Vector3(0.32, 0.29, 0.3)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1i4mm"]
-albedo_color = Color(0.65882355, 0.45490196, 0.2627451, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xf52w"]
+albedo_color = Color(0.5254902, 0.37254903, 0.23529412, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_cgfaj"]
-material = SubResource("StandardMaterial3D_1i4mm")
-size = Vector3(0.09, 0.16, 0.09)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jnpa2"]
-albedo_color = Color(0.65882355, 0.45490196, 0.2627451, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_ky8jt"]
-material = SubResource("StandardMaterial3D_jnpa2")
-size = Vector3(0.09, 0.16, 0.09)
+[sub_resource type="PrismMesh" id="PrismMesh_0xrp2"]
+material = SubResource("StandardMaterial3D_xf52w")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kjxpd"]
 albedo_color = Color(0.65882355, 0.45490196, 0.2627451, 1)
@@ -34,6 +26,27 @@ albedo_color = Color(0.65882355, 0.45490196, 0.2627451, 1)
 [sub_resource type="BoxMesh" id="BoxMesh_xfohx"]
 material = SubResource("StandardMaterial3D_kjxpd")
 size = Vector3(0.08, 0.08, 0.48)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n2d4j"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7lerr"]
+lightmap_size_hint = Vector2i(14, 21)
+material = SubResource("StandardMaterial3D_n2d4j")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a5xcm"]
+albedo_color = Color(1.7419825, 1.7419825, 1.7419825, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1i4mm"]
+lightmap_size_hint = Vector2i(14, 21)
+material = SubResource("StandardMaterial3D_a5xcm")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2c1ij"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u8tsu"]
+lightmap_size_hint = Vector2i(14, 21)
+material = SubResource("StandardMaterial3D_2c1ij")
 
 [node name="CatVisual" type="Node3D" unique_id=685060279]
 
@@ -45,14 +58,32 @@ mesh = SubResource("BoxMesh_2c1ij")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, -0.34)
 mesh = SubResource("BoxMesh_vth1f")
 
-[node name="LeftEar" type="MeshInstance3D" parent="." unique_id=665566335]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.61, -0.34)
-mesh = SubResource("BoxMesh_cgfaj")
-
 [node name="RightEar" type="MeshInstance3D" parent="." unique_id=694748084]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.61, -0.34)
-mesh = SubResource("BoxMesh_ky8jt")
+transform = Transform3D(0.114141546, 0, 0, 0, 0.08317954, 0, 0, 0, 0.041563682, 0.09558795, 0.5709155, -0.4212864)
+mesh = SubResource("PrismMesh_0xrp2")
+
+[node name="LeftEar" type="MeshInstance3D" parent="." unique_id=544032827]
+transform = Transform3D(0.114141546, 0, 0, 0, 0.08317954, 0, 0, 0, 0.041563682, -0.096702, 0.5709155, -0.4212864)
+mesh = SubResource("PrismMesh_0xrp2")
 
 [node name="Tail" type="MeshInstance3D" parent="." unique_id=1806730765]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0.43)
+transform = Transform3D(1, 0, 0, 0, 0.9419818, 0.33566403, 0, -0.33566403, 0.9419818, 0, 0.4296091, 0.43)
 mesh = SubResource("BoxMesh_xfohx")
+
+[node name="RightEye" type="MeshInstance3D" parent="." unique_id=2112873503]
+transform = Transform3D(0.07219831, 0, 0, 0, 0.07219831, 0, 0, 0, 0.07219831, 0.071368635, 0.4108061, -0.4633733)
+mesh = SubResource("BoxMesh_7lerr")
+
+[node name="RightHighlight" type="MeshInstance3D" parent="RightEye" unique_id=1569563709]
+transform = Transform3D(0.41521907, 0, 0, 0, 0.41521907, 0, 0, 0, 0.99999994, 0.2657858, 0.2848401, -0.08825731)
+mesh = SubResource("BoxMesh_1i4mm")
+skeleton = NodePath("../..")
+
+[node name="LeftEye" type="MeshInstance3D" parent="." unique_id=421565787]
+transform = Transform3D(0.07219831, 0, 0, 0, 0.07219831, 0, 0, 0, 0.07219831, -0.068573475, 0.41231087, -0.46318978)
+mesh = SubResource("BoxMesh_u8tsu")
+
+[node name="LeftHighlight" type="MeshInstance3D" parent="LeftEye" unique_id=1546892316]
+transform = Transform3D(0.41521907, 0, 0, 0, 0.41521907, 0, 0, 0, 0.99999994, 0.26216835, 0.26399755, -0.07447243)
+mesh = SubResource("BoxMesh_1i4mm")
+skeleton = NodePath("../..")
