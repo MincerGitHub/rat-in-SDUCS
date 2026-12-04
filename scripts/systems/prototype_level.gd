@@ -1,23 +1,37 @@
 extends Node3D
 
-# 关卡交互、目标和胜负管理。
+const HOME_SCENE_PATH := "res://scenes/levels/cat_home.tscn"
+
 var cat: CharacterBody3D
 var objectives := {}
-var completed := {}
+var game_state: Node
 var current_target := ""
 var hold_time := 0.0
 var chew_noise_timer := 0.0
-var exit_position := Vector3(-14, 0, 0)
 var status_label: Label
 var prompt_label: Label
 var result_label: Label
 var finished := false
 var hiding_entrance := Vector3(-12, 0, 6.4)
 var hiding_inside := Vector3(-12, 0, 7.4)
+var spawn_positions := [Vector3(-14, 0.1, 0), Vector3(-4, 0.1, -8), Vector3(4, 0.1, 8), Vector3(12, 0.1, 0)]
+var spawn_colors := [Color("#3b82f6"), Color("#ef4444"), Color("#22c55e"), Color("#eab308")]
+var return_pads: Array[StaticBody3D] = []
 
 func _ready() -> void:
+	game_state = get_node("/root/GameState")
 	cat = $Cat
-	build_objectives()
+	var spawn_index: int = game_state.selected_spawn
+	if spawn_index >= 0:
+		cat.global_position = spawn_positions[spawn_index]
+	for key in ["cable", "mouse", "bell"]:
+		objectives[key] = $Objectives.get_node(key)
+		if game_state.completed.has(key):
+			objectives[key].visible = false
+			objectives[key].collision_layer = 0
+	$Objectives/Exit.visible = false
+	$Objectives/Exit.collision_layer = 0
+	build_return_pads()
 	build_ui()
 	cat.interact_pressed.connect(interact)
 	cat.noise_made.connect(func(location: Vector3, radius: float):
@@ -25,12 +39,28 @@ func _ready() -> void:
 		play_sound(preload("res://assets/audio/footstep_stone.ogg"), location, -22.0 if radius < 2 else -12.0)
 	)
 	$Teacher.caught.connect(func(): end_game(false))
+	update_status()
 
-
-func build_objectives() -> void:
-	for key in ["cable", "mouse", "bell"]:
-		objectives[key] = $Objectives.get_node(key)
-	exit_position = $Objectives/Exit.global_position
+func build_return_pads() -> void:
+	for index in game_state.active_spawns:
+		var pad := StaticBody3D.new()
+		pad.name = "ReturnPad_%d" % index
+		pad.position = spawn_positions[index] + Vector3(0, -0.02, 1.4)
+		add_child(pad)
+		var mesh := MeshInstance3D.new()
+		var box_mesh := BoxMesh.new()
+		box_mesh.size = Vector3(1.5, 0.05, 1.5)
+		var material := StandardMaterial3D.new()
+		material.albedo_color = spawn_colors[index]
+		box_mesh.material = material
+		mesh.mesh = box_mesh
+		pad.add_child(mesh)
+		var label := Label3D.new()
+		label.text = "站上色块返回猫窝"
+		label.position.y = 0.8
+		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		pad.add_child(label)
+		return_pads.append(pad)
 
 func build_ui() -> void:
 	var layer := CanvasLayer.new()
@@ -45,18 +75,17 @@ func build_ui() -> void:
 	result_label = Label.new()
 	result_label.position = Vector2(20, 175)
 	layer.add_child(result_label)
-	update_status()
 
 func update_status() -> void:
-	status_label.text = "目标：\n%s 啃断电线  %s 偷走鼠标  %s 触发铃声\nWASD 移动 | Shift 潜行 | 空格 跳跃 | E 互动 | 鼠标旋转视角" % ["[完成]" if completed.has("cable") else "[ ]", "[完成]" if completed.has("mouse") else "[ ]", "[完成]" if completed.has("bell") else "[ ]"]
-
-func _unhandled_input(event: InputEvent) -> void:
-	if finished and event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_R:
-		get_tree().reload_current_scene()
+	status_label.text = "任务：%s 啃断电线  %s 偷走鼠标  %s 触发铃声\nWASD 移动 | Shift 潜行 | 空格跳跃 | E互动 | 站到色块回猫窝" % ["[完成]" if game_state.completed.has("cable") else "[ ]", "[完成]" if game_state.completed.has("mouse") else "[ ]", "[完成]" if game_state.completed.has("bell") else "[ ]"]
 
 func _process(delta: float) -> void:
 	if finished:
 		return
+	for pad in return_pads:
+		if Vector2(cat.global_position.x - pad.global_position.x, cat.global_position.z - pad.global_position.z).length() < 1.0:
+			return_home("色块返回")
+			return
 	if cat.hiding:
 		current_target = "hiding"
 		prompt_label.text = "躲藏中：按 E 离开柜子"
@@ -64,7 +93,7 @@ func _process(delta: float) -> void:
 	current_target = ""
 	var closest := 1.6
 	for key in objectives:
-		if completed.has(key):
+		if game_state.completed.has(key):
 			continue
 		var p: Vector3 = objectives[key].global_position
 		var distance := Vector2(p.x - cat.global_position.x, p.z - cat.global_position.z).length()
@@ -91,9 +120,8 @@ func _process(delta: float) -> void:
 			"mouse": prompt_label.text = "按 E 偷走鼠标"
 			"bell": prompt_label.text = "按 E 触发铃声"
 			"hiding": prompt_label.text = "按 E 躲进柜子"
-			_:
-				prompt_label.text = "完成全部目标后返回绿色出口"
-	if completed.size() == 3 and Vector2(cat.global_position.x - exit_position.x, cat.global_position.z - exit_position.z).length() < 1.0:
+			_: prompt_label.text = "完成三个任务即获胜，可随时返回猫窝"
+	if game_state.completed.size() == 3:
 		end_game(true)
 
 func interact() -> void:
@@ -101,21 +129,20 @@ func interact() -> void:
 		cat.hiding = not cat.hiding
 		cat.global_position = hiding_inside if cat.hiding else hiding_entrance
 		cat.velocity = Vector3.ZERO
-		return
-	if current_target in ["mouse", "bell"]:
+	elif current_target in ["mouse", "bell"]:
 		complete_objective(current_target)
 
 func complete_objective(key: String) -> void:
-	if completed.has(key):
+	if game_state.completed.has(key):
 		return
-	completed[key] = true
+	game_state.complete_objective(key)
 	var object: Node3D = objectives[key]
 	emit_noise(object.global_position, 9.0 if key == "bell" else 5.0)
 	var sound: AudioStream = preload("res://assets/audio/bell.wav") if key == "bell" else (preload("res://assets/audio/chew.wav") if key == "cable" else preload("res://assets/audio/pickup.wav"))
 	play_sound(sound, object.global_position)
 	object.visible = false
 	object.collision_layer = 0
-	var trace := box(get_node("Objectives"), "Trace", Vector3(0.4, 0.06, 0.4), Vector3(object.position.x, 0.05, object.position.z), Color.ORANGE_RED)
+	var trace := box($Objectives, "Trace", Vector3(0.4, 0.06, 0.4), Vector3(object.position.x, 0.05, object.position.z), Color.ORANGE_RED)
 	trace.collision_layer = 0
 	trace.add_to_group("traces")
 	update_status()
@@ -133,11 +160,28 @@ func emit_noise(location: Vector3, radius: float) -> void:
 	$Teacher.hear(location, radius)
 
 func end_game(won: bool) -> void:
+	if finished:
+		return
 	finished = true
 	cat.controls_enabled = false
 	$Teacher.set_physics_process(false)
-	result_label.text = "成功！按 R 重新开始" if won else "被教师抓住！按 R 重新开始"
-	prompt_label.text = ""
+	if won:
+		game_state.finish_match("完成任务")
+		result_label.text = "三个任务全部完成！"
+		prompt_label.text = ""
+	else:
+		game_state.finish_match("被教师抓住")
+		result_label.text = "被教师抓住！返回猫窝"
+		prompt_label.text = ""
+		await get_tree().create_timer(1.0).timeout
+		return_home("失败返回")
+
+func return_home(reason: String) -> void:
+	game_state.leave_classroom()
+	var home: Node = load(HOME_SCENE_PATH).instantiate()
+	get_tree().root.add_child(home)
+	get_tree().current_scene = home
+	queue_free()
 
 func box(parent: Node3D, object_name: String, size: Vector3, pos: Vector3, color: Color) -> StaticBody3D:
 	var body := StaticBody3D.new()

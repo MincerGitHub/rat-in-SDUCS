@@ -91,9 +91,24 @@
 - 胜负条件改为只检查三个任务是否全部完成。`prototype_objectives.tscn` 中的 `Exit` 不再参与胜利判定，教师抓捕仍然判定失败；失败后返回猫窝。
 - 在 `scenes/levels/classroom.tscn` 增加 `Spawn_A`、`Spawn_B`、`Spawn_C`、`Spawn_D` 四个 `Marker3D` 出生点。出生点保留在 classroom 场景，后续美术可以直接调整位置。
 - 新建 `scenes/levels/cat_home.tscn`，作为主场景。猫窝包含出发地毯和四个色块：站到出发地毯并按 E 开始一局；每局从四个出生点中随机启用两个色块。
-- 新建 `scenes/levels/classroom_game.tscn` 与 `scripts/systems/classroom_game.gd`，负责实例化 classroom、猫、教师、目标和原型几何。猫在选中色块对应的出生点出现，按 R 可以随时回猫窝，失败也会返回猫窝；任务完成状态存放在 `GameState` 中，往返期间保留。
+- 猫窝传送入口直接加载现有 `scenes/levels/prototype.tscn`，不再依赖独立课堂包装场景。
 - 新建 `scripts/systems/game_state.gd` 并注册为 Autoload `GameState`，管理本局启用出生点、当前出生点、任务完成状态和返回原因。
 - 已将 `project.godot` 主场景改为 `res://scenes/levels/cat_home.tscn`。通过 Godot AI 运行核对：主场景先进入猫窝，地毯进入对局，运行时显示随机出生点，R 可返回猫窝；脚本无新增编译错误。
 - 出发地毯与启用色块采用“站上即传送”交互，保留 E 作为兼容交互键；主场景启动时猫位于猫窝中心，避免自动触发地毯。
 
 目前该步骤仍在开发：classroom 自身地面尺度与原型关卡几何重叠，出生点可达性、色块往返和失败返回尚未完成最终验证；上面的运行记录为阶段性观察。
+
+## 第十四步：猫窝场景转为可编辑节点
+
+- 将猫窝地面、四面墙、出发地毯、四个色块、猫出生点、猫实例和灯光直接保存到 `scenes/levels/cat_home.tscn`。这些节点现在能在 Godot 场景树中查看和调整。
+- 精简 `scripts/systems/cat_home.gd`：脚本从场景路径获取地毯、色块和猫，只负责显示状态、随机出生点颜色和切换场景，不再运行时创建猫窝几何体。
+- Godot AI 已核对场景层级与运行画面；猫窝房间和出发地毯正常显示。
+
+- 按项目结构调整要求，移除废弃的课堂包装脚本；猫窝仅使用现有 prototype.tscn 作为对局场景。
+
+
+## 第十五步：猫窝与 prototype 对局往返
+
+- 将 `prototype.tscn` 作为猫窝色块进入的实际对局场景。`prototype_level.gd` 从 `GameState` 读取被选中的出生点，任务状态也保存到 `GameState`，返回猫窝再选择其他色块后继续当前任务。
+- 每局从四个出生点中随机启用两个。对局中在当前启用出生点旁站上对应色块可返回猫窝；教师抓捕失败后自动回猫窝；三个任务全部完成即胜利，不再依赖出口位置。
+- 通过 Godot AI 核对主场景启动、随机启用两个出生点以及脚本加载无启动错误。远程运行时跨场景传送检查未完成，后续需在游戏窗口进一步核对完整往返。
