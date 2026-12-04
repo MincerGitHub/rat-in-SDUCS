@@ -15,13 +15,14 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="rat in SDUCS"
-run/main_scene="res://scenes/levels/prototype.tscn"
+run/main_scene="res://scenes/levels/cat_home.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.png"
 
 [autoload]
 
 _mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
+GameState="*res://scripts/systems/game_state.gd"
 
 [editor]
 

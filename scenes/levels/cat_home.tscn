@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://rs1ym8xa2mun"]
+
+[ext_resource type="Script" uid="uid://b6i448l7tv2et" path="res://scripts/systems/cat_home.gd" id="1_gwqy3"]
+
+[node name="CatHome" type="Node3D" unique_id=445138936]
+script = ExtResource("1_gwqy3")

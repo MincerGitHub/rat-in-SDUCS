@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://daorwa8pxkn07"]
+
+[ext_resource type="Script" uid="uid://0wmirputtuaa" path="res://scripts/systems/classroom_game.gd" id="1_l00kb"]
+
+[node name="ClassroomGame" type="Node3D" unique_id=1521675567]
+script = ExtResource("1_l00kb")

@@ -44,3 +44,15 @@ transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, -5, 3, 24)
 
 [node name="配电箱" parent="." unique_id=1415500742 instance=ExtResource("3_pfwq2")]
 transform = Transform3D(-9.999999, 0.0010182586, -0.0052524805, 0.0010409809, 9.999907, -0.043303426, 0.0052479506, -0.043303967, -9.999907, 7.683588, 6.649173, 32.311535)
+
+[node name="Spawn_A" type="Marker3D" parent="." unique_id=1664721197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.2, -6)
+
+[node name="Spawn_B" type="Marker3D" parent="." unique_id=1723680558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.2, -6)
+
+[node name="Spawn_C" type="Marker3D" parent="." unique_id=244556545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.2, 6)
+
+[node name="Spawn_D" type="Marker3D" parent="." unique_id=762846041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.2, 6)

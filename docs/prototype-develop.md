@@ -85,3 +85,15 @@
 - 目标、声音和痕迹状态集中在关卡脚本，适合原型核对；正式版本应拆成可复用的目标、声音和关卡组件。
 - 当前验证用 MCP 直接设置位置来覆盖部分状态；实际自由游玩路径已验证入口到鼠标、实验室和厕所门洞可达，最终美术替换后需重新核对尺度。
 
+
+## 第十三步：猫窝与出生点交通中枢
+
+- 胜负条件改为只检查三个任务是否全部完成。`prototype_objectives.tscn` 中的 `Exit` 不再参与胜利判定，教师抓捕仍然判定失败；失败后返回猫窝。
+- 在 `scenes/levels/classroom.tscn` 增加 `Spawn_A`、`Spawn_B`、`Spawn_C`、`Spawn_D` 四个 `Marker3D` 出生点。出生点保留在 classroom 场景，后续美术可以直接调整位置。
+- 新建 `scenes/levels/cat_home.tscn`，作为主场景。猫窝包含出发地毯和四个色块：站到出发地毯并按 E 开始一局；每局从四个出生点中随机启用两个色块。
+- 新建 `scenes/levels/classroom_game.tscn` 与 `scripts/systems/classroom_game.gd`，负责实例化 classroom、猫、教师、目标和原型几何。猫在选中色块对应的出生点出现，按 R 可以随时回猫窝，失败也会返回猫窝；任务完成状态存放在 `GameState` 中，往返期间保留。
+- 新建 `scripts/systems/game_state.gd` 并注册为 Autoload `GameState`，管理本局启用出生点、当前出生点、任务完成状态和返回原因。
+- 已将 `project.godot` 主场景改为 `res://scenes/levels/cat_home.tscn`。通过 Godot AI 运行核对：主场景先进入猫窝，地毯进入对局，运行时显示随机出生点，R 可返回猫窝；脚本无新增编译错误。
+- 出发地毯与启用色块采用“站上即传送”交互，保留 E 作为兼容交互键；主场景启动时猫位于猫窝中心，避免自动触发地毯。
+
+目前该步骤仍在开发：classroom 自身地面尺度与原型关卡几何重叠，出生点可达性、色块往返和失败返回尚未完成最终验证；上面的运行记录为阶段性观察。

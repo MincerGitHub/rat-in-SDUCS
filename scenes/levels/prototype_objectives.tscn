@@ -96,6 +96,8 @@ text = "触发铃声"
 
 [node name="Exit" type="StaticBody3D" parent="." unique_id=1330197693]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 0)
+visible = false
+collision_layer = 0
 
 [node name="_MeshInstance3D_24" type="MeshInstance3D" parent="Exit" unique_id=366124248]
 mesh = SubResource("BoxMesh_sfpqe")
