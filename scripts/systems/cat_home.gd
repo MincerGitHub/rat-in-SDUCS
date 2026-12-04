@@ -5,7 +5,7 @@ var cat: CharacterBody3D
 var start_rug: StaticBody3D
 var pads: Array[StaticBody3D] = []
 var pad_colors := [Color("#3b82f6"), Color("#ef4444"), Color("#22c55e"), Color("#eab308")]
-var pad_names := ["蓝色 A", "红色 B", "绿色 C", "黄色 D"]
+var pad_names := ["蓝色 A · 西端走廊", "红色 B · 西侧走廊", "绿色 C · 中段走廊", "黄色 D · 中央大厅"]
 var busy := false
 var status_label: Label
 var game_state: Node

@@ -14,6 +14,10 @@ var cat: CharacterBody3D
 @export var wait_at_destination: float = 2.5
 @export var path_rebuild_interval: float = 0.5
 
+const NAV_ORIGIN := Vector2(-76, -32)
+const NAV_SIZE := Vector2i(304, 128)
+const NAV_STEP := 0.5
+
 var grid := AStarGrid2D.new()
 var points: Array[Vector3] = [Vector3(-12, 0, 0), Vector3(-4, 0, 0), Vector3(4, 0, 0), Vector3(12, 0, 0)]
 var patrol_index := 0
@@ -48,7 +52,7 @@ func _ready() -> void:
 	destination = points[0]
 
 func build_navigation() -> void:
-	grid.region = Rect2i(0, 0, 64, 48)
+	grid.region = Rect2i(Vector2i.ZERO, NAV_SIZE)
 	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	grid.update()
 	var shape := BoxShape3D.new()
@@ -56,18 +60,19 @@ func build_navigation() -> void:
 	var query := PhysicsShapeQueryParameters3D.new()
 	query.shape = shape
 	query.collision_mask = 1
-	for x in range(64):
-		for z in range(48):
+	for x in range(NAV_SIZE.x):
+		for z in range(NAV_SIZE.y):
 			var pos := world_from_cell(Vector2i(x, z))
 			query.transform = Transform3D(Basis.IDENTITY, Vector3(pos.x, 0.85, pos.z))
-			if not get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty():
+			var floor_ray := PhysicsRayQueryParameters3D.create(pos + Vector3.UP * 0.3, pos - Vector3.UP * 0.5, 1)
+			if get_world_3d().direct_space_state.intersect_ray(floor_ray).is_empty() or not get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty():
 				grid.set_point_solid(Vector2i(x, z))
 
 func world_from_cell(cell: Vector2i) -> Vector3:
-	return Vector3(-16.0 + (cell.x + 0.5) * 0.5, 0, -12.0 + (cell.y + 0.5) * 0.5)
+	return Vector3(NAV_ORIGIN.x + (cell.x + 0.5) * NAV_STEP, 0, NAV_ORIGIN.y + (cell.y + 0.5) * NAV_STEP)
 
 func cell_from_world(pos: Vector3) -> Vector2i:
-	return Vector2i(clampi(int((pos.x + 16) / 0.5), 0, 63), clampi(int((pos.z + 12) / 0.5), 0, 47))
+	return Vector2i(clampi(int((pos.x - NAV_ORIGIN.x) / NAV_STEP), 0, NAV_SIZE.x - 1), clampi(int((pos.z - NAV_ORIGIN.y) / NAV_STEP), 0, NAV_SIZE.y - 1))
 
 func find_open_cell(cell: Vector2i) -> Vector2i:
 	if not grid.is_point_solid(cell):
@@ -149,7 +154,7 @@ func _physics_process(delta: float) -> void:
 			var end_cell := find_open_cell(cell_from_world(destination))
 			path.assign(grid.get_id_path(start_cell, end_cell))
 			path_timer = path_rebuild_interval
-		var next := destination
+		var next := global_position if path.is_empty() else destination
 		if path.size() > 1:
 			next = world_from_cell(path[1])
 		var dir := Vector3(next.x - global_position.x, 0, next.z - global_position.z).normalized()

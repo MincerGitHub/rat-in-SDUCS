@@ -1,7 +1,6 @@
 extends Node3D
 
 const HOME_SCENE_PATH := "res://scenes/levels/cat_home.tscn"
-const CLASSROOM_SCENE := preload("res://scenes/levels/classroom.tscn")
 const CAT_SCENE := preload("res://scenes/characters/cat.tscn")
 const TEACHER_SCENE := preload("res://scenes/characters/teacher.tscn")
 const OBJECTIVES_SCENE := preload("res://scenes/levels/prototype_objectives.tscn")
@@ -23,21 +22,24 @@ var spawn_index := 0
 var spawn_nodes := ["Spawn_A", "Spawn_B", "Spawn_C", "Spawn_D"]
 var spawn_colors := [Color("#3b82f6"), Color("#ef4444"), Color("#22c55e"), Color("#eab308")]
 var objectives_map := {}
-var hiding_entrance := Vector3(-12, 0, 6.4)
-var hiding_inside := Vector3(-12, 0, 7.4)
-var pad_positions := [Vector3(-6, 0.08, 12), Vector3(6, 0.08, 12), Vector3(-6, 0.08, 16), Vector3(6, 0.08, 16)]
+var hiding_entrance := Vector3.ZERO
+var hiding_inside := Vector3.ZERO
 var pad_colors := [Color("#3b82f6"), Color("#ef4444"), Color("#22c55e"), Color("#eab308")]
-var pad_names := ["蓝色 A", "红色 B", "绿色 C", "黄色 D"]
+var pad_names := ["蓝色 A · 西端走廊", "红色 B · 西侧走廊", "绿色 C · 中段走廊", "黄色 D · 中央大厅"]
 var pads: Array[StaticBody3D] = []
 var game_state: Node
 
 func _ready() -> void:
 	game_state = get_node("/root/GameState")
+	if not game_state.match_active:
+		game_state.begin_match()
 	spawn_index = int(get_meta("spawn_index", game_state.selected_spawn if game_state.selected_spawn >= 0 else game_state.active_spawns[0]))
-	classroom = CLASSROOM_SCENE.instantiate()
-	classroom.name = "Classroom"
+	classroom = GEOMETRY_SCENE.instantiate()
+	classroom.name = "LevelGeometry"
 	classroom.position = Vector3.ZERO
 	add_child(classroom)
+	hiding_entrance = classroom.get_node("HideEntrance").position
+	hiding_inside = classroom.get_node("HideInside").position
 	var spawn: Marker3D = classroom.get_node(spawn_nodes[spawn_index])
 	cat = CAT_SCENE.instantiate()
 	cat.name = "Cat"
@@ -45,11 +47,9 @@ func _ready() -> void:
 	add_child(cat)
 	teacher = TEACHER_SCENE.instantiate()
 	teacher.name = "Teacher"
-	teacher.position = Vector3(6, 0.1, 0)
+	teacher.position = classroom.get_node("TeacherSpawn").position
+	teacher.points.assign([Vector3(-62, 0, 0), Vector3(-32, 0, 0), Vector3(-5, 0, 0), Vector3(3, 0, 10)])
 	add_child(teacher)
-	var geometry := GEOMETRY_SCENE.instantiate()
-	geometry.name = "LevelGeometry"
-	add_child(geometry)
 	build_return_pads()
 	objectives = OBJECTIVES_SCENE.instantiate()
 	objectives.name = "Objectives"
@@ -72,7 +72,7 @@ func build_return_pads() -> void:
 		var marker: Marker3D = classroom.get_node(spawn_nodes[i])
 		var pad := StaticBody3D.new()
 		pad.name = "ReturnPad_%d" % i
-		pad.position = marker.position + Vector3(0, -0.14, 1.8)
+		pad.position = marker.position + (Vector3(1.8, -0.08, 0) if i == 0 else Vector3(0, -0.08, 1.8))
 		add_child(pad)
 		var visual := MeshInstance3D.new()
 		var mesh := BoxMesh.new()
@@ -84,7 +84,7 @@ func build_return_pads() -> void:
 		pad.add_child(visual)
 		pads.append(pad)
 		var label := Label3D.new()
-		label.text = "%s：返回猫窝" % ["蓝色 A", "红色 B", "绿色 C", "黄色 D"][i]
+		label.text = "%s：返回猫窝" % ["蓝色 A · 西端走廊", "红色 B · 西侧走廊", "绿色 C · 中段走廊", "黄色 D · 中央大厅"][i]
 		label.position.y = 1.0
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		pad.add_child(label)

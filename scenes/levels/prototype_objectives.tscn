@@ -45,7 +45,7 @@ size = Vector3(1.2, 0.04, 1.2)
 [node name="Objectives" type="Node3D" unique_id=1943204843]
 
 [node name="cable" type="StaticBody3D" parent="." unique_id=1976920087]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.3, -8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54, 0.3, 2)
 
 [node name="_MeshInstance3D_15" type="MeshInstance3D" parent="cable" unique_id=1556247765]
 transform = Transform3D(7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0, 1, 0, 0, 0)
@@ -59,10 +59,10 @@ shape = SubResource("BoxShape3D_cb5uu")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 billboard = 1
 no_depth_test = true
-text = "啃断电线"
+text = "西端走廊 · 啃断电线"
 
 [node name="mouse" type="StaticBody3D" parent="." unique_id=308602510]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.95, -9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.12, 2)
 
 [node name="_MeshInstance3D_18" type="MeshInstance3D" parent="mouse" unique_id=1282506806]
 transform = Transform3D(0.7, 0, 0, 0, 0.4, 0, 0, 0, 1.2, 0, 0, 0)
@@ -76,10 +76,10 @@ shape = SubResource("BoxShape3D_762aa")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 billboard = 1
 no_depth_test = true
-text = "偷走鼠标"
+text = "中段走廊 · 偷走鼠标"
 
 [node name="bell" type="StaticBody3D" parent="." unique_id=115691964]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, 8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.22, 12)
 
 [node name="_MeshInstance3D_21" type="MeshInstance3D" parent="bell" unique_id=1402147030]
 material_override = SubResource("StandardMaterial3D_a0uvm")
@@ -92,10 +92,10 @@ shape = SubResource("BoxShape3D_ihgkn")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 billboard = 1
 no_depth_test = true
-text = "触发铃声"
+text = "中央大厅 · 触发铃声"
 
 [node name="Exit" type="StaticBody3D" parent="." unique_id=1330197693]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.04, 8.8)
 visible = false
 collision_layer = 0
 
