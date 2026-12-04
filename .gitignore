@@ -19,6 +19,8 @@ export.cfg
 export_presets.cfg
 export_credentials.cfg
 
+export_presets.cfg
+
 # 各平台打包输出文件
 *.exe
 *.apk

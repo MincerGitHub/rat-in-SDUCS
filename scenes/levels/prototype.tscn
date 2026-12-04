@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://d0icysaaxjrgi"]
+
+[ext_resource type="Script" uid="uid://k7qa2ogc58nb" path="res://scripts/systems/prototype_level.gd" id="1_qq37k"]
+[ext_resource type="PackedScene" uid="uid://dt3uuxcg8cpw2" path="res://scenes/characters/cat.tscn" id="2_dovyc"]
+[ext_resource type="PackedScene" uid="uid://cog4rr1gj74to" path="res://scenes/characters/teacher.tscn" id="3_a1d61"]
+[ext_resource type="PackedScene" path="res://scenes/levels/prototype_geometry.tscn" id="4_corbn"]
+[ext_resource type="PackedScene" path="res://scenes/levels/prototype_objectives.tscn" id="5_js0vw"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_js0vw"]
+sky_top_color = Color(0.38, 0.45, 0.55, 1)
+sky_horizon_color = Color(0.65, 0.67, 0.7, 1)
+ground_bottom_color = Color(0.2, 0.17, 0.13, 1)
+ground_horizon_color = Color(0.65, 0.67, 0.7, 1)
+
+[sub_resource type="Sky" id="Sky_pyrxr"]
+sky_material = SubResource("ProceduralSkyMaterial_js0vw")
+
+[sub_resource type="Environment" id="Environment_1qj2g"]
+background_mode = 2
+sky = SubResource("Sky_pyrxr")
+ambient_light_source = 3
+
+[node name="Prototype" type="Node3D" unique_id=1691634804]
+script = ExtResource("1_qq37k")
+
+[node name="Cat" parent="." unique_id=267361419 instance=ExtResource("2_dovyc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.1, 0)
+
+[node name="Teacher" parent="." unique_id=1653846874 instance=ExtResource("3_a1d61")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.1, 0)
+
+[node name="LevelGeometry" parent="." unique_id=1809520981 instance=ExtResource("4_corbn")]
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1614388755]
+transform = Transform3D(0.8660254, 0.3830222, -0.32139382, 0, 0.64278764, 0.7660444, 0.5, -0.6634139, 0.5566704, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=416161963]
+environment = SubResource("Environment_1qj2g")
+
+[node name="Objectives" parent="." unique_id=1943204843 instance=ExtResource("5_js0vw")]

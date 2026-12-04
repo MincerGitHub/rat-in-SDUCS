@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j1p1q"]
+albedo_color = Color(0.65882355, 0.45490196, 0.2627451, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2c1ij"]
+material = SubResource("StandardMaterial3D_j1p1q")
+size = Vector3(0.35, 0.32, 0.55)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u8tsu"]
+albedo_color = Color(0.7294118, 0.54509807, 0.3529412, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vth1f"]
+material = SubResource("StandardMaterial3D_u8tsu")
+size = Vector3(0.32, 0.29, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1i4mm"]
+albedo_color = Color(0.65882355, 0.45490196, 0.2627451, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cgfaj"]
+material = SubResource("StandardMaterial3D_1i4mm")
+size = Vector3(0.09, 0.16, 0.09)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jnpa2"]
+albedo_color = Color(0.65882355, 0.45490196, 0.2627451, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ky8jt"]
+material = SubResource("StandardMaterial3D_jnpa2")
+size = Vector3(0.09, 0.16, 0.09)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kjxpd"]
+albedo_color = Color(0.65882355, 0.45490196, 0.2627451, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xfohx"]
+material = SubResource("StandardMaterial3D_kjxpd")
+size = Vector3(0.08, 0.08, 0.48)
+
+[node name="CatVisual" type="Node3D" unique_id=685060279]
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1721709257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+mesh = SubResource("BoxMesh_2c1ij")
+
+[node name="Head" type="MeshInstance3D" parent="." unique_id=1681215707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, -0.34)
+mesh = SubResource("BoxMesh_vth1f")
+
+[node name="LeftEar" type="MeshInstance3D" parent="." unique_id=665566335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.61, -0.34)
+mesh = SubResource("BoxMesh_cgfaj")
+
+[node name="RightEar" type="MeshInstance3D" parent="." unique_id=694748084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.61, -0.34)
+mesh = SubResource("BoxMesh_ky8jt")
+
+[node name="Tail" type="MeshInstance3D" parent="." unique_id=1806730765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0.43)
+mesh = SubResource("BoxMesh_xfohx")

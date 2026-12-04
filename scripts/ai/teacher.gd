@@ -1,0 +1,166 @@
+extends CharacterBody3D
+
+signal caught
+
+var cat: CharacterBody3D
+
+@export_category("教师行为参数")
+@export var patrol_speed: float = 1.2
+@export var investigate_speed: float = 1.0
+@export var chase_speed: float = 2.2
+@export var vision_range: float = 9.0
+@export var catch_distance: float = 0.8
+@export var lost_sight_time: float = 3.0
+@export var wait_at_destination: float = 2.5
+@export var path_rebuild_interval: float = 0.5
+
+var grid := AStarGrid2D.new()
+var points: Array[Vector3] = [Vector3(-12, 0, 0), Vector3(-4, 0, 0), Vector3(4, 0, 0), Vector3(12, 0, 0)]
+var patrol_index := 0
+var state := "巡逻"
+var destination := Vector3.ZERO
+var path: Array[Vector2i] = []
+var path_timer := 0.0
+var wait_timer := 0.0
+var lost_timer := 0.0
+var facing := Vector3.LEFT
+var label: Label3D
+var last_seen := Vector3.ZERO
+var visited_traces: Array[Node3D] = []
+
+func _ready() -> void:
+	collision_layer = 4
+	collision_mask = 1
+	var collider := CollisionShape3D.new()
+	var capsule := CapsuleShape3D.new()
+	capsule.radius = 0.28
+	capsule.height = 1.7
+	collider.shape = capsule
+	collider.position.y = 0.85
+	add_child(collider)
+	label = Label3D.new()
+	label.position.y = 2.0
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	add_child(label)
+	cat = get_parent().get_node("Cat")
+	await get_tree().physics_frame
+	build_navigation()
+	destination = points[0]
+
+func build_navigation() -> void:
+	grid.region = Rect2i(0, 0, 64, 48)
+	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	grid.update()
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(0.65, 1.5, 0.65)
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = shape
+	query.collision_mask = 1
+	for x in range(64):
+		for z in range(48):
+			var pos := world_from_cell(Vector2i(x, z))
+			query.transform = Transform3D(Basis.IDENTITY, Vector3(pos.x, 0.85, pos.z))
+			if not get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty():
+				grid.set_point_solid(Vector2i(x, z))
+
+func world_from_cell(cell: Vector2i) -> Vector3:
+	return Vector3(-16.0 + (cell.x + 0.5) * 0.5, 0, -12.0 + (cell.y + 0.5) * 0.5)
+
+func cell_from_world(pos: Vector3) -> Vector2i:
+	return Vector2i(clampi(int((pos.x + 16) / 0.5), 0, 63), clampi(int((pos.z + 12) / 0.5), 0, 47))
+
+func find_open_cell(cell: Vector2i) -> Vector2i:
+	if not grid.is_point_solid(cell):
+		return cell
+	for radius in range(1, 8):
+		for x in range(-radius, radius + 1):
+			for z in range(-radius, radius + 1):
+				var candidate := cell + Vector2i(x, z)
+				if grid.is_in_boundsv(candidate) and not grid.is_point_solid(candidate):
+					return candidate
+	return cell
+
+func hear(location: Vector3, radius: float) -> void:
+	if state == "追逐" or global_position.distance_to(location) > radius:
+		return
+	state = "调查声音"
+	destination = location
+	wait_timer = 0
+	path_timer = 0
+
+func can_see(target: Vector3, require_facing: bool = true) -> bool:
+	var start := global_position + Vector3.UP * 1.3
+	var offset := target - start
+	if offset.length() > vision_range:
+		return false
+	var horizontal := Vector3(offset.x, 0, offset.z).normalized()
+	if require_facing and facing.dot(horizontal) < 0.25:
+		return false
+	var query := PhysicsRayQueryParameters3D.create(start, target, 1)
+	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+func _physics_process(delta: float) -> void:
+	if not grid.is_in_boundsv(Vector2i.ZERO):
+		return
+	if not is_on_floor():
+		velocity.y -= 9.8 * delta
+	var sees_cat: bool = not cat.is_hidden_from_teacher() and can_see(cat.global_position + Vector3.UP * 0.35)
+	if sees_cat:
+		state = "追逐"
+		last_seen = cat.global_position
+		lost_timer = lost_sight_time
+	elif state == "追逐":
+		lost_timer -= delta
+		if lost_timer <= 0:
+			state = "搜索"
+			destination = last_seen
+			wait_timer = 0
+	if state == "追逐":
+		destination = last_seen
+		if not cat.is_hidden_from_teacher() and global_position.distance_to(cat.global_position) < catch_distance and can_see(cat.global_position + Vector3.UP * 0.3, false):
+			caught.emit()
+			set_physics_process(false)
+			return
+	elif state == "巡逻":
+		for trace in get_tree().get_nodes_in_group("traces"):
+			if trace not in visited_traces and can_see(trace.global_position + Vector3.UP * 0.2):
+				visited_traces.append(trace)
+				state = "调查痕迹"
+				destination = trace.global_position
+				path_timer = 0
+				break
+	label.text = state
+	var target_flat := Vector2(destination.x - global_position.x, destination.z - global_position.z)
+	if target_flat.length() < 0.7:
+		velocity.x = 0
+		velocity.z = 0
+		if state != "追逐":
+			wait_timer += delta
+			if wait_timer >= wait_at_destination:
+				state = "巡逻"
+				patrol_index = (patrol_index + 1) % points.size()
+				destination = points[patrol_index]
+				wait_timer = 0
+				path_timer = 0
+	else:
+		path_timer -= delta
+		if path_timer <= 0:
+			var start_cell := find_open_cell(cell_from_world(global_position))
+			var end_cell := find_open_cell(cell_from_world(destination))
+			path.assign(grid.get_id_path(start_cell, end_cell))
+			path_timer = path_rebuild_interval
+		var next := destination
+		if path.size() > 1:
+			next = world_from_cell(path[1])
+		var dir := Vector3(next.x - global_position.x, 0, next.z - global_position.z).normalized()
+		if dir.length() > 0.1:
+			facing = dir
+			rotation.y = atan2(-facing.x, -facing.z)
+		var speed := patrol_speed
+		if state == "调查声音" or state == "调查痕迹" or state == "搜索":
+			speed = investigate_speed
+		elif state == "追逐":
+			speed = chase_speed
+		velocity.x = dir.x * speed
+		velocity.z = dir.z * speed
+	move_and_slide()

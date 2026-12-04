@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://dbqcnjlp176sg"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_144mv"]
+albedo_color = Color(0.83137256, 0.23529412, 0.18039216, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5ake8"]
+top_radius = 0.055
+bottom_radius = 0.055
+height = 1.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cb5uu"]
+size = Vector3(0.55, 0.55, 0.55)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cb5uu"]
+albedo_color = Color(0.19607843, 0.23529412, 0.34509805, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_k6o6g"]
+radius = 0.25
+height = 0.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_762aa"]
+size = Vector3(0.55, 0.55, 0.55)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a0uvm"]
+albedo_color = Color(0.91764706, 0.72156864, 0.23529412, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_762aa"]
+top_radius = 0.12
+bottom_radius = 0.3
+height = 0.42
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ihgkn"]
+size = Vector3(0.55, 0.55, 0.55)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_72ytc"]
+albedo_color = Color(0.19607843, 0.8039216, 0.19607843, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sfpqe"]
+material = SubResource("StandardMaterial3D_72ytc")
+size = Vector3(1.2, 0.04, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cxpxl"]
+size = Vector3(1.2, 0.04, 1.2)
+
+[node name="Objectives" type="Node3D" unique_id=1943204843]
+
+[node name="cable" type="StaticBody3D" parent="." unique_id=1976920087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.3, -8)
+
+[node name="_MeshInstance3D_15" type="MeshInstance3D" parent="cable" unique_id=1556247765]
+transform = Transform3D(7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_144mv")
+mesh = SubResource("CylinderMesh_5ake8")
+
+[node name="_CollisionShape3D_16" type="CollisionShape3D" parent="cable" unique_id=1157272583]
+shape = SubResource("BoxShape3D_cb5uu")
+
+[node name="_Label3D_17" type="Label3D" parent="cable" unique_id=645032694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+billboard = 1
+no_depth_test = true
+text = "啃断电线"
+
+[node name="mouse" type="StaticBody3D" parent="." unique_id=308602510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.95, -9)
+
+[node name="_MeshInstance3D_18" type="MeshInstance3D" parent="mouse" unique_id=1282506806]
+transform = Transform3D(0.7, 0, 0, 0, 0.4, 0, 0, 0, 1.2, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_cb5uu")
+mesh = SubResource("SphereMesh_k6o6g")
+
+[node name="_CollisionShape3D_19" type="CollisionShape3D" parent="mouse" unique_id=192524923]
+shape = SubResource("BoxShape3D_762aa")
+
+[node name="_Label3D_20" type="Label3D" parent="mouse" unique_id=104635860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+billboard = 1
+no_depth_test = true
+text = "偷走鼠标"
+
+[node name="bell" type="StaticBody3D" parent="." unique_id=115691964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.5, 8)
+
+[node name="_MeshInstance3D_21" type="MeshInstance3D" parent="bell" unique_id=1402147030]
+material_override = SubResource("StandardMaterial3D_a0uvm")
+mesh = SubResource("CylinderMesh_762aa")
+
+[node name="_CollisionShape3D_22" type="CollisionShape3D" parent="bell" unique_id=186250628]
+shape = SubResource("BoxShape3D_ihgkn")
+
+[node name="_Label3D_23" type="Label3D" parent="bell" unique_id=1010856378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+billboard = 1
+no_depth_test = true
+text = "触发铃声"
+
+[node name="Exit" type="StaticBody3D" parent="." unique_id=1330197693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 0)
+
+[node name="_MeshInstance3D_24" type="MeshInstance3D" parent="Exit" unique_id=366124248]
+mesh = SubResource("BoxMesh_sfpqe")
+
+[node name="_CollisionShape3D_25" type="CollisionShape3D" parent="Exit" unique_id=766429327]
+shape = SubResource("BoxShape3D_cxpxl")
+
+[node name="_Label3D_26" type="Label3D" parent="Exit" unique_id=2131810438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+billboard = 1
+text = "出口"

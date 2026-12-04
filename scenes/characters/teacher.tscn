@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cog4rr1gj74to"]
+
+[ext_resource type="Script" uid="uid://dteqblg7q11j" path="res://scripts/ai/teacher.gd" id="1_wp6d2"]
+[ext_resource type="PackedScene" path="res://scenes/characters/teacher_visual.tscn" id="2_lecvp"]
+
+[node name="Teacher" type="CharacterBody3D" unique_id=1653846874]
+script = ExtResource("1_wp6d2")
+
+[node name="TeacherVisual" parent="." unique_id=914969582 instance=ExtResource("2_lecvp")]
