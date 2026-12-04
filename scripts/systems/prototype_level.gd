@@ -1,6 +1,7 @@
 extends Node3D
 
 const HOME_SCENE_PATH := "res://scenes/levels/cat_home.tscn"
+const COLLEGE_SPAWNS := ["Spawn_A", "Spawn_B", "Spawn_C", "Spawn_D"]
 
 var cat: CharacterBody3D
 var objectives := {}
@@ -16,16 +17,22 @@ var result_button: Button
 var finished := false
 var hiding_entrance := Vector3(-12, 0, 6.4)
 var hiding_inside := Vector3(-12, 0, 7.4)
-var spawn_positions := [Vector3(-14, 0.1, 0), Vector3(-4, 0.1, -8), Vector3(4, 0.1, 8), Vector3(12, 0.1, 0)]
+var spawn_markers: Array[Marker3D] = []
 var spawn_colors := [Color("#3b82f6"), Color("#ef4444"), Color("#22c55e"), Color("#eab308")]
+var return_offsets := [Vector3(1.8, -0.08, 0), Vector3(0, -0.08, 1.8), Vector3(0, -0.08, 1.8), Vector3(0, -0.08, 1.8)]
 var return_pads: Array[StaticBody3D] = []
 
 func _ready() -> void:
 	game_state = get_node("/root/GameState")
 	cat = $Cat
+	for marker_name in COLLEGE_SPAWNS:
+		spawn_markers.append($LevelGeometry.get_node(marker_name))
 	var spawn_index: int = game_state.selected_spawn
 	if spawn_index >= 0:
-		cat.global_position = spawn_positions[spawn_index]
+		cat.global_position = spawn_markers[spawn_index].global_position
+	$Teacher.global_position = $LevelGeometry/TeacherSpawn.global_position
+	hiding_entrance = $LevelGeometry/HideEntrance.global_position
+	hiding_inside = $LevelGeometry/HideInside.global_position
 	for key in ["cable", "mouse", "bell"]:
 		objectives[key] = $Objectives.get_node(key)
 		if game_state.completed.has(key):
@@ -47,8 +54,20 @@ func build_return_pads() -> void:
 	for index in game_state.active_spawns:
 		var pad := StaticBody3D.new()
 		pad.name = "ReturnPad_%d" % index
-		pad.position = spawn_positions[index] + Vector3(0, -0.02, 1.4)
+		pad.position = spawn_markers[index].global_position + return_offsets[index]
 		add_child(pad)
+		var marker := spawn_markers[index]
+		var badge := MeshInstance3D.new()
+		var cylinder := CylinderMesh.new()
+		cylinder.top_radius = 0.8
+		cylinder.bottom_radius = 0.8
+		cylinder.height = 0.05
+		var badge_material := StandardMaterial3D.new()
+		badge_material.albedo_color = spawn_colors[index]
+		cylinder.material = badge_material
+		badge.mesh = cylinder
+		badge.position = marker.global_position + Vector3(0, -0.02, 0)
+		add_child(badge)
 		var mesh := MeshInstance3D.new()
 		var box_mesh := BoxMesh.new()
 		box_mesh.size = Vector3(1.5, 0.05, 1.5)

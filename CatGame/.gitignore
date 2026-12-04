@@ -1,0 +1,6 @@
+.godot/
+/android/
+*.log
+police_checkpoint_preview.jpg
+police_checkpoint_preview.jpg.import
+/materials/*_before_*
