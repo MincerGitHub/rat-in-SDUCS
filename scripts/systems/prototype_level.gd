@@ -11,6 +11,8 @@ var chew_noise_timer := 0.0
 var status_label: Label
 var prompt_label: Label
 var result_label: Label
+var result_overlay: Control
+var result_button: Button
 var finished := false
 var hiding_entrance := Vector3(-12, 0, 6.4)
 var hiding_inside := Vector3(-12, 0, 7.4)
@@ -72,9 +74,29 @@ func build_ui() -> void:
 	prompt_label = Label.new()
 	prompt_label.position = Vector2(20, 110)
 	layer.add_child(prompt_label)
+	result_overlay = Control.new()
+	result_overlay.name = "ResultOverlay"
+	result_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	result_overlay.visible = false
+	layer.add_child(result_overlay)
+	var background := ColorRect.new()
+	background.color = Color(0, 0, 0, 0.75)
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	result_overlay.add_child(background)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	result_overlay.add_child(center)
+	var layout := VBoxContainer.new()
+	center.add_child(layout)
 	result_label = Label.new()
-	result_label.position = Vector2(20, 175)
-	layer.add_child(result_label)
+	result_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	result_label.add_theme_font_size_override("font_size", 36)
+	layout.add_child(result_label)
+	result_button = Button.new()
+	result_button.text = "返回猫窝"
+	result_button.custom_minimum_size = Vector2(180, 48)
+	result_button.pressed.connect(func(): return_home("结算返回"))
+	layout.add_child(result_button)
 
 func update_status() -> void:
 	status_label.text = "任务：%s 啃断电线  %s 偷走鼠标  %s 触发铃声\nWASD 移动 | Shift 潜行 | 空格跳跃 | E互动 | 站到色块回猫窝" % ["[完成]" if game_state.completed.has("cable") else "[ ]", "[完成]" if game_state.completed.has("mouse") else "[ ]", "[完成]" if game_state.completed.has("bell") else "[ ]"]
@@ -165,19 +187,17 @@ func end_game(won: bool) -> void:
 	finished = true
 	cat.controls_enabled = false
 	$Teacher.set_physics_process(false)
-	if won:
-		game_state.finish_match("完成任务")
-		result_label.text = "三个任务全部完成！"
-		prompt_label.text = ""
-	else:
-		game_state.finish_match("被教师抓住")
-		result_label.text = "被教师抓住！返回猫窝"
-		prompt_label.text = ""
-		await get_tree().create_timer(1.0).timeout
-		return_home("失败返回")
+	game_state.finish_match("完成任务" if won else "被教师抓住")
+	result_label.text = "成功" if won else "失败"
+	status_label.visible = false
+	prompt_label.visible = false
+	result_overlay.visible = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	result_button.grab_focus()
 
-func return_home(reason: String) -> void:
-	game_state.leave_classroom()
+func return_home(_reason: String) -> void:
+	if not finished:
+		game_state.leave_classroom()
 	var home: Node = load(HOME_SCENE_PATH).instantiate()
 	get_tree().root.add_child(home)
 	get_tree().current_scene = home
