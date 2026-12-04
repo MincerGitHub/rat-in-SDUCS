@@ -1,15 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c370et8idewfk"]
 
-[ext_resource type="Script" path="res://scripts/viewer.gd" id="1_ukw5w"]
-[ext_resource type="Shader" path="res://materials/corridor_marble.gdshader" id="2_kuqtn"]
-[ext_resource type="Shader" path="res://materials/painted_wall.gdshader" id="3_7525o"]
-[ext_resource type="Shader" path="res://materials/perforated_ceiling.gdshader" id="3_whr1e"]
-[ext_resource type="Shader" path="res://materials/tile_skirting.gdshader" id="5_poy5y"]
-[ext_resource type="Script" path="res://scripts/wood_door.gd" id="6_1bx2v"]
-[ext_resource type="Shader" path="res://materials/door_wood.gdshader" id="7_wc2lb"]
-[ext_resource type="Shader" path="res://materials/threshold_marble.gdshader" id="8_wc2lb"]
-[ext_resource type="Script" path="res://scripts/police_blocker.gd" id="9_qn20g"]
-[ext_resource type="PackedScene" path="res://assets/police/PoliceMale.glb" id="10_a2b8f"]
+[ext_resource type="Script" uid="uid://c4yk6td16cx77" path="res://scripts/viewer.gd" id="1_ukw5w"]
+[ext_resource type="Shader" uid="uid://d27librgyivod" path="res://materials/corridor_marble.gdshader" id="2_kuqtn"]
+[ext_resource type="Shader" uid="uid://dtnh7tr6xkw0b" path="res://materials/painted_wall.gdshader" id="3_7525o"]
+[ext_resource type="Shader" uid="uid://dd6udtdt53onj" path="res://materials/perforated_ceiling.gdshader" id="3_whr1e"]
+[ext_resource type="Shader" uid="uid://ch1wpxln0oxch" path="res://materials/tile_skirting.gdshader" id="5_poy5y"]
+[ext_resource type="Script" uid="uid://dr3otmk01e3mj" path="res://scripts/wood_door.gd" id="6_1bx2v"]
+[ext_resource type="Shader" uid="uid://6we68kaughg" path="res://materials/door_wood.gdshader" id="7_wc2lb"]
+[ext_resource type="Shader" uid="uid://boeks1tw4kiej" path="res://materials/threshold_marble.gdshader" id="8_wc2lb"]
+[ext_resource type="Script" uid="uid://dlwp2mj6w3qab" path="res://scripts/police_blocker.gd" id="9_qn20g"]
+[ext_resource type="PackedScene" uid="uid://ilk1m3iiurr4" path="res://assets/police/PoliceMale.glb" id="10_a2b8f"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kuqtn"]
 albedo_color = Color(0.8509804, 0.8235294, 0.72156864, 1)
@@ -10604,16 +10604,10 @@ size = Vector3(2.1592793, 0.006, 0.6)
 [sub_resource type="BoxMesh" id="BoxMesh_mock6"]
 size = Vector3(1.3495495, 0.006, 0.6)
 
-[sub_resource type="BoxMesh" id="BoxMesh_t7hcs"]
-size = Vector3(1.3495495, 0.006, 0.6)
-
 [sub_resource type="BoxMesh" id="BoxMesh_3dang"]
 size = Vector3(1.3495495, 0.006, 0.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_v8v66"]
-size = Vector3(1.3495495, 0.006, 0.6)
-
-[sub_resource type="BoxMesh" id="BoxMesh_o577s"]
 size = Vector3(1.3495495, 0.006, 0.6)
 
 [sub_resource type="BoxMesh" id="BoxMesh_5idyj"]
@@ -15073,10 +15067,10 @@ offset_left = 24.0
 offset_top = 20.0
 offset_right = 24.0
 offset_bottom = 20.0
-theme_override_font_sizes/font_size = 20
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 20
 text = "CATGAME  /  FLOOR PLAN V2
 150 m building length  |  4.0 m floor height
 
@@ -28736,12 +28730,6 @@ layers = 3
 material_override = SubResource("ShaderMaterial_e03gw")
 mesh = SubResource("BoxMesh_mock6")
 
-[node name="MarbleThreshold_07" type="MeshInstance3D" parent="MarbleThresholds" unique_id=721110035]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.909008, 0.001, -7.0176578)
-layers = 3
-material_override = SubResource("ShaderMaterial_e03gw")
-mesh = SubResource("BoxMesh_t7hcs")
-
 [node name="MarbleThreshold_08" type="MeshInstance3D" parent="MarbleThresholds" unique_id=1971208059]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.65009, 0.001, -4.048649)
 layers = 3
@@ -28753,12 +28741,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.030632, 0.001, -4.048649)
 layers = 3
 material_override = SubResource("ShaderMaterial_e03gw")
 mesh = SubResource("BoxMesh_v8v66")
-
-[node name="MarbleThreshold_10" type="MeshInstance3D" parent="MarbleThresholds" unique_id=1667585426]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.313873, 0.001, -4.048649)
-layers = 3
-material_override = SubResource("ShaderMaterial_e03gw")
-mesh = SubResource("BoxMesh_o577s")
 
 [node name="MarbleThreshold_11" type="MeshInstance3D" parent="MarbleThresholds" unique_id=1464654699]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.30054, 0.001, -7.0176578)
@@ -29645,7 +29627,7 @@ shape = SubResource("BoxShape3D_a2b8f")
 [node name="Officer" type="Node3D" parent="PoliceCheckpoint" unique_id=715867836]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 13.65, 0, 0.6)
 
-[node name="PoliceModel" type="Node3D" parent="PoliceCheckpoint/Officer" unique_id=1930787500 instance=ExtResource("10_a2b8f")]
+[node name="PoliceModel" parent="PoliceCheckpoint/Officer" unique_id=1930787500 instance=ExtResource("10_a2b8f")]
 transform = Transform3D(1.65, 0, 0, 0, 1.65, 0, 0, 0, 1.65, 0, 0, 0)
 
 [node name="OfficerBody" type="AnimatableBody3D" parent="PoliceCheckpoint/Officer" unique_id=1028316590]
