@@ -4,6 +4,7 @@
 [ext_resource type="Shader" uid="uid://diynpfgmegp48" path="res://assets/college/materials/corridor_marble.gdshader" id="2_kuqtn"]
 [ext_resource type="Shader" uid="uid://jj3fkxb7oflx" path="res://assets/college/materials/painted_wall.gdshader" id="3_7525o"]
 [ext_resource type="Shader" uid="uid://c37tn6r5tau2j" path="res://assets/college/materials/perforated_ceiling.gdshader" id="3_whr1e"]
+[ext_resource type="PackedScene" uid="uid://gtvjt3ttjl3e" path="res://assets/models/垃圾桶/纹理.glb" id="4_qfj41"]
 [ext_resource type="Shader" uid="uid://ck0d2box4ukui" path="res://assets/college/materials/tile_skirting.gdshader" id="5_poy5y"]
 [ext_resource type="Script" uid="uid://bhdabkre3hlik" path="res://scripts/systems/college_door.gd" id="6_1bx2v"]
 [ext_resource type="Shader" uid="uid://bo5pstj5pj6p2" path="res://assets/college/materials/door_wood.gdshader" id="7_wc2lb"]
@@ -19,6 +20,13 @@
 [ext_resource type="Material" path="res://assets/cat_portal.tres" id="17_j07tx"]
 [ext_resource type="AudioStream" uid="uid://dvh6fawopphuo" path="res://assets/audio/cat_spiral_oiia.ogg" id="18_j07tx"]
 [ext_resource type="Script" uid="uid://cklc2d3dgie4m" path="res://scripts/systems/cat_start_sign.gd" id="19_start_sign"]
+[ext_resource type="PackedScene" uid="uid://bh5u01k4cejj6" path="res://assets/models/高桌子/纹理.glb" id="20_c6t8o"]
+[ext_resource type="PackedScene" uid="uid://c8c8nymcjqs3p" path="res://assets/models/高椅/高椅-高模.glb" id="21_iryfr"]
+[ext_resource type="PackedScene" uid="uid://bp265k1qgvmmy" path="res://assets/models/植物/纹理.glb" id="22_c4sms"]
+[ext_resource type="Material" path="res://assets/posters/future_now.tres" id="23_iryfr"]
+[ext_resource type="Material" path="res://assets/posters/everything_will_be_ok.tres" id="24_c4sms"]
+[ext_resource type="Material" path="res://assets/posters/creativity.tres" id="25_33rai"]
+[ext_resource type="Material" path="res://assets/posters/fighting.tres" id="26_gf0tr"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kuqtn"]
 albedo_color = Color(0.8509804, 0.8235294, 0.72156864, 1)
@@ -2165,6 +2173,9 @@ size = Vector3(1.6544144, 0.05, 0.2)
 
 [sub_resource type="BoxMesh" id="BoxMesh_m47nu"]
 size = Vector3(1.6544144, 0.05, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lbo6d"]
+size = Vector3(0.603455, 0.942971, 0.696473)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3lc0u"]
 render_priority = 0
@@ -12298,6 +12309,90 @@ size = Vector2(1.26, 1.134)
 [sub_resource type="BoxShape3D" id="BoxShape3D_qfj41"]
 size = Vector3(1.3, 1.1, 1.05)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_33rai"]
+size = Vector3(1.01092, 0.593089, 0.274481)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gf0tr"]
+size = Vector3(1.01092, 0.593089, 0.274481)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yct0s"]
+size = Vector3(1.01092, 0.593089, 0.274481)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_njoug"]
+size = Vector3(1.01092, 0.593089, 0.274481)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yi3c7"]
+size = Vector3(1.01092, 0.593089, 0.274481)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5qfsv"]
+size = Vector3(0.43779048, 1.0291283, 0.45958906)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uv4pm"]
+size = Vector3(0.43779048, 1.0291283, 0.45958906)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bqru8"]
+size = Vector3(0.43779048, 1.0291283, 0.45958906)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_chvh7"]
+size = Vector3(0.43779048, 1.0291283, 0.45958906)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jlh6y"]
+size = Vector3(0.43779048, 1.0291283, 0.45958906)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_roi62"]
+size = Vector3(0.43779048, 1.0291283, 0.45958906)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hmk3r"]
+size = Vector3(0.43779048, 1.0291283, 0.45958906)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_irohl"]
+size = Vector3(0.43779048, 1.0291283, 0.45958906)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_so0xs"]
+size = Vector3(0.43779048, 1.0291283, 0.45958906)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4aagx"]
+size = Vector3(0.43779048, 1.0291283, 0.45958906)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vidqj"]
+size = Vector3(0.658391, 1.121284, 0.61691296)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q12tt"]
+size = Vector3(0.658391, 1.121284, 0.61691296)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fs0ca"]
+size = Vector3(0.658391, 1.121284, 0.61691296)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3578f"]
+size = Vector3(0.658391, 1.121284, 0.61691296)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4d3tx"]
+size = Vector3(0.658391, 1.121284, 0.61691296)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sm5pt"]
+size = Vector3(0.658391, 1.121284, 0.61691296)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x6tv5"]
+size = Vector3(0.658391, 1.121284, 0.61691296)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6awp3"]
+size = Vector3(0.658391, 1.121284, 0.61691296)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pkvab"]
+size = Vector3(0.658391, 1.121284, 0.61691296)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x6u17"]
+size = Vector3(0.658391, 1.121284, 0.61691296)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aq5hi"]
+size = Vector3(0.658391, 1.121284, 0.61691296)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4fq4i"]
+size = Vector3(0.658391, 1.121284, 0.61691296)
+
+[sub_resource type="QuadMesh" id="QuadMesh_qfj41"]
+size = Vector2(1.2, 1.8)
+
 [node name="CatGameFloor" type="Node3D" unique_id=1288104347]
 script = ExtResource("1_ukw5w")
 
@@ -12457,7 +12552,7 @@ material_override = SubResource("ShaderMaterial_whr1e")
 mesh = SubResource("BoxMesh_088eq")
 
 [node name="FloorTile_12_0" type="MeshInstance3D" parent="Floors/Floor" unique_id=295408849]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.370872, 0, -2.3617117)
+transform = Transform3D(0.99923766, 0, 0, 0, 0.99923766, 0, 0, 0, 0.99923766, -12.370872, 0, -2.3617117)
 layers = 3
 material_override = SubResource("ShaderMaterial_whr1e")
 mesh = SubResource("BoxMesh_83yyi")
@@ -16196,6 +16291,26 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.292072, 0.025, -4.048649)
 visible = false
 material_override = SubResource("StandardMaterial3D_7p8kt")
 mesh = SubResource("BoxMesh_m47nu")
+
+[node name="纹理" parent="Doors" unique_id=99445839 instance=ExtResource("4_qfj41")]
+transform = Transform3D(-0.0020000166, 0, 0.999998, 0, 1, 0, -0.999998, 0, -0.0020000166, -58.339825, -1.1175871e-07, -5.200826)
+
+[node name="MeshCollider" type="StaticBody3D" parent="Doors/纹理" unique_id=1379547190]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Doors/纹理/MeshCollider" unique_id=1227875022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02223751, 0.4714855, 0.00016951561)
+shape = SubResource("BoxShape3D_lbo6d")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
 
 [node name="Windows" type="Node3D" parent="." unique_id=657080335]
 
@@ -30878,7 +30993,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 0.05, 2)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 0.05, 3.1)
 
 [node name="纹理" parent="." unique_id=522197977 instance=ExtResource("11_qroq1")]
-transform = Transform3D(0.04113878, 0, 1.8447324, 0, 1.845191, 0, -1.8447324, 0, 0.04113878, 5.276718, -0.012330316, 11.152839)
+transform = Transform3D(0.047860116, 0, 2.1461287, 0, 2.146662, 0, -2.1461287, 0, 0.047860116, 5.3748813, -0.012330316, 11.152839)
 
 [node name="MeshCollider" type="StaticBody3D" parent="纹理" unique_id=1165086692]
 metadata/_godot_ai_physics_v1 = {
@@ -31923,3 +32038,567 @@ volume_db = -7.0
 [node name="StartSign" type="Node3D" parent="RooftopCatHouse" unique_id=2096092977]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9.980296, 6.35, 19.75)
 script = ExtResource("19_start_sign")
+
+[node name="纹理5" parent="." unique_id=868081977 instance=ExtResource("20_c6t8o")]
+transform = Transform3D(2.8830209, 0, 0, 0, 2.8830209, 0, 0, 0, 2.8830209, -15.487181, -0.09958085, -3.5120928)
+
+[node name="MeshCollider" type="StaticBody3D" parent="纹理5" unique_id=724797295]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="纹理5/MeshCollider" unique_id=1138382454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00027298927, 0.2965445, 0.021837503)
+shape = SubResource("BoxShape3D_33rai")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="纹理6" parent="." unique_id=1213978057 instance=ExtResource("20_c6t8o")]
+transform = Transform3D(2.8830209, 0, 0, 0, 2.8830209, 0, 0, 0, 2.8830209, -18.464247, -0.08666035, -3.5120928)
+
+[node name="MeshCollider" type="StaticBody3D" parent="纹理6" unique_id=1243155619]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="纹理6/MeshCollider" unique_id=1693465149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00027298927, 0.2965445, 0.021837503)
+shape = SubResource("BoxShape3D_gf0tr")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="纹理7" parent="." unique_id=491799129 instance=ExtResource("20_c6t8o")]
+transform = Transform3D(2.8830209, 0, 0, 0, 2.8830209, 0, 0, 0, 2.8830209, -21.40643, -0.0751557, -3.5120928)
+
+[node name="MeshCollider" type="StaticBody3D" parent="纹理7" unique_id=980589628]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="纹理7/MeshCollider" unique_id=21964077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00027298927, 0.2965445, 0.021837503)
+shape = SubResource("BoxShape3D_yct0s")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="纹理8" parent="." unique_id=1588033719 instance=ExtResource("20_c6t8o")]
+transform = Transform3D(2.8830209, 0, 0, 0, 2.8830209, 0, 0, 0, 2.8830209, -24.441269, -0.07314392, -3.5120928)
+
+[node name="MeshCollider" type="StaticBody3D" parent="纹理8" unique_id=44396811]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="纹理8/MeshCollider" unique_id=2014134678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00027298927, 0.2965445, 0.021837503)
+shape = SubResource("BoxShape3D_njoug")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="纹理9" parent="." unique_id=1243574297 instance=ExtResource("20_c6t8o")]
+transform = Transform3D(2.8830209, 0, 0, 0, 2.8830209, 0, 0, 0, 2.8830209, -27.389883, -0.075991236, -3.5120928)
+
+[node name="MeshCollider" type="StaticBody3D" parent="纹理9" unique_id=1802212776]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="纹理9/MeshCollider" unique_id=2134745656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00027298927, 0.2965445, 0.021837503)
+shape = SubResource("BoxShape3D_yi3c7")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="高椅-高模" parent="." unique_id=1779935925 instance=ExtResource("21_iryfr")]
+transform = Transform3D(-1.2591338, 0, -0.0026194577, 0, 1.5335954, 0, 0.0032960232, 0, -1.0006748, -14.923345, -1.1175871e-07, -2.5882263)
+
+[node name="MeshCollider" type="StaticBody3D" parent="高椅-高模" unique_id=1967973201]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="高椅-高模/MeshCollider" unique_id=1709355778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004188001, 0.51456416, 0.027813062)
+shape = SubResource("BoxShape3D_5qfsv")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="高椅-高模2" parent="." unique_id=249977358 instance=ExtResource("21_iryfr")]
+transform = Transform3D(-1.2591338, 0, -0.0026194577, 0, 1.5335954, 0, 0.0032960232, 0, -1.0006748, -16.040033, -1.1175871e-07, -2.5882263)
+
+[node name="MeshCollider" type="StaticBody3D" parent="高椅-高模2" unique_id=1527955934]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="高椅-高模2/MeshCollider" unique_id=1115948645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004188001, 0.51456416, 0.027813062)
+shape = SubResource("BoxShape3D_uv4pm")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="高椅-高模3" parent="." unique_id=289150122 instance=ExtResource("21_iryfr")]
+transform = Transform3D(-1.2591338, 0, -0.0026194577, 0, 1.5335954, 0, 0.0032960232, 0, -1.0006748, -17.744062, -1.1175871e-07, -2.5882263)
+
+[node name="MeshCollider" type="StaticBody3D" parent="高椅-高模3" unique_id=1678490806]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="高椅-高模3/MeshCollider" unique_id=1171029991]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004188001, 0.51456416, 0.027813062)
+shape = SubResource("BoxShape3D_bqru8")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="高椅-高模4" parent="." unique_id=1531689632 instance=ExtResource("21_iryfr")]
+transform = Transform3D(-1.2591338, 0, -0.0026194577, 0, 1.5335954, 0, 0.0032960232, 0, -1.0006748, -18.837454, -1.1175871e-07, -2.5882263)
+
+[node name="MeshCollider" type="StaticBody3D" parent="高椅-高模4" unique_id=452508683]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="高椅-高模4/MeshCollider" unique_id=1435386544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004188001, 0.51456416, 0.027813062)
+shape = SubResource("BoxShape3D_chvh7")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="高椅-高模5" parent="." unique_id=524914217 instance=ExtResource("21_iryfr")]
+transform = Transform3D(-1.2591338, 0, -0.0026194577, 0, 1.5335954, 0, 0.0032960232, 0, -1.0006748, -20.590376, -1.1175871e-07, -2.5882263)
+
+[node name="MeshCollider" type="StaticBody3D" parent="高椅-高模5" unique_id=1256612572]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="高椅-高模5/MeshCollider" unique_id=1215887620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004188001, 0.51456416, 0.027813062)
+shape = SubResource("BoxShape3D_jlh6y")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="高椅-高模6" parent="." unique_id=1940069018 instance=ExtResource("21_iryfr")]
+transform = Transform3D(-1.2591338, 0, -0.0026194577, 0, 1.5335954, 0, 0.0032960232, 0, -1.0006748, -21.795158, -1.1175871e-07, -2.5882263)
+
+[node name="MeshCollider" type="StaticBody3D" parent="高椅-高模6" unique_id=494677331]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="高椅-高模6/MeshCollider" unique_id=1493777067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004188001, 0.51456416, 0.027813062)
+shape = SubResource("BoxShape3D_roi62")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="高椅-高模7" parent="." unique_id=690992332 instance=ExtResource("21_iryfr")]
+transform = Transform3D(-1.2591338, 0, -0.0026194577, 0, 1.5335954, 0, 0.0032960232, 0, -1.0006748, -23.786045, -1.1175871e-07, -2.5882263)
+
+[node name="MeshCollider" type="StaticBody3D" parent="高椅-高模7" unique_id=1649840581]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="高椅-高模7/MeshCollider" unique_id=37124168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004188001, 0.51456416, 0.027813062)
+shape = SubResource("BoxShape3D_hmk3r")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="高椅-高模8" parent="." unique_id=1419564780 instance=ExtResource("21_iryfr")]
+transform = Transform3D(-1.2591338, 0, -0.0026194577, 0, 1.5335954, 0, 0.0032960232, 0, -1.0006748, -24.8903, -1.1175871e-07, -2.5882263)
+
+[node name="MeshCollider" type="StaticBody3D" parent="高椅-高模8" unique_id=1492765067]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="高椅-高模8/MeshCollider" unique_id=1753411132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004188001, 0.51456416, 0.027813062)
+shape = SubResource("BoxShape3D_irohl")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="高椅-高模9" parent="." unique_id=1848298736 instance=ExtResource("21_iryfr")]
+transform = Transform3D(-1.2591338, 0, -0.0026194577, 0, 1.5335954, 0, 0.0032960232, 0, -1.0006748, -26.645838, -1.1175871e-07, -2.5882263)
+
+[node name="MeshCollider" type="StaticBody3D" parent="高椅-高模9" unique_id=72188215]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="高椅-高模9/MeshCollider" unique_id=93127711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004188001, 0.51456416, 0.027813062)
+shape = SubResource("BoxShape3D_so0xs")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="高椅-高模10" parent="." unique_id=10313250 instance=ExtResource("21_iryfr")]
+transform = Transform3D(-1.2591338, 0, -0.0026194577, 0, 1.5335954, 0, 0.0032960232, 0, -1.0006748, -27.935837, -1.1175871e-07, -2.5882263)
+
+[node name="MeshCollider" type="StaticBody3D" parent="高椅-高模10" unique_id=394300349]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="高椅-高模10/MeshCollider" unique_id=1544299215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004188001, 0.51456416, 0.027813062)
+shape = SubResource("BoxShape3D_4aagx")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="纹理10" parent="." unique_id=409485479 instance=ExtResource("22_c4sms")]
+transform = Transform3D(1.4204578, 0, 0, 0, 1.6385906, 0, 0, 0, 1.6984735, -13.811816, -1.1175871e-07, -1.9726084)
+
+[node name="MeshCollider" type="StaticBody3D" parent="纹理10" unique_id=2119015959]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="纹理10/MeshCollider" unique_id=619285235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0361875, 0.560642, 0.011648476)
+shape = SubResource("BoxShape3D_vidqj")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="纹理11" parent="." unique_id=99863905 instance=ExtResource("22_c4sms")]
+transform = Transform3D(1.4204578, 0, 0, 0, 1.6385906, 0, 0, 0, 1.6984735, -13.811816, -1.1175871e-07, -0.4539956)
+
+[node name="MeshCollider" type="StaticBody3D" parent="纹理11" unique_id=682682556]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="纹理11/MeshCollider" unique_id=1362252176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0361875, 0.560642, 0.011648476)
+shape = SubResource("BoxShape3D_q12tt")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="纹理12" parent="." unique_id=469379033 instance=ExtResource("22_c4sms")]
+transform = Transform3D(1.4204578, 0, 0, 0, 1.6385906, 0, 0, 0, 1.6984735, -13.811816, -1.1175871e-07, 1.207076)
+
+[node name="MeshCollider" type="StaticBody3D" parent="纹理12" unique_id=1038516008]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="纹理12/MeshCollider" unique_id=821770326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0361875, 0.560642, 0.011648476)
+shape = SubResource("BoxShape3D_fs0ca")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="纹理13" parent="." unique_id=654484250 instance=ExtResource("22_c4sms")]
+transform = Transform3D(1.4204578, 0, 0, 0, 1.6385906, 0, 0, 0, 1.6984735, -16.532373, -1.1175871e-07, 1.2358915)
+
+[node name="MeshCollider" type="StaticBody3D" parent="纹理13" unique_id=690175604]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="纹理13/MeshCollider" unique_id=200909588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0361875, 0.560642, 0.011648476)
+shape = SubResource("BoxShape3D_3578f")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="纹理14" parent="." unique_id=1267300699 instance=ExtResource("22_c4sms")]
+transform = Transform3D(1.4204578, 0, 0, 0, 1.6385906, 0, 0, 0, 1.6984735, -19.274143, -1.1175871e-07, 1.2358915)
+
+[node name="MeshCollider" type="StaticBody3D" parent="纹理14" unique_id=788372704]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="纹理14/MeshCollider" unique_id=735926433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0361875, 0.560642, 0.011648476)
+shape = SubResource("BoxShape3D_4d3tx")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="纹理15" parent="." unique_id=1782987408 instance=ExtResource("22_c4sms")]
+transform = Transform3D(1.4204578, 0, 0, 0, 1.6385906, 0, 0, 0, 1.6984735, -21.581388, -1.1175871e-07, 1.2358915)
+
+[node name="MeshCollider" type="StaticBody3D" parent="纹理15" unique_id=1077791582]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="纹理15/MeshCollider" unique_id=287836100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0361875, 0.560642, 0.011648476)
+shape = SubResource("BoxShape3D_sm5pt")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="纹理16" parent="." unique_id=847993424 instance=ExtResource("22_c4sms")]
+transform = Transform3D(1.4204578, 0, 0, 0, 1.6385906, 0, 0, 0, 1.6984735, -24.242327, -1.1175871e-07, 1.2358915)
+
+[node name="MeshCollider" type="StaticBody3D" parent="纹理16" unique_id=1909069863]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="纹理16/MeshCollider" unique_id=161067881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0361875, 0.560642, 0.011648476)
+shape = SubResource("BoxShape3D_x6tv5")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="纹理17" parent="." unique_id=1144142660 instance=ExtResource("22_c4sms")]
+transform = Transform3D(1.4204578, 0, 0, 0, 1.6385906, 0, 0, 0, 1.6984735, -26.384386, -1.1175871e-07, 1.2358915)
+
+[node name="MeshCollider" type="StaticBody3D" parent="纹理17" unique_id=1315757351]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="纹理17/MeshCollider" unique_id=581477543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0361875, 0.560642, 0.011648476)
+shape = SubResource("BoxShape3D_6awp3")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="纹理18" parent="." unique_id=1379340231 instance=ExtResource("22_c4sms")]
+transform = Transform3D(1.4204578, 0, 0, 0, 1.6385906, 0, 0, 0, 1.6984735, -28.586594, -1.1175871e-07, 1.2358915)
+
+[node name="MeshCollider" type="StaticBody3D" parent="纹理18" unique_id=1558042506]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="纹理18/MeshCollider" unique_id=1399854403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0361875, 0.560642, 0.011648476)
+shape = SubResource("BoxShape3D_pkvab")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="纹理19" parent="." unique_id=1007485768 instance=ExtResource("22_c4sms")]
+transform = Transform3D(1.4204578, 0, 0, 0, 1.6385906, 0, 0, 0, 1.6984735, -28.586594, -1.1175871e-07, 1.2358915)
+
+[node name="MeshCollider" type="StaticBody3D" parent="纹理19" unique_id=300661521]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="纹理19/MeshCollider" unique_id=584658453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0361875, 0.560642, 0.011648476)
+shape = SubResource("BoxShape3D_x6u17")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="纹理20" parent="." unique_id=1141258220 instance=ExtResource("22_c4sms")]
+transform = Transform3D(1.4204578, 0, 0, 0, 1.6385906, 0, 0, 0, 1.6984735, -28.586594, -1.1175871e-07, -0.22764814)
+
+[node name="MeshCollider" type="StaticBody3D" parent="纹理20" unique_id=965599443]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="纹理20/MeshCollider" unique_id=1709900320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0361875, 0.560642, 0.011648476)
+shape = SubResource("BoxShape3D_aq5hi")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="纹理21" parent="." unique_id=1457530674 instance=ExtResource("22_c4sms")]
+transform = Transform3D(1.4204578, 0, 0, 0, 1.6385906, 0, 0, 0, 1.6984735, -28.586594, -1.1175871e-07, -1.7219155)
+
+[node name="MeshCollider" type="StaticBody3D" parent="纹理21" unique_id=2020043405]
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../Mesh"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="纹理21/MeshCollider" unique_id=1339638009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0361875, 0.560642, 0.011648476)
+shape = SubResource("BoxShape3D_4fq4i")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../Mesh"),
+"version": 1
+}
+
+[node name="FutureNowPoster" type="MeshInstance3D" parent="." unique_id=1915967638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.39067, 2.72, -3.934649)
+material_override = ExtResource("23_iryfr")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_qfj41")
+
+[node name="EverythingWillBeOKPoster" type="MeshInstance3D" parent="." unique_id=1523135541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.442057, 2.72, -3.934649)
+material_override = ExtResource("24_c4sms")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_qfj41")
+
+[node name="CreativityPoster" type="MeshInstance3D" parent="." unique_id=698753241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.465034, 2.72, -3.934649)
+material_override = ExtResource("25_33rai")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_qfj41")
+
+[node name="FightingPoster" type="MeshInstance3D" parent="." unique_id=586641416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.487968, 2.72, -3.934649)
+material_override = ExtResource("26_gf0tr")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_qfj41")
