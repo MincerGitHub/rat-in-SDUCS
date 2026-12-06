@@ -76,6 +76,10 @@ func run() -> void:
 	game = current_scene
 	game.get_node("Teacher").set_physics_process(false)
 	game.get_node("Teacher").caught.emit()
+	for i in range(120):
+		if not game.capturing:
+			break
+		await physics_frame
 	check(game.cage_quiz.active and not game.finished, "caught state starts cage quiz")
 	game.cage_quiz.deadline_msec = Time.get_ticks_msec() - 1
 	game.cage_quiz._process(0.016)
@@ -88,5 +92,9 @@ func run() -> void:
 	for issue in quiz_report.failures:
 		check(false, str(issue))
 	check(quiz_report.failures.is_empty(), "cage quiz integration: %d checks" % quiz_report.total)
+	var teacher_report: Dictionary = await load("res://tests/teacher_behavior_integration.gd").new().run(self)
+	for issue in teacher_report.failures:
+		check(false, str(issue))
+	check(teacher_report.failures.is_empty(), "teacher behavior integration: %d checks" % teacher_report.total)
 	print("COLLEGE_TEST_FAILURES=", failures)
 	quit(failures)

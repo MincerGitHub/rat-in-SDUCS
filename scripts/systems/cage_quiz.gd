@@ -1,6 +1,7 @@
 extends Node3D
 ## One reusable rescue round. No per-match capture limit.
 signal escaped
+signal escape_taunt_requested
 signal failed(reason: String)
 
 const TIME_LIMIT := 60.0
@@ -16,6 +17,9 @@ var answered_count := 0
 var time_left := TIME_LIMIT
 var deadline_msec := 0
 var escape_delay := 0.0
+var escape_taunt_started := false
+var cage_camera_transform := Transform3D.IDENTITY
+var cage_camera_offset := 0.0
 var question_bank: Array = []
 var round_questions: Array = []
 var choices: Array = []
@@ -51,6 +55,8 @@ func _ready() -> void:
 			lock.material_override = material
 			lock_materials.append(material)
 	$CageCamera.look_at($Prisoner.global_position + Vector3.UP * 0.6)
+	cage_camera_transform = $CageCamera.transform
+	cage_camera_offset = $CageCamera.h_offset
 	build_ui()
 	visible = false
 
@@ -239,6 +245,12 @@ func start() -> void:
 	if door_tween:
 		door_tween.kill()
 	$Gate.rotation.y = 0.0
+	escape_taunt_started = false
+	$CageCamera.transform = cage_camera_transform
+	$CageCamera.h_offset = cage_camera_offset
+	question_panel.show()
+	caption_label.text = "助教的小考"
+	subtitle_label.text = "答对一道，解开一把锁。\n三把锁全部打开，就自由了。"
 	active = true
 	escaping = false
 	awaiting_next = false
@@ -265,15 +277,31 @@ func _process(delta: float) -> void:
 	if not active:
 		return
 	if escaping:
-		escape_delay -= delta
-		if escape_delay <= 0:
-			active = false
-			overlay.hide()
-			escaped.emit()
+		if not escape_taunt_started:
+			escape_delay -= delta
+			if escape_delay <= 0:
+				begin_escape_taunt()
 		return
 	update_time()
 	if time_left <= 0:
 		fail_round("答题超时：未能在 60 秒内解开三把锁")
+
+func begin_escape_taunt() -> void:
+	escape_taunt_started = true
+	question_panel.hide()
+	caption_label.text = "逃脱成功！"
+	subtitle_label.text = "喵～这也想困住我？"
+	$CageCamera.h_offset = 0.0
+	$CageCamera.position = Vector3(2.4, 1.8, 5.2)
+	$CageCamera.look_at(global_position + Vector3(0.15, 0.6, 1.5))
+	escape_taunt_requested.emit()
+
+func finish_escape_taunt() -> void:
+	if not active or not escaping or not escape_taunt_started:
+		return
+	active = false
+	overlay.hide()
+	escaped.emit()
 
 func show_question() -> void:
 	var question: Dictionary = round_questions[answered_count]
@@ -319,7 +347,7 @@ func submit_answer(index: int) -> void:
 	feedback_label.add_theme_color_override("font_color", Color("#8ce6ba") if correct else Color("#ffb19d"))
 	if correct_count >= REQUIRED_CORRECT:
 		escaping = true
-		escape_delay = 1.2
+		escape_delay = 0.85
 		timer_label.text = "三把锁已解开 · 逃脱成功"
 		door_tween = create_tween()
 		door_tween.tween_property($Gate, "rotation:y", -PI * 0.6, 0.8)

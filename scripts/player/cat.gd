@@ -2,6 +2,11 @@ extends CharacterBody3D
 
 signal noise_made(location: Vector3, radius: float)
 signal interact_pressed
+signal escape_taunt_finished
+
+var escape_taunting := false
+var escape_taunt_tween: Tween
+var escape_taunt_audio: AudioStreamPlayer
 
 var camera_pivot: Node3D
 var visual: Node3D
@@ -22,6 +27,11 @@ func _ready() -> void:
 	collision.position.y = 0.25
 	add_child(collision)
 	visual = $CatVisual
+	escape_taunt_audio = AudioStreamPlayer.new()
+	escape_taunt_audio.name = "EscapeTauntSound"
+	escape_taunt_audio.stream = preload("res://assets/audio/escape_taunt.wav")
+	escape_taunt_audio.volume_db = -8.0
+	add_child(escape_taunt_audio)
 	camera_pivot = Node3D.new()
 	camera_pivot.position.y = 0.45
 	add_child(camera_pivot)
@@ -36,6 +46,42 @@ func _ready() -> void:
 	boom.add_child(camera)
 	camera_pivot.rotation.x = deg_to_rad(-18)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func play_escape_taunt(exit_position: Vector3) -> void:
+	if escape_taunting:
+		return
+	escape_taunting = true
+	var base_visual := visual.transform
+	var head := visual.get_node("Head") as Node3D
+	var tail := visual.get_node("Tail") as Node3D
+	var base_head := head.transform
+	var base_tail := tail.transform
+	escape_taunt_tween = create_tween()
+	escape_taunt_tween.set_trans(Tween.TRANS_SINE)
+	# Hop through the open gate, turn back and flick the tail four times.
+	escape_taunt_tween.tween_property(self, "global_position", exit_position, 0.32)
+	escape_taunt_tween.parallel().tween_property(visual, "rotation:y", PI - 0.3, 0.32)
+	escape_taunt_tween.parallel().tween_property(visual, "position:y", base_visual.origin.y + 0.24, 0.16)
+	escape_taunt_tween.tween_property(visual, "position:y", base_visual.origin.y, 0.14)
+	escape_taunt_tween.tween_callback(escape_taunt_audio.play)
+	escape_taunt_tween.tween_property(head, "rotation:x", head.rotation.x - 0.18, 0.12)
+	for i in range(4):
+		var side := -1.0 if i % 2 == 0 else 1.0
+		escape_taunt_tween.tween_property(tail, "rotation:y", side * 0.7, 0.14)
+		escape_taunt_tween.parallel().tween_property(visual, "rotation:y", PI + side * 0.25, 0.14)
+		escape_taunt_tween.parallel().tween_property(visual, "rotation:z", side * 0.09, 0.14)
+		escape_taunt_tween.parallel().tween_property(head, "rotation:z", side * 0.12, 0.14)
+	escape_taunt_tween.tween_interval(0.26)
+	escape_taunt_tween.tween_property(visual, "transform", base_visual, 0.2)
+	escape_taunt_tween.parallel().tween_property(head, "transform", base_head, 0.2)
+	escape_taunt_tween.parallel().tween_property(tail, "transform", base_tail, 0.2)
+	escape_taunt_tween.tween_callback(func():
+		visual.transform = base_visual
+		head.transform = base_head
+		tail.transform = base_tail
+		escape_taunting = false
+		escape_taunt_finished.emit()
+	)
 
 func is_hidden_from_teacher() -> bool:
 	if hiding:

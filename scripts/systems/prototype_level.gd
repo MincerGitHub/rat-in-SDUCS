@@ -20,6 +20,9 @@ var geometry_process_mode := Node.PROCESS_MODE_INHERIT
 var result_overlay: Control
 var result_button: Button
 var finished := false
+var capturing := false
+var capture_camera: Camera3D
+var capture_lift_tween: Tween
 var hiding_entrance := Vector3(-12, 0, 6.4)
 var hiding_inside := Vector3(-12, 0, 7.4)
 var spawn_markers: Array[Marker3D] = []
@@ -55,8 +58,14 @@ func _ready() -> void:
 	cage_quiz = preload("res://scenes/objects/quiz_cage.tscn").instantiate()
 	add_child(cage_quiz)
 	cage_quiz.escaped.connect(escape_cage)
+	cage_quiz.escape_taunt_requested.connect(func():
+		cat.play_escape_taunt(cage_quiz.global_position + Vector3(0.15, 0.08, 1.65))
+	)
+	cat.escape_taunt_finished.connect(cage_quiz.finish_escape_taunt)
 	cage_quiz.failed.connect(func(reason: String): end_game(false, reason))
 	$Teacher.caught.connect(capture_cat)
+	$Teacher/TeacherVisual.capture_grabbed.connect(lift_captured_cat)
+	$Teacher/TeacherVisual.capture_finished.connect(begin_cage_quiz)
 	update_status()
 	$Teacher.set_physics_process(game_state.match_active)
 	status_label.visible = game_state.match_active
@@ -142,7 +151,7 @@ func update_status() -> void:
 	status_label.text = "任务：%s 啃断电线  %s 偷走鼠标  %s 触发铃声\nWASD 移动 | Shift 潜行 | 空格跳跃 | E互动 | 站到色块回猫窝" % ["[完成]" if game_state.completed.has("cable") else "[ ]", "[完成]" if game_state.completed.has("mouse") else "[ ]", "[完成]" if game_state.completed.has("bell") else "[ ]"]
 
 func _process(delta: float) -> void:
-	if not game_state.match_active or finished or cage_quiz.active:
+	if not game_state.match_active or finished or capturing or cage_quiz.active:
 		return
 	for pad in return_pads:
 		if Vector2(cat.global_position.x - pad.global_position.x, cat.global_position.z - pad.global_position.z).length() < 1.0:
@@ -189,7 +198,7 @@ func _process(delta: float) -> void:
 		end_game(true)
 
 func interact() -> void:
-	if not game_state.match_active or finished or cage_quiz.active:
+	if not game_state.match_active or finished or capturing or cage_quiz.active:
 		return
 	if current_target == "hiding":
 		cat.hiding = not cat.hiding
@@ -199,7 +208,7 @@ func interact() -> void:
 		complete_objective(current_target)
 
 func complete_objective(key: String) -> void:
-	if not game_state.match_active or finished or cage_quiz.active or game_state.completed.has(key):
+	if not game_state.match_active or finished or capturing or cage_quiz.active or game_state.completed.has(key):
 		return
 	game_state.complete_objective(key)
 	var object: Node3D = objectives[key]
@@ -226,8 +235,9 @@ func emit_noise(location: Vector3, radius: float) -> void:
 	$Teacher.hear(location, radius)
 
 func capture_cat() -> void:
-	if not game_state.match_active or finished or cage_quiz.active or $Teacher.capture_grace_left > 0:
+	if not game_state.match_active or finished or capturing or cage_quiz.active or $Teacher.capture_grace_left > 0:
 		return
+	capturing = true
 	captured_transform = cat.global_transform
 	captured_visual_rotation = cat.visual.rotation
 	captured_physics_enabled = cat.is_physics_processing()
@@ -241,9 +251,59 @@ func capture_cat() -> void:
 	cat.set_physics_process(false)
 	$Teacher.set_physics_process(false)
 	$LevelGeometry.process_mode = Node.PROCESS_MODE_DISABLED
-	cat.global_position = cage_quiz.get_node("Prisoner").global_position
-	cat.visual.rotation = Vector3.ZERO
+	$Teacher.velocity = Vector3.ZERO
+	var offset: Vector3 = cat.global_position - $Teacher.global_position
+	if Vector2(offset.x, offset.z).length() > 0.01:
+		$Teacher.rotation.y = atan2(-offset.x, -offset.z)
 	status_label.hide()
+	prompt_label.text = "被助教抓住了！"
+	prompt_label.show()
+	$Teacher.label.hide()
+	$Objectives.hide()
+	show_capture_camera()
+	$Teacher/TeacherVisual.play_capture()
+
+func show_capture_camera() -> void:
+	if capture_camera == null:
+		capture_camera = Camera3D.new()
+		capture_camera.name = "CaptureCamera"
+		capture_camera.fov = 48
+		add_child(capture_camera)
+	var teacher: CharacterBody3D = $Teacher
+	var forward := -teacher.global_basis.z
+	var right := teacher.global_basis.x
+	var focus := teacher.global_position + forward * 0.35 + Vector3.UP * 0.8
+	var best_position := focus + Vector3.UP
+	var best_distance := 0.0
+	for side in [-1.0, 1.0]:
+		var candidate: Vector3 = teacher.global_position + forward * 1.2 + right * side * 2.25 + Vector3.UP * 1.45
+		var query := PhysicsRayQueryParameters3D.create(focus, candidate, 1)
+		var hit := get_world_3d().direct_space_state.intersect_ray(query)
+		if not hit.is_empty():
+			candidate = hit.position + hit.normal * 0.15
+		var distance := candidate.distance_to(focus)
+		if distance > best_distance:
+			best_distance = distance
+			best_position = candidate
+	capture_camera.global_position = best_position
+	capture_camera.look_at(focus)
+	capture_camera.make_current()
+
+func lift_captured_cat() -> void:
+	if not capturing or finished:
+		return
+	cat.visual.rotation = Vector3.ZERO
+	capture_lift_tween = create_tween().set_parallel(true)
+	capture_lift_tween.tween_property(cat, "global_position", $Teacher.to_global(Vector3(0, 0.64, -0.45)), 0.18)
+	capture_lift_tween.tween_property(cat, "rotation:y", $Teacher.rotation.y + PI * 0.5, 0.18)
+
+func begin_cage_quiz() -> void:
+	if not capturing or finished:
+		return
+	capturing = false
+	cat.global_position = cage_quiz.get_node("Prisoner").global_position
+	cat.rotation = Vector3.ZERO
+	cat.visual.rotation = Vector3.ZERO
 	prompt_label.hide()
 	cage_quiz.start()
 
@@ -257,6 +317,8 @@ func escape_cage() -> void:
 	cage_quiz.hide()
 	$LevelGeometry.process_mode = geometry_process_mode
 	$Teacher.resume_after_escape(5.0)
+	$Teacher.label.show()
+	$Objectives.show()
 	status_label.show()
 	prompt_label.show()
 	update_status()
@@ -266,6 +328,10 @@ func end_game(won: bool, reason: String = "") -> void:
 	if finished:
 		return
 	finished = true
+	capturing = false
+	$Teacher/TeacherVisual.cancel_capture()
+	if capture_lift_tween:
+		capture_lift_tween.kill()
 	cage_quiz.active = false
 	cage_quiz.overlay.hide()
 	cat.set_physics_process(false)
@@ -282,7 +348,7 @@ func end_game(won: bool, reason: String = "") -> void:
 	result_button.grab_focus()
 
 func return_home(_reason: String) -> void:
-	if cage_quiz.active:
+	if capturing or cage_quiz.active:
 		return
 	if not finished:
 		game_state.leave_classroom()

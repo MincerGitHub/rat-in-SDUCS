@@ -1,34 +1,11 @@
-[gd_scene format=3 uid="uid://bb2alf1ks4pp5"]
+[gd_scene load_steps=3 format=3 uid="uid://bb2alf1ks4pp5"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ijgu3"]
-albedo_color = Color(0.25882354, 0.39215687, 0.6117647, 1)
+[ext_resource type="Script" path="res://scripts/ai/teacher_visual.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/teaching_assistant/kenney/character-male-e.glb" id="2"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_c3j8w"]
-material = SubResource("StandardMaterial3D_ijgu3")
-radius = 0.27
-height = 1.7
+[node name="TeacherVisual" type="Node3D"]
+script = ExtResource("1")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c3j8w"]
-albedo_color = Color(0.9490196, 0.7529412, 0.49803922, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_8o6t6"]
-size = Vector3(0.16, 0.16, 0.24)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rnwew"]
-albedo_color = Color(2.37961, 2.37961, 2.37961, 1)
-
-[sub_resource type="SphereMesh" id="SphereMesh_fbh1i"]
-material = SubResource("StandardMaterial3D_rnwew")
-
-[node name="TeacherVisual" type="MeshInstance3D" unique_id=914969582]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
-mesh = SubResource("CapsuleMesh_c3j8w")
-
-[node name="FacingMarker" type="MeshInstance3D" parent="." unique_id=1168776804]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5500001, -0.17618507)
-material_override = SubResource("StandardMaterial3D_c3j8w")
-mesh = SubResource("BoxMesh_8o6t6")
-
-[node name="Hair" type="MeshInstance3D" parent="." unique_id=1663821663]
-transform = Transform3D(0.506689, 0, 0, 0, 0.506689, 0, 0, 0, 0.506689, 0, 0.630291, 0)
-mesh = SubResource("SphereMesh_fbh1i")
+[node name="Model" parent="." instance=ExtResource("2")]
+rotation = Vector3(0, 3.14159265358979, 0)
+scale = Vector3(2.24, 2.55, 2.55)

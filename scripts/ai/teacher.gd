@@ -5,14 +5,14 @@ signal caught
 var cat: CharacterBody3D
 
 @export_category("教师行为参数")
-@export var patrol_speed: float = 1.2
-@export var investigate_speed: float = 1.0
-@export var chase_speed: float = 2.2
+@export var patrol_speed: float = 1.8
+@export var investigate_speed: float = 2.5
+@export var chase_speed: float = 4.0
 @export var vision_range: float = 9.0
 @export var catch_distance: float = 0.8
 @export var lost_sight_time: float = 3.0
 @export var wait_at_destination: float = 2.5
-@export var path_rebuild_interval: float = 0.5
+@export var path_rebuild_interval: float = 0.25
 
 const NAV_ORIGIN := Vector2(-76, -32)
 const NAV_SIZE := Vector2i(304, 128)
@@ -24,6 +24,7 @@ var patrol_index := 0
 var state := "巡逻"
 var destination := Vector3.ZERO
 var path: Array[Vector2i] = []
+var path_index := 0
 var path_timer := 0.0
 var wait_timer := 0.0
 var lost_timer := 0.0
@@ -39,6 +40,7 @@ func resume_after_escape(safe_seconds: float) -> void:
 	patrol_index = (patrol_index + 1) % points.size()
 	destination = points[patrol_index]
 	path.clear()
+	path_index = 0
 	path_timer = 0.0
 	wait_timer = 0.0
 	lost_timer = 0.0
@@ -148,7 +150,7 @@ func _physics_process(delta: float) -> void:
 				destination = trace.global_position
 				path_timer = 0
 				break
-	label.text = state
+	label.text = "助教 · " + state
 	var target_flat := Vector2(destination.x - global_position.x, destination.z - global_position.z)
 	if target_flat.length() < 0.7:
 		velocity.x = 0
@@ -167,10 +169,18 @@ func _physics_process(delta: float) -> void:
 			var start_cell := find_open_cell(cell_from_world(global_position))
 			var end_cell := find_open_cell(cell_from_world(destination))
 			path.assign(grid.get_id_path(start_cell, end_cell))
+			path_index = 1 if path.size() > 1 else 0
 			path_timer = path_rebuild_interval
+		# Consume reached waypoints between replans; higher speed must not
+		# oscillate around path[1] for the rest of the rebuild interval.
+		while path_index < path.size():
+			var waypoint := world_from_cell(path[path_index])
+			if Vector2(waypoint.x - global_position.x, waypoint.z - global_position.z).length() > 0.12:
+				break
+			path_index += 1
 		var next := global_position if path.is_empty() else destination
-		if path.size() > 1:
-			next = world_from_cell(path[1])
+		if path_index < path.size():
+			next = world_from_cell(path[path_index])
 		var dir := Vector3(next.x - global_position.x, 0, next.z - global_position.z).normalized()
 		if dir.length() > 0.1:
 			facing = dir
@@ -180,6 +190,7 @@ func _physics_process(delta: float) -> void:
 			speed = investigate_speed
 		elif state == "追逐":
 			speed = chase_speed
+		speed = minf(speed, Vector2(next.x - global_position.x, next.z - global_position.z).length() / maxf(delta, 0.001))
 		velocity.x = dir.x * speed
 		velocity.z = dir.z * speed
 	move_and_slide()
