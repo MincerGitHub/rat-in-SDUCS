@@ -1,6 +1,5 @@
 extends Node3D
 
-const HOME_SCENE_PATH := "res://scenes/levels/cat_home.tscn"
 const COLLEGE_SPAWNS := ["Spawn_A", "Spawn_B", "Spawn_C", "Spawn_D"]
 
 var cat: CharacterBody3D
@@ -33,9 +32,9 @@ func _ready() -> void:
 	cat = $Cat
 	for marker_name in COLLEGE_SPAWNS:
 		spawn_markers.append($LevelGeometry.get_node(marker_name))
-	var spawn_index: int = game_state.selected_spawn
-	if spawn_index >= 0:
-		cat.global_position = spawn_markers[spawn_index].global_position
+	cat.global_position = Vector3(6.48, 4.4, 16.6)
+	cat.camera_pivot.rotation.y = PI
+	$LevelGeometry/RooftopCatHouse/StartSign.game_started.connect(_on_game_started)
 	$Teacher.global_position = $LevelGeometry/TeacherSpawn.global_position
 	hiding_entrance = $LevelGeometry/HideEntrance.global_position
 	hiding_inside = $LevelGeometry/HideInside.global_position
@@ -58,6 +57,13 @@ func _ready() -> void:
 	cage_quiz.escaped.connect(escape_cage)
 	cage_quiz.failed.connect(func(reason: String): end_game(false, reason))
 	$Teacher.caught.connect(capture_cat)
+	update_status()
+	$Teacher.set_physics_process(game_state.match_active)
+	status_label.visible = game_state.match_active
+
+func _on_game_started() -> void:
+	$Teacher.set_physics_process(true)
+	status_label.show()
 	update_status()
 
 func build_return_pads() -> void:
@@ -136,7 +142,7 @@ func update_status() -> void:
 	status_label.text = "任务：%s 啃断电线  %s 偷走鼠标  %s 触发铃声\nWASD 移动 | Shift 潜行 | 空格跳跃 | E互动 | 站到色块回猫窝" % ["[完成]" if game_state.completed.has("cable") else "[ ]", "[完成]" if game_state.completed.has("mouse") else "[ ]", "[完成]" if game_state.completed.has("bell") else "[ ]"]
 
 func _process(delta: float) -> void:
-	if finished or cage_quiz.active:
+	if not game_state.match_active or finished or cage_quiz.active:
 		return
 	for pad in return_pads:
 		if Vector2(cat.global_position.x - pad.global_position.x, cat.global_position.z - pad.global_position.z).length() < 1.0:
@@ -183,7 +189,7 @@ func _process(delta: float) -> void:
 		end_game(true)
 
 func interact() -> void:
-	if finished or cage_quiz.active:
+	if not game_state.match_active or finished or cage_quiz.active:
 		return
 	if current_target == "hiding":
 		cat.hiding = not cat.hiding
@@ -193,7 +199,7 @@ func interact() -> void:
 		complete_objective(current_target)
 
 func complete_objective(key: String) -> void:
-	if finished or cage_quiz.active or game_state.completed.has(key):
+	if not game_state.match_active or finished or cage_quiz.active or game_state.completed.has(key):
 		return
 	game_state.complete_objective(key)
 	var object: Node3D = objectives[key]
@@ -220,7 +226,7 @@ func emit_noise(location: Vector3, radius: float) -> void:
 	$Teacher.hear(location, radius)
 
 func capture_cat() -> void:
-	if finished or cage_quiz.active or $Teacher.capture_grace_left > 0:
+	if not game_state.match_active or finished or cage_quiz.active or $Teacher.capture_grace_left > 0:
 		return
 	captured_transform = cat.global_transform
 	captured_visual_rotation = cat.visual.rotation
@@ -280,10 +286,13 @@ func return_home(_reason: String) -> void:
 		return
 	if not finished:
 		game_state.leave_classroom()
-	var home: Node = load(HOME_SCENE_PATH).instantiate()
-	get_tree().root.add_child(home)
-	get_tree().current_scene = home
-	queue_free()
+	if finished:
+		get_tree().reload_current_scene()
+		return
+	cat.global_position = Vector3(6.48, 4.4, 16.6)
+	cat.velocity = Vector3.ZERO
+	cat.camera_pivot.rotation.y = PI
+
 
 func box(parent: Node3D, object_name: String, size: Vector3, pos: Vector3, color: Color) -> StaticBody3D:
 	var body := StaticBody3D.new()

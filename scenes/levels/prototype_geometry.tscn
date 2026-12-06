@@ -14,6 +14,11 @@
 [ext_resource type="PackedScene" uid="uid://1aj312ubokcm" path="res://assets/models/AED/纹理.glb" id="12_d4jn1"]
 [ext_resource type="PackedScene" uid="uid://dgq2l14ogy808" path="res://assets/models/文件打印机/纹理.glb" id="13_qe3f0"]
 [ext_resource type="PackedScene" uid="uid://b6n8cny3ukw7f" path="res://assets/models/自动报账投递机/纹理.glb" id="14_sk062"]
+[ext_resource type="Material" path="res://assets/cat_roof_logo.tres" id="15_d4jn1"]
+[ext_resource type="Script" uid="uid://cdxke41ue5p60" path="res://scripts/systems/cat_portal.gd" id="16_sk062"]
+[ext_resource type="Material" path="res://assets/cat_portal.tres" id="17_j07tx"]
+[ext_resource type="AudioStream" uid="uid://dvh6fawopphuo" path="res://assets/audio/cat_spiral_oiia.ogg" id="18_j07tx"]
+[ext_resource type="Script" uid="uid://cklc2d3dgie4m" path="res://scripts/systems/cat_start_sign.gd" id="19_start_sign"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kuqtn"]
 albedo_color = Color(0.8509804, 0.8235294, 0.72156864, 1)
@@ -2176,9 +2181,6 @@ size = Vector3(51.282883, 0.2, 11.471171)
 [sub_resource type="BoxMesh" id="BoxMesh_yaqil"]
 size = Vector3(51.957657, 0.2, 11.471171)
 
-[sub_resource type="BoxMesh" id="BoxMesh_0pm3v"]
-size = Vector3(103.24054, 0.2, 11.471171)
-
 [sub_resource type="BoxMesh" id="BoxMesh_qt8j7"]
 size = Vector3(22.942343, 0.2, 36.43784)
 
@@ -2190,6 +2192,18 @@ size = Vector3(4.048649, 0.2, 2.699099)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ntg1k"]
 size = Vector3(4.048649, 0.2, 2.699099)
+
+[sub_resource type="BoxMesh" id="BoxMesh_52rq7"]
+size = Vector3(56.92795, 0.2, 11.471171)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8m73x"]
+size = Vector3(45.412586, 0.2, 11.471171)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n437x"]
+size = Vector3(0.9, 0.2, 4.369454)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c6t8o"]
+size = Vector3(0.9, 0.2, 6.2017174)
 
 [sub_resource type="Environment" id="Environment_qroq1"]
 background_mode = 1
@@ -10865,11 +10879,23 @@ size = Vector3(0.9085416, 0.045, 0.08)
 render_priority = 0
 shader = ExtResource("3_7525o")
 
-[sub_resource type="BoxMesh" id="BoxMesh_mmtbx"]
-size = Vector3(1.19292, 4, 1.2246583)
+[sub_resource type="BoxMesh" id="BoxMesh_qroq1"]
+size = Vector3(0.1, 4, 1.2246583)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_odjyx"]
-size = Vector3(1.19292, 4, 1.2246583)
+[sub_resource type="BoxShape3D" id="BoxShape3D_d4jn1"]
+size = Vector3(0.1, 4, 1.2246583)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qe3f0"]
+size = Vector3(0.99292, 4, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sk062"]
+size = Vector3(0.99292, 4, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j07tx"]
+size = Vector3(0.99292, 4, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c6t8o"]
+size = Vector3(0.99292, 4, 0.1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ddggj"]
 size = Vector3(1.3762165, 3.93, 0.012)
@@ -11114,6 +11140,1163 @@ size = Vector3(0.378967, 1.081429, 0.367765)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_j07tx"]
 size = Vector3(0.380338, 1.073257, 0.383514)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qroq1"]
+albedo_color = Color(0.3, 0.145, 0.065, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d4jn1"]
+albedo_color = Color(0.3, 0.145, 0.065, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qe3f0"]
+albedo_color = Color(0.3, 0.145, 0.065, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sk062"]
+albedo_color = Color(0.3, 0.145, 0.065, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bqru8"]
+albedo_color = Color(0.91, 0.49, 0.62, 1)
+roughness = 0.93
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chvh7"]
+albedo_color = Color(0.91, 0.49, 0.62, 1)
+roughness = 0.93
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jlh6y"]
+albedo_color = Color(0.91, 0.49, 0.62, 1)
+roughness = 0.93
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_roi62"]
+albedo_color = Color(0.91, 0.49, 0.62, 1)
+roughness = 0.93
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4aagx"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+roughness = 0.93
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vidqj"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+roughness = 0.93
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q12tt"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+roughness = 0.93
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fs0ca"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+roughness = 0.93
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j07tx"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_52rq7"]
+top_radius = 4.8
+bottom_radius = 4.8
+height = 0.035
+radial_segments = 128
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8m73x"]
+albedo_color = Color(0.68, 0.44, 0.25, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_n437x"]
+top_radius = 4.66
+bottom_radius = 4.66
+height = 0.04
+radial_segments = 128
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c6t8o"]
+albedo_color = Color(0.53, 0.34, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_iryfr"]
+size = Vector3(1.6041197, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yi3c7"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5qfsv"]
+size = Vector3(2.6254904, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uv4pm"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bqru8"]
+size = Vector3(3.331366, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hmk3r"]
+albedo_color = Color(0.53, 0.34, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_irohl"]
+size = Vector3(3.8971272, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_so0xs"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4aagx"]
+size = Vector3(4.3774424, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x6tv5"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6awp3"]
+size = Vector3(4.7980413, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pkvab"]
+albedo_color = Color(0.53, 0.34, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x6u17"]
+size = Vector3(5.1735096, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aq5hi"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4fq4i"]
+size = Vector3(5.5130754, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lbo6d"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ymexl"]
+size = Vector3(5.8230233, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q52mq"]
+albedo_color = Color(0.53, 0.34, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x856w"]
+size = Vector3(6.107864, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j2t0f"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rxlhl"]
+size = Vector3(6.3709655, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nmk4p"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xy6yf"]
+size = Vector3(6.6149225, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w76qs"]
+albedo_color = Color(0.53, 0.34, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xi10n"]
+size = Vector3(6.8417835, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_parj1"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sn4v4"]
+size = Vector3(7.053198, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wx6jx"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0a1af"]
+size = Vector3(7.2505174, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dx3xv"]
+albedo_color = Color(0.53, 0.34, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7k430"]
+size = Vector3(7.434864, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wj2t6"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c53ms"]
+size = Vector3(7.6071806, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3aokd"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lua3b"]
+size = Vector3(7.7682686, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_451f0"]
+albedo_color = Color(0.53, 0.34, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hcf4k"]
+size = Vector3(7.918813, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yd55t"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_80m3m"]
+size = Vector3(8.059404, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dixpw"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d88pc"]
+size = Vector3(8.190556, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xsgd7"]
+albedo_color = Color(0.53, 0.34, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i4e8f"]
+size = Vector3(8.312714, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_phrxr"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tys62"]
+size = Vector3(8.426269, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qgb4j"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xmfsf"]
+size = Vector3(8.531565, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_auaqm"]
+albedo_color = Color(0.53, 0.34, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4goop"]
+size = Vector3(8.628905, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i6qg1"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6b4lk"]
+size = Vector3(8.7185545, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vlro3"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n56vb"]
+size = Vector3(8.80075, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q16oe"]
+albedo_color = Color(0.53, 0.34, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qo8ku"]
+size = Vector3(8.875697, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d5p56"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2lr6t"]
+size = Vector3(8.943579, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_54ecv"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n47ad"]
+size = Vector3(9.004555, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fs30t"]
+albedo_color = Color(0.53, 0.34, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xhefq"]
+size = Vector3(9.0587635, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dvtj4"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u2bno"]
+size = Vector3(9.106327, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_54ytq"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_t674g"]
+size = Vector3(9.147349, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6810m"]
+albedo_color = Color(0.53, 0.34, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5qyx1"]
+size = Vector3(9.181917, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0usmm"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jriqn"]
+size = Vector3(9.210103, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wr3n1"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_neik7"]
+size = Vector3(9.231966, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tpqcm"]
+albedo_color = Color(0.53, 0.34, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j02j6"]
+size = Vector3(9.247551, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1sqjb"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_w5gyw"]
+size = Vector3(9.256889, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5jtrx"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gsvk5"]
+size = Vector3(9.26, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wlrqr"]
+albedo_color = Color(0.53, 0.34, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f8mml"]
+size = Vector3(9.256889, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_njxch"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o3nsk"]
+size = Vector3(9.247551, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d5jw8"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eyjum"]
+size = Vector3(9.231966, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o3qqe"]
+albedo_color = Color(0.53, 0.34, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_onw0a"]
+size = Vector3(9.210103, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0yijy"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3e138"]
+size = Vector3(9.181917, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wgtxk"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0q7ny"]
+size = Vector3(9.147349, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_547ex"]
+albedo_color = Color(0.53, 0.34, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6tgy5"]
+size = Vector3(9.106327, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3xi6f"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fhxet"]
+size = Vector3(9.0587635, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_em1x7"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_retio"]
+size = Vector3(9.004555, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gq5an"]
+albedo_color = Color(0.53, 0.34, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jsui1"]
+size = Vector3(8.943579, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pkc0f"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tlorb"]
+size = Vector3(8.875697, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rm53k"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jm66r"]
+size = Vector3(8.80075, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eo1a8"]
+albedo_color = Color(0.53, 0.34, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ls6gu"]
+size = Vector3(8.7185545, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7i1fu"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j0n6y"]
+size = Vector3(8.628905, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3uay1"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f8tml"]
+size = Vector3(8.531565, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_70104"]
+albedo_color = Color(0.53, 0.34, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r3im5"]
+size = Vector3(8.426269, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m8mhs"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ukaxx"]
+size = Vector3(8.312714, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ycaii"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_81bai"]
+size = Vector3(8.190556, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ssg7f"]
+albedo_color = Color(0.53, 0.34, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6xbvw"]
+size = Vector3(8.059404, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nw3v5"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uysnm"]
+size = Vector3(7.918813, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c73a3"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cilw7"]
+size = Vector3(7.7682686, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fvaot"]
+albedo_color = Color(0.53, 0.34, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_44pgg"]
+size = Vector3(7.6071806, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_utf3v"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yfxpb"]
+size = Vector3(7.434864, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kbowd"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qqrdp"]
+size = Vector3(7.2505174, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yoihp"]
+albedo_color = Color(0.53, 0.34, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qdfa6"]
+size = Vector3(7.053198, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u4761"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_v5tu6"]
+size = Vector3(6.8417835, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nuppv"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sdlne"]
+size = Vector3(6.6149225, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oljqp"]
+albedo_color = Color(0.53, 0.34, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_57cal"]
+size = Vector3(6.3709655, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_regpg"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_imtm7"]
+size = Vector3(6.107864, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bu6ex"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wxigr"]
+size = Vector3(5.8230233, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i4k7o"]
+albedo_color = Color(0.53, 0.34, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_v4dpw"]
+size = Vector3(5.5130754, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_baw1m"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bx1pg"]
+size = Vector3(5.1735096, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bnid"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m1ey3"]
+size = Vector3(4.7980413, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ev7n4"]
+albedo_color = Color(0.53, 0.34, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_k2mle"]
+size = Vector3(4.3774424, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8nmpg"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qtor0"]
+size = Vector3(3.8971272, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2s0vm"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_h1oqt"]
+size = Vector3(3.331366, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ckjjw"]
+albedo_color = Color(0.53, 0.34, 0.19, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rehph"]
+size = Vector3(2.6254904, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y7m5w"]
+albedo_color = Color(0.75, 0.54, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wr4we"]
+size = Vector3(1.6041197, 0.002, 0.018)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yrlr1"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_yfswr"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0drsy"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_qq6v8"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_707o7"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_k4mcd"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7pdau"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_m0nva"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_00r1v"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_rpy5d"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v3goe"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_sgc7p"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cm358"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_dgc2x"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kjeds"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_y12xo"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lvcw7"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_saonf"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8ub0q"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_y7kcq"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uqmid"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_pworq"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pl0dq"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_sv0cf"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jy2tl"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_2tmsm"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g4rkd"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_h0kp2"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ti32c"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_oem2p"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hd80q"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_aw5sq"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8y4hf"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_i00wx"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g6rwv"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_y0o7o"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tdmvc"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_hp20r"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fi2tq"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_2d35b"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0fs6j"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_3iu7r"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_edhhn"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_u3rpx"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dc7sa"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_o7psm"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t6eyr"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_hdvmo"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xudy6"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_f6mvo"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4i5xd"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_2ej28"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xcgjx"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_pwrbu"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7wqom"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_gyk0b"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y7f2q"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_0cicp"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nb4cm"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ppox5"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i5wsn"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_mk8wg"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7l08o"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_jahym"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d1nsw"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_irwtn"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tusek"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_18or6"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ainij"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_6ihlt"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0s7vc"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_l7uax"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bp2hh"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_kjn37"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jnvn5"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_38snf"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bp4eu"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_4u82f"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sv4id"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_0cioq"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iv3t1"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_xs1i4"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mu7ar"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_viwb8"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pfe7i"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_qlh3w"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_028rh"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_s4pvg"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lkf15"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_qu4y0"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7b8hs"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_toj26"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fqvbm"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ncs2p"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dbdq3"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_p2hsj"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rqeqm"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_aw2rb"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5nt0f"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_oa3gy"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3btax"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_1am7h"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u8dyg"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_4oexn"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mxuls"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_fxj05"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ai0gr"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_psl45"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gs2b8"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_iurim"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_34x81"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_4lfiq"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2vvat"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_nwcvl"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7xcpk"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_nqbvf"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qckrl"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_k64ky"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bp6dn"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_r2a25"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bdqv7"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_qvjqq"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0s3x7"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_fainx"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ce02q"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_40727"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pj1d0"]
+albedo_color = Color(0.98, 0.87, 0.72, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ldxal"]
+radius = 0.18
+height = 0.36
+radial_segments = 12
+rings = 6
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_qe3f0"]
+size = Vector2(6.8, 6.14)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_52rq7"]
+albedo_color = Color(0.22, 0.075, 0.025, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n437x"]
+albedo_color = Color(0.22, 0.075, 0.025, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iryfr"]
+albedo_color = Color(0.22, 0.075, 0.025, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5qfsv"]
+albedo_color = Color(0.22, 0.075, 0.025, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_irohl"]
+albedo_color = Color(0.22, 0.075, 0.025, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3578f"]
+albedo_color = Color(0.3, 0.145, 0.065, 1)
+roughness = 0.7
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_48fbj"]
+size = Vector3(2.1, 2.1, 0.65)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iryfr"]
+size = Vector3(1.05, 1.1, 1.3)
+
+[sub_resource type="QuadMesh" id="QuadMesh_c4sms"]
+size = Vector2(0.9, 0.81)
+
+[sub_resource type="QuadMesh" id="QuadMesh_33rai"]
+size = Vector2(3.28, 2.96)
+
+[sub_resource type="QuadMesh" id="QuadMesh_sk062"]
+size = Vector2(1.26, 1.134)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c4sms"]
+size = Vector3(1.3, 1.1, 1.05)
+
+[sub_resource type="QuadMesh" id="QuadMesh_gf0tr"]
+size = Vector2(1.26, 1.134)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qfj41"]
+size = Vector3(1.3, 1.1, 1.05)
 
 [node name="CatGameFloor" type="Node3D" unique_id=1288104347]
 script = ExtResource("1_ukw5w")
@@ -15033,11 +16216,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.10045, 4.1, -9.784234)
 material_override = SubResource("ShaderMaterial_3lc0u")
 mesh = SubResource("BoxMesh_yaqil")
 
-[node name="@MeshInstance3D@15" type="MeshInstance3D" parent="Ceilings" unique_id=1876017742]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33738738, 4.1, 11.133783)
-material_override = SubResource("ShaderMaterial_3lc0u")
-mesh = SubResource("BoxMesh_0pm3v")
-
 [node name="@MeshInstance3D@19" type="MeshInstance3D" parent="Ceilings" unique_id=1009676389]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.42883, 4.1, 23.617117)
 material_override = SubResource("ShaderMaterial_3lc0u")
@@ -15057,6 +16235,26 @@ mesh = SubResource("BoxMesh_tpxa8")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64.77838, 4.1, 43.185585)
 material_override = SubResource("ShaderMaterial_3lc0u")
 mesh = SubResource("BoxMesh_ntg1k")
+
+[node name="ShaftRoofWest" type="MeshInstance3D" parent="Ceilings" unique_id=1447148525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.493681, 4.1, 11.133783)
+material_override = SubResource("ShaderMaterial_3lc0u")
+mesh = SubResource("BoxMesh_52rq7")
+
+[node name="ShaftRoofEast" type="MeshInstance3D" parent="Ceilings" unique_id=1279694701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.57659, 4.1, 11.133783)
+material_override = SubResource("ShaderMaterial_3lc0u")
+mesh = SubResource("BoxMesh_8m73x")
+
+[node name="ShaftRoofNorth" type="MeshInstance3D" parent="Ceilings" unique_id=1385708311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4202957, 4.1, 7.5829244)
+material_override = SubResource("ShaderMaterial_3lc0u")
+mesh = SubResource("BoxMesh_n437x")
+
+[node name="ShaftRoofSouth" type="MeshInstance3D" parent="Ceilings" unique_id=186858120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4202957, 4.1, 13.76851)
+material_override = SubResource("ShaderMaterial_3lc0u")
+mesh = SubResource("BoxMesh_c6t8o")
 
 [node name="Signs" type="Node3D" parent="." unique_id=1173373070]
 
@@ -29196,14 +30394,38 @@ mesh = SubResource("BoxMesh_wpxqy")
 [node name="LobbyLeftColumn" type="StaticBody3D" parent="." unique_id=405968431]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.616756, 2, 10.46937)
 
-[node name="WallFinish" type="MeshInstance3D" parent="LobbyLeftColumn" unique_id=2033043489]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19646025, 0, -0.25171852)
+[node name="BackWall" type="MeshInstance3D" parent="LobbyLeftColumn" unique_id=1070877682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34999976, 0, -0.25171852)
 material_override = SubResource("ShaderMaterial_svcra")
-mesh = SubResource("BoxMesh_mmtbx")
+mesh = SubResource("BoxMesh_qroq1")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="LobbyLeftColumn" unique_id=803249828]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19646025, 0, -0.25171852)
-shape = SubResource("BoxShape3D_odjyx")
+[node name="BackWallCollision" type="CollisionShape3D" parent="LobbyLeftColumn" unique_id=1595247415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34999976, 0, -0.25171852)
+shape = SubResource("BoxShape3D_d4jn1")
+
+[node name="NorthWall" type="MeshInstance3D" parent="LobbyLeftColumn" unique_id=345721737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19646025, 0, -0.8140477)
+material_override = SubResource("ShaderMaterial_svcra")
+mesh = SubResource("BoxMesh_qe3f0")
+
+[node name="NorthWallCollision" type="CollisionShape3D" parent="LobbyLeftColumn" unique_id=63352456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19646025, 0, -0.8140477)
+shape = SubResource("BoxShape3D_sk062")
+
+[node name="SouthWall" type="MeshInstance3D" parent="LobbyLeftColumn" unique_id=2083759805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19646025, 0, 0.31061062)
+material_override = SubResource("ShaderMaterial_svcra")
+mesh = SubResource("BoxMesh_j07tx")
+
+[node name="SouthWallCollision" type="CollisionShape3D" parent="LobbyLeftColumn" unique_id=947017054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19646025, 0, 0.31061062)
+shape = SubResource("BoxShape3D_c6t8o")
+
+[node name="PortalWall" type="CSGBox3D" parent="LobbyLeftColumn" unique_id=515615699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7429203, 0, -0.25171852)
+use_collision = true
+size = Vector3(0.1, 4, 1.2246583)
+material = SubResource("ShaderMaterial_svcra")
 
 [node name="Room340GlassWalls" type="Node3D" parent="." unique_id=783166257]
 
@@ -29740,3 +30962,964 @@ metadata/_godot_ai_physics_v1 = {
 "source": NodePath("../../Mesh"),
 "version": 1
 }
+
+[node name="RooftopCatHouse" type="Node3D" parent="." unique_id=2141850013]
+
+[node name="FloorWest" type="CSGBox3D" parent="RooftopCatHouse" unique_id=1622144648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8752956, 4.26, 14.777652)
+use_collision = true
+size = Vector3(0.19, 0.12, 10.4)
+material = SubResource("StandardMaterial3D_qroq1")
+
+[node name="FloorEast" type="CSGBox3D" parent="RooftopCatHouse" unique_id=1213718457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.525296, 4.26, 14.777652)
+use_collision = true
+size = Vector3(9.31, 0.12, 10.4)
+material = SubResource("StandardMaterial3D_d4jn1")
+
+[node name="FloorNorth" type="CSGBox3D" parent="RooftopCatHouse" unique_id=1583470593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4202957, 4.26, 9.672651)
+use_collision = true
+size = Vector3(0.9, 0.12, 0.19)
+material = SubResource("StandardMaterial3D_qe3f0")
+
+[node name="FloorSouth" type="CSGBox3D" parent="RooftopCatHouse" unique_id=884210793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4202957, 4.26, 15.322652)
+use_collision = true
+size = Vector3(0.9, 0.12, 9.31)
+material = SubResource("StandardMaterial3D_sk062")
+
+[node name="PinkNorthWall" type="CSGBox3D" parent="RooftopCatHouse" unique_id=1472519499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.980296, 9.4, 9.637651)
+use_collision = true
+size = Vector3(10.4, 10.16, 0.12)
+material = SubResource("StandardMaterial3D_bqru8")
+
+[node name="PinkSouthWall" type="CSGBox3D" parent="RooftopCatHouse" unique_id=1432237808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.980296, 9.4, 19.917652)
+use_collision = true
+size = Vector3(10.4, 10.16, 0.12)
+material = SubResource("StandardMaterial3D_chvh7")
+
+[node name="PinkEastWall" type="CSGBox3D" parent="RooftopCatHouse" unique_id=1703687221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.120296, 9.4, 14.777652)
+use_collision = true
+size = Vector3(0.12, 10.16, 10.16)
+material = SubResource("StandardMaterial3D_jlh6y")
+
+[node name="PinkWestLower" type="CSGBox3D" parent="RooftopCatHouse" unique_id=502114464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.840296, 9.4, 14.777652)
+use_collision = true
+size = Vector3(0.12, 10.16, 10.16)
+material = SubResource("StandardMaterial3D_roi62")
+
+[node name="Roof" type="CSGBox3D" parent="RooftopCatHouse" unique_id=446633225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.980296, 14.54, 14.777652)
+use_collision = true
+size = Vector3(10.4, 0.12, 10.4)
+material = SubResource("StandardMaterial3D_4aagx")
+
+[node name="SkirtingNorth" type="CSGBox3D" parent="RooftopCatHouse" unique_id=272942898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.980296, 4.52, 9.712651)
+size = Vector3(10.16, 0.4, 0.035)
+material = SubResource("StandardMaterial3D_vidqj")
+
+[node name="SkirtingSouth" type="CSGBox3D" parent="RooftopCatHouse" unique_id=1947622622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.980296, 4.52, 19.842651)
+size = Vector3(10.16, 0.4, 0.035)
+material = SubResource("StandardMaterial3D_q12tt")
+
+[node name="SkirtingEast" type="CSGBox3D" parent="RooftopCatHouse" unique_id=807723697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.045296, 4.52, 14.777652)
+size = Vector3(0.035, 0.4, 10.16)
+material = SubResource("StandardMaterial3D_fs0ca")
+
+[node name="WarmInteriorLight" type="OmniLight3D" parent="RooftopCatHouse" unique_id=1652358163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.980296, 12.8, 14.777652)
+light_color = Color(1, 0.84, 0.75, 1)
+light_energy = 0.35
+omni_range = 12.0
+
+[node name="CircularCarpet" type="Node3D" parent="RooftopCatHouse" unique_id=678319182]
+transform = Transform3D(0.9, 0, 0, 0, 1, 0, 0, 0, 0.9, 9.980296, 4.32, 14.777652)
+
+[node name="CreamRoundBorder" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1319128585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+material_override = SubResource("StandardMaterial3D_j07tx")
+mesh = SubResource("CylinderMesh_52rq7")
+
+[node name="WoodToneRoundRug" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1277768149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+material_override = SubResource("StandardMaterial3D_8m73x")
+mesh = SubResource("CylinderMesh_n437x")
+
+[node name="WovenStripe00" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=720905336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -4.56)
+material_override = SubResource("StandardMaterial3D_c6t8o")
+mesh = SubResource("BoxMesh_iryfr")
+
+[node name="WovenStripe01" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1843175735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -4.44)
+material_override = SubResource("StandardMaterial3D_yi3c7")
+mesh = SubResource("BoxMesh_5qfsv")
+
+[node name="WovenStripe02" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=105160591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -4.32)
+material_override = SubResource("StandardMaterial3D_uv4pm")
+mesh = SubResource("BoxMesh_bqru8")
+
+[node name="WovenStripe03" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1038921220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -4.2)
+material_override = SubResource("StandardMaterial3D_hmk3r")
+mesh = SubResource("BoxMesh_irohl")
+
+[node name="WovenStripe04" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1075606592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -4.08)
+material_override = SubResource("StandardMaterial3D_so0xs")
+mesh = SubResource("BoxMesh_4aagx")
+
+[node name="WovenStripe05" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1285699007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -3.96)
+material_override = SubResource("StandardMaterial3D_x6tv5")
+mesh = SubResource("BoxMesh_6awp3")
+
+[node name="WovenStripe06" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1346775132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -3.84)
+material_override = SubResource("StandardMaterial3D_pkvab")
+mesh = SubResource("BoxMesh_x6u17")
+
+[node name="WovenStripe07" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=338910864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -3.72)
+material_override = SubResource("StandardMaterial3D_aq5hi")
+mesh = SubResource("BoxMesh_4fq4i")
+
+[node name="WovenStripe08" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=426366467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -3.6)
+material_override = SubResource("StandardMaterial3D_lbo6d")
+mesh = SubResource("BoxMesh_ymexl")
+
+[node name="WovenStripe09" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=599817161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -3.48)
+material_override = SubResource("StandardMaterial3D_q52mq")
+mesh = SubResource("BoxMesh_x856w")
+
+[node name="WovenStripe10" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1030278167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -3.36)
+material_override = SubResource("StandardMaterial3D_j2t0f")
+mesh = SubResource("BoxMesh_rxlhl")
+
+[node name="WovenStripe11" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1497469571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -3.24)
+material_override = SubResource("StandardMaterial3D_nmk4p")
+mesh = SubResource("BoxMesh_xy6yf")
+
+[node name="WovenStripe12" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=944938842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -3.12)
+material_override = SubResource("StandardMaterial3D_w76qs")
+mesh = SubResource("BoxMesh_xi10n")
+
+[node name="WovenStripe13" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=134213388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -3)
+material_override = SubResource("StandardMaterial3D_parj1")
+mesh = SubResource("BoxMesh_sn4v4")
+
+[node name="WovenStripe14" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1867915048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -2.88)
+material_override = SubResource("StandardMaterial3D_wx6jx")
+mesh = SubResource("BoxMesh_0a1af")
+
+[node name="WovenStripe15" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1277325120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -2.76)
+material_override = SubResource("StandardMaterial3D_dx3xv")
+mesh = SubResource("BoxMesh_7k430")
+
+[node name="WovenStripe16" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1302894889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -2.64)
+material_override = SubResource("StandardMaterial3D_wj2t6")
+mesh = SubResource("BoxMesh_c53ms")
+
+[node name="WovenStripe17" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1262630778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -2.52)
+material_override = SubResource("StandardMaterial3D_3aokd")
+mesh = SubResource("BoxMesh_lua3b")
+
+[node name="WovenStripe18" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1243215031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -2.4)
+material_override = SubResource("StandardMaterial3D_451f0")
+mesh = SubResource("BoxMesh_hcf4k")
+
+[node name="WovenStripe19" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=969064721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -2.28)
+material_override = SubResource("StandardMaterial3D_yd55t")
+mesh = SubResource("BoxMesh_80m3m")
+
+[node name="WovenStripe20" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=426844155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -2.16)
+material_override = SubResource("StandardMaterial3D_dixpw")
+mesh = SubResource("BoxMesh_d88pc")
+
+[node name="WovenStripe21" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1104022313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -2.04)
+material_override = SubResource("StandardMaterial3D_xsgd7")
+mesh = SubResource("BoxMesh_i4e8f")
+
+[node name="WovenStripe22" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1823378923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -1.92)
+material_override = SubResource("StandardMaterial3D_phrxr")
+mesh = SubResource("BoxMesh_tys62")
+
+[node name="WovenStripe23" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1600547898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -1.8)
+material_override = SubResource("StandardMaterial3D_qgb4j")
+mesh = SubResource("BoxMesh_xmfsf")
+
+[node name="WovenStripe24" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1229877534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -1.68)
+material_override = SubResource("StandardMaterial3D_auaqm")
+mesh = SubResource("BoxMesh_4goop")
+
+[node name="WovenStripe25" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1611108852]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -1.56)
+material_override = SubResource("StandardMaterial3D_i6qg1")
+mesh = SubResource("BoxMesh_6b4lk")
+
+[node name="WovenStripe26" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1047503210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -1.44)
+material_override = SubResource("StandardMaterial3D_vlro3")
+mesh = SubResource("BoxMesh_n56vb")
+
+[node name="WovenStripe27" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1322328354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -1.32)
+material_override = SubResource("StandardMaterial3D_q16oe")
+mesh = SubResource("BoxMesh_qo8ku")
+
+[node name="WovenStripe28" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=617726693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -1.2)
+material_override = SubResource("StandardMaterial3D_d5p56")
+mesh = SubResource("BoxMesh_2lr6t")
+
+[node name="WovenStripe29" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=204645918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -1.08)
+material_override = SubResource("StandardMaterial3D_54ecv")
+mesh = SubResource("BoxMesh_n47ad")
+
+[node name="WovenStripe30" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1937292073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -0.96)
+material_override = SubResource("StandardMaterial3D_fs30t")
+mesh = SubResource("BoxMesh_xhefq")
+
+[node name="WovenStripe31" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1957769193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -0.84)
+material_override = SubResource("StandardMaterial3D_dvtj4")
+mesh = SubResource("BoxMesh_u2bno")
+
+[node name="WovenStripe32" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1145028649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -0.72)
+material_override = SubResource("StandardMaterial3D_54ytq")
+mesh = SubResource("BoxMesh_t674g")
+
+[node name="WovenStripe33" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1395703590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -0.6)
+material_override = SubResource("StandardMaterial3D_6810m")
+mesh = SubResource("BoxMesh_5qyx1")
+
+[node name="WovenStripe34" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=245226858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -0.48)
+material_override = SubResource("StandardMaterial3D_0usmm")
+mesh = SubResource("BoxMesh_jriqn")
+
+[node name="WovenStripe35" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=805060489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -0.36)
+material_override = SubResource("StandardMaterial3D_wr3n1")
+mesh = SubResource("BoxMesh_neik7")
+
+[node name="WovenStripe36" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=556159766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -0.24)
+material_override = SubResource("StandardMaterial3D_tpqcm")
+mesh = SubResource("BoxMesh_j02j6")
+
+[node name="WovenStripe37" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=534084547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, -0.12)
+material_override = SubResource("StandardMaterial3D_1sqjb")
+mesh = SubResource("BoxMesh_w5gyw")
+
+[node name="WovenStripe38" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=208151726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 0)
+material_override = SubResource("StandardMaterial3D_5jtrx")
+mesh = SubResource("BoxMesh_gsvk5")
+
+[node name="WovenStripe39" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=41085755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 0.12)
+material_override = SubResource("StandardMaterial3D_wlrqr")
+mesh = SubResource("BoxMesh_f8mml")
+
+[node name="WovenStripe40" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=51595656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 0.24)
+material_override = SubResource("StandardMaterial3D_njxch")
+mesh = SubResource("BoxMesh_o3nsk")
+
+[node name="WovenStripe41" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=803806759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 0.36)
+material_override = SubResource("StandardMaterial3D_d5jw8")
+mesh = SubResource("BoxMesh_eyjum")
+
+[node name="WovenStripe42" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1433474726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 0.48)
+material_override = SubResource("StandardMaterial3D_o3qqe")
+mesh = SubResource("BoxMesh_onw0a")
+
+[node name="WovenStripe43" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=195129244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 0.6)
+material_override = SubResource("StandardMaterial3D_0yijy")
+mesh = SubResource("BoxMesh_3e138")
+
+[node name="WovenStripe44" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=2069322095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 0.72)
+material_override = SubResource("StandardMaterial3D_wgtxk")
+mesh = SubResource("BoxMesh_0q7ny")
+
+[node name="WovenStripe45" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1031552057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 0.84)
+material_override = SubResource("StandardMaterial3D_547ex")
+mesh = SubResource("BoxMesh_6tgy5")
+
+[node name="WovenStripe46" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=328018368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 0.96)
+material_override = SubResource("StandardMaterial3D_3xi6f")
+mesh = SubResource("BoxMesh_fhxet")
+
+[node name="WovenStripe47" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=799792468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 1.08)
+material_override = SubResource("StandardMaterial3D_em1x7")
+mesh = SubResource("BoxMesh_retio")
+
+[node name="WovenStripe48" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=742944040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 1.2)
+material_override = SubResource("StandardMaterial3D_gq5an")
+mesh = SubResource("BoxMesh_jsui1")
+
+[node name="WovenStripe49" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=229423927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 1.32)
+material_override = SubResource("StandardMaterial3D_pkc0f")
+mesh = SubResource("BoxMesh_tlorb")
+
+[node name="WovenStripe50" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=883302385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 1.44)
+material_override = SubResource("StandardMaterial3D_rm53k")
+mesh = SubResource("BoxMesh_jm66r")
+
+[node name="WovenStripe51" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1294758200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 1.56)
+material_override = SubResource("StandardMaterial3D_eo1a8")
+mesh = SubResource("BoxMesh_ls6gu")
+
+[node name="WovenStripe52" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1170806728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 1.68)
+material_override = SubResource("StandardMaterial3D_7i1fu")
+mesh = SubResource("BoxMesh_j0n6y")
+
+[node name="WovenStripe53" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=2117225778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 1.8)
+material_override = SubResource("StandardMaterial3D_3uay1")
+mesh = SubResource("BoxMesh_f8tml")
+
+[node name="WovenStripe54" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=437568861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 1.92)
+material_override = SubResource("StandardMaterial3D_70104")
+mesh = SubResource("BoxMesh_r3im5")
+
+[node name="WovenStripe55" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1273571521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 2.04)
+material_override = SubResource("StandardMaterial3D_m8mhs")
+mesh = SubResource("BoxMesh_ukaxx")
+
+[node name="WovenStripe56" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1105575302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 2.16)
+material_override = SubResource("StandardMaterial3D_ycaii")
+mesh = SubResource("BoxMesh_81bai")
+
+[node name="WovenStripe57" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=126362923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 2.28)
+material_override = SubResource("StandardMaterial3D_ssg7f")
+mesh = SubResource("BoxMesh_6xbvw")
+
+[node name="WovenStripe58" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1086783582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 2.4)
+material_override = SubResource("StandardMaterial3D_nw3v5")
+mesh = SubResource("BoxMesh_uysnm")
+
+[node name="WovenStripe59" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1814619817]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 2.52)
+material_override = SubResource("StandardMaterial3D_c73a3")
+mesh = SubResource("BoxMesh_cilw7")
+
+[node name="WovenStripe60" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=672759252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 2.64)
+material_override = SubResource("StandardMaterial3D_fvaot")
+mesh = SubResource("BoxMesh_44pgg")
+
+[node name="WovenStripe61" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=740348135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 2.76)
+material_override = SubResource("StandardMaterial3D_utf3v")
+mesh = SubResource("BoxMesh_yfxpb")
+
+[node name="WovenStripe62" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=581334886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 2.88)
+material_override = SubResource("StandardMaterial3D_kbowd")
+mesh = SubResource("BoxMesh_qqrdp")
+
+[node name="WovenStripe63" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1410312162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 3)
+material_override = SubResource("StandardMaterial3D_yoihp")
+mesh = SubResource("BoxMesh_qdfa6")
+
+[node name="WovenStripe64" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1602385146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 3.12)
+material_override = SubResource("StandardMaterial3D_u4761")
+mesh = SubResource("BoxMesh_v5tu6")
+
+[node name="WovenStripe65" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=374447722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 3.24)
+material_override = SubResource("StandardMaterial3D_nuppv")
+mesh = SubResource("BoxMesh_sdlne")
+
+[node name="WovenStripe66" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1280329904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 3.36)
+material_override = SubResource("StandardMaterial3D_oljqp")
+mesh = SubResource("BoxMesh_57cal")
+
+[node name="WovenStripe67" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=403792660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 3.48)
+material_override = SubResource("StandardMaterial3D_regpg")
+mesh = SubResource("BoxMesh_imtm7")
+
+[node name="WovenStripe68" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=569798318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 3.6)
+material_override = SubResource("StandardMaterial3D_bu6ex")
+mesh = SubResource("BoxMesh_wxigr")
+
+[node name="WovenStripe69" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1131763504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 3.72)
+material_override = SubResource("StandardMaterial3D_i4k7o")
+mesh = SubResource("BoxMesh_v4dpw")
+
+[node name="WovenStripe70" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=267060261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 3.84)
+material_override = SubResource("StandardMaterial3D_baw1m")
+mesh = SubResource("BoxMesh_bx1pg")
+
+[node name="WovenStripe71" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=138029883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 3.96)
+material_override = SubResource("StandardMaterial3D_1bnid")
+mesh = SubResource("BoxMesh_m1ey3")
+
+[node name="WovenStripe72" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1466301414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 4.08)
+material_override = SubResource("StandardMaterial3D_ev7n4")
+mesh = SubResource("BoxMesh_k2mle")
+
+[node name="WovenStripe73" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=993437915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 4.2)
+material_override = SubResource("StandardMaterial3D_8nmpg")
+mesh = SubResource("BoxMesh_qtor0")
+
+[node name="WovenStripe74" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1149640529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 4.32)
+material_override = SubResource("StandardMaterial3D_2s0vm")
+mesh = SubResource("BoxMesh_h1oqt")
+
+[node name="WovenStripe75" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1558219733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 4.44)
+material_override = SubResource("StandardMaterial3D_ckjjw")
+mesh = SubResource("BoxMesh_rehph")
+
+[node name="WovenStripe76" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1456316398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.061, 4.56)
+material_override = SubResource("StandardMaterial3D_y7m5w")
+mesh = SubResource("BoxMesh_wr4we")
+
+[node name="LaceScallop00" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=232639496]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 4.78, 0.027, 0)
+material_override = SubResource("StandardMaterial3D_yrlr1")
+mesh = SubResource("SphereMesh_yfswr")
+
+[node name="LaceScallop01" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=632772471]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 4.756983, 0.027, 0.46852192)
+material_override = SubResource("StandardMaterial3D_0drsy")
+mesh = SubResource("SphereMesh_qq6v8")
+
+[node name="LaceScallop02" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1161780162]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 4.6881537, 0.027, 0.9325317)
+material_override = SubResource("StandardMaterial3D_707o7")
+mesh = SubResource("SphereMesh_k4mcd")
+
+[node name="LaceScallop03" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1890801957]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 4.574175, 0.027, 1.3875607)
+material_override = SubResource("StandardMaterial3D_7pdau")
+mesh = SubResource("SphereMesh_m0nva")
+
+[node name="LaceScallop04" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1830509745]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 4.4161444, 0.027, 1.8292269)
+material_override = SubResource("StandardMaterial3D_00r1v")
+mesh = SubResource("SphereMesh_rpy5d")
+
+[node name="LaceScallop05" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=330406228]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 4.215584, 0.027, 2.2532763)
+material_override = SubResource("StandardMaterial3D_v3goe")
+mesh = SubResource("SphereMesh_sgc7p")
+
+[node name="LaceScallop06" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=2113240527]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 3.9744248, 0.027, 2.6556258)
+material_override = SubResource("StandardMaterial3D_cm358")
+mesh = SubResource("SphereMesh_dgc2x")
+
+[node name="LaceScallop07" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1785648095]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 3.69499, 0.027, 3.0324)
+material_override = SubResource("StandardMaterial3D_kjeds")
+mesh = SubResource("SphereMesh_y12xo")
+
+[node name="LaceScallop08" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1134915739]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 3.3799703, 0.027, 3.3799703)
+material_override = SubResource("StandardMaterial3D_lvcw7")
+mesh = SubResource("SphereMesh_saonf")
+
+[node name="LaceScallop09" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1497003223]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 3.0324, 0.027, 3.69499)
+material_override = SubResource("StandardMaterial3D_8ub0q")
+mesh = SubResource("SphereMesh_y7kcq")
+
+[node name="LaceScallop10" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1062869281]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 2.6556258, 0.027, 3.9744248)
+material_override = SubResource("StandardMaterial3D_uqmid")
+mesh = SubResource("SphereMesh_pworq")
+
+[node name="LaceScallop11" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=255398332]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 2.2532763, 0.027, 4.215584)
+material_override = SubResource("StandardMaterial3D_pl0dq")
+mesh = SubResource("SphereMesh_sv0cf")
+
+[node name="LaceScallop12" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=821123715]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 1.8292269, 0.027, 4.4161444)
+material_override = SubResource("StandardMaterial3D_jy2tl")
+mesh = SubResource("SphereMesh_2tmsm")
+
+[node name="LaceScallop13" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1055082237]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 1.3875607, 0.027, 4.574175)
+material_override = SubResource("StandardMaterial3D_g4rkd")
+mesh = SubResource("SphereMesh_h0kp2")
+
+[node name="LaceScallop14" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1968081872]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 0.9325317, 0.027, 4.6881537)
+material_override = SubResource("StandardMaterial3D_ti32c")
+mesh = SubResource("SphereMesh_oem2p")
+
+[node name="LaceScallop15" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1721398613]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 0.46852192, 0.027, 4.756983)
+material_override = SubResource("StandardMaterial3D_hd80q")
+mesh = SubResource("SphereMesh_aw5sq")
+
+[node name="LaceScallop16" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=880371890]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 2.926906e-16, 0.027, 4.78)
+material_override = SubResource("StandardMaterial3D_8y4hf")
+mesh = SubResource("SphereMesh_i00wx")
+
+[node name="LaceScallop17" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1151380773]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -0.46852192, 0.027, 4.756983)
+material_override = SubResource("StandardMaterial3D_g6rwv")
+mesh = SubResource("SphereMesh_y0o7o")
+
+[node name="LaceScallop18" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=2090690176]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -0.9325317, 0.027, 4.6881537)
+material_override = SubResource("StandardMaterial3D_tdmvc")
+mesh = SubResource("SphereMesh_hp20r")
+
+[node name="LaceScallop19" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=931405090]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -1.3875607, 0.027, 4.574175)
+material_override = SubResource("StandardMaterial3D_fi2tq")
+mesh = SubResource("SphereMesh_2d35b")
+
+[node name="LaceScallop20" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=654613514]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -1.8292269, 0.027, 4.4161444)
+material_override = SubResource("StandardMaterial3D_0fs6j")
+mesh = SubResource("SphereMesh_3iu7r")
+
+[node name="LaceScallop21" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1826794295]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -2.2532763, 0.027, 4.215584)
+material_override = SubResource("StandardMaterial3D_edhhn")
+mesh = SubResource("SphereMesh_u3rpx")
+
+[node name="LaceScallop22" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1912757859]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -2.6556258, 0.027, 3.9744248)
+material_override = SubResource("StandardMaterial3D_dc7sa")
+mesh = SubResource("SphereMesh_o7psm")
+
+[node name="LaceScallop23" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1995560317]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -3.0324, 0.027, 3.69499)
+material_override = SubResource("StandardMaterial3D_t6eyr")
+mesh = SubResource("SphereMesh_hdvmo")
+
+[node name="LaceScallop24" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=463864817]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -3.3799703, 0.027, 3.3799703)
+material_override = SubResource("StandardMaterial3D_xudy6")
+mesh = SubResource("SphereMesh_f6mvo")
+
+[node name="LaceScallop25" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=646280930]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -3.69499, 0.027, 3.0324)
+material_override = SubResource("StandardMaterial3D_4i5xd")
+mesh = SubResource("SphereMesh_2ej28")
+
+[node name="LaceScallop26" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1868135541]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -3.9744248, 0.027, 2.6556258)
+material_override = SubResource("StandardMaterial3D_xcgjx")
+mesh = SubResource("SphereMesh_pwrbu")
+
+[node name="LaceScallop27" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=499480452]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -4.215584, 0.027, 2.2532763)
+material_override = SubResource("StandardMaterial3D_7wqom")
+mesh = SubResource("SphereMesh_gyk0b")
+
+[node name="LaceScallop28" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=754848614]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -4.4161444, 0.027, 1.8292269)
+material_override = SubResource("StandardMaterial3D_y7f2q")
+mesh = SubResource("SphereMesh_0cicp")
+
+[node name="LaceScallop29" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=499068163]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -4.574175, 0.027, 1.3875607)
+material_override = SubResource("StandardMaterial3D_nb4cm")
+mesh = SubResource("SphereMesh_ppox5")
+
+[node name="LaceScallop30" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1799655012]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -4.6881537, 0.027, 0.9325317)
+material_override = SubResource("StandardMaterial3D_i5wsn")
+mesh = SubResource("SphereMesh_mk8wg")
+
+[node name="LaceScallop31" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=29755658]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -4.756983, 0.027, 0.46852192)
+material_override = SubResource("StandardMaterial3D_7l08o")
+mesh = SubResource("SphereMesh_jahym")
+
+[node name="LaceScallop32" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=2026726562]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -4.78, 0.027, 5.853812e-16)
+material_override = SubResource("StandardMaterial3D_d1nsw")
+mesh = SubResource("SphereMesh_irwtn")
+
+[node name="LaceScallop33" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=2032919807]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -4.756983, 0.027, -0.46852192)
+material_override = SubResource("StandardMaterial3D_tusek")
+mesh = SubResource("SphereMesh_18or6")
+
+[node name="LaceScallop34" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=2108705008]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -4.6881537, 0.027, -0.9325317)
+material_override = SubResource("StandardMaterial3D_ainij")
+mesh = SubResource("SphereMesh_6ihlt")
+
+[node name="LaceScallop35" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1550392403]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -4.574175, 0.027, -1.3875607)
+material_override = SubResource("StandardMaterial3D_0s7vc")
+mesh = SubResource("SphereMesh_l7uax")
+
+[node name="LaceScallop36" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=570753131]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -4.4161444, 0.027, -1.8292269)
+material_override = SubResource("StandardMaterial3D_bp2hh")
+mesh = SubResource("SphereMesh_kjn37")
+
+[node name="LaceScallop37" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1590199062]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -4.215584, 0.027, -2.2532763)
+material_override = SubResource("StandardMaterial3D_jnvn5")
+mesh = SubResource("SphereMesh_38snf")
+
+[node name="LaceScallop38" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=830216348]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -3.9744248, 0.027, -2.6556258)
+material_override = SubResource("StandardMaterial3D_bp4eu")
+mesh = SubResource("SphereMesh_4u82f")
+
+[node name="LaceScallop39" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1106045966]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -3.69499, 0.027, -3.0324)
+material_override = SubResource("StandardMaterial3D_sv4id")
+mesh = SubResource("SphereMesh_0cioq")
+
+[node name="LaceScallop40" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=145585491]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -3.3799703, 0.027, -3.3799703)
+material_override = SubResource("StandardMaterial3D_iv3t1")
+mesh = SubResource("SphereMesh_xs1i4")
+
+[node name="LaceScallop41" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1010883046]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -3.0324, 0.027, -3.69499)
+material_override = SubResource("StandardMaterial3D_mu7ar")
+mesh = SubResource("SphereMesh_viwb8")
+
+[node name="LaceScallop42" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=941987339]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -2.6556258, 0.027, -3.9744248)
+material_override = SubResource("StandardMaterial3D_pfe7i")
+mesh = SubResource("SphereMesh_qlh3w")
+
+[node name="LaceScallop43" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=929249341]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -2.2532763, 0.027, -4.215584)
+material_override = SubResource("StandardMaterial3D_028rh")
+mesh = SubResource("SphereMesh_s4pvg")
+
+[node name="LaceScallop44" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1748742838]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -1.8292269, 0.027, -4.4161444)
+material_override = SubResource("StandardMaterial3D_lkf15")
+mesh = SubResource("SphereMesh_qu4y0")
+
+[node name="LaceScallop45" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=75773655]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -1.3875607, 0.027, -4.574175)
+material_override = SubResource("StandardMaterial3D_7b8hs")
+mesh = SubResource("SphereMesh_toj26")
+
+[node name="LaceScallop46" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1689423477]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -0.9325317, 0.027, -4.6881537)
+material_override = SubResource("StandardMaterial3D_fqvbm")
+mesh = SubResource("SphereMesh_ncs2p")
+
+[node name="LaceScallop47" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1231294535]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -0.46852192, 0.027, -4.756983)
+material_override = SubResource("StandardMaterial3D_dbdq3")
+mesh = SubResource("SphereMesh_p2hsj")
+
+[node name="LaceScallop48" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=988166557]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, -8.780718e-16, 0.027, -4.78)
+material_override = SubResource("StandardMaterial3D_rqeqm")
+mesh = SubResource("SphereMesh_aw2rb")
+
+[node name="LaceScallop49" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1069784680]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 0.46852192, 0.027, -4.756983)
+material_override = SubResource("StandardMaterial3D_5nt0f")
+mesh = SubResource("SphereMesh_oa3gy")
+
+[node name="LaceScallop50" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=542537558]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 0.9325317, 0.027, -4.6881537)
+material_override = SubResource("StandardMaterial3D_3btax")
+mesh = SubResource("SphereMesh_1am7h")
+
+[node name="LaceScallop51" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=132922637]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 1.3875607, 0.027, -4.574175)
+material_override = SubResource("StandardMaterial3D_u8dyg")
+mesh = SubResource("SphereMesh_4oexn")
+
+[node name="LaceScallop52" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1082656735]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 1.8292269, 0.027, -4.4161444)
+material_override = SubResource("StandardMaterial3D_mxuls")
+mesh = SubResource("SphereMesh_fxj05")
+
+[node name="LaceScallop53" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=789428106]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 2.2532763, 0.027, -4.215584)
+material_override = SubResource("StandardMaterial3D_ai0gr")
+mesh = SubResource("SphereMesh_psl45")
+
+[node name="LaceScallop54" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=420584301]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 2.6556258, 0.027, -3.9744248)
+material_override = SubResource("StandardMaterial3D_gs2b8")
+mesh = SubResource("SphereMesh_iurim")
+
+[node name="LaceScallop55" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1643009867]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 3.0324, 0.027, -3.69499)
+material_override = SubResource("StandardMaterial3D_34x81")
+mesh = SubResource("SphereMesh_4lfiq")
+
+[node name="LaceScallop56" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1227079774]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 3.3799703, 0.027, -3.3799703)
+material_override = SubResource("StandardMaterial3D_2vvat")
+mesh = SubResource("SphereMesh_nwcvl")
+
+[node name="LaceScallop57" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1127424215]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 3.69499, 0.027, -3.0324)
+material_override = SubResource("StandardMaterial3D_7xcpk")
+mesh = SubResource("SphereMesh_nqbvf")
+
+[node name="LaceScallop58" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1173576992]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 3.9744248, 0.027, -2.6556258)
+material_override = SubResource("StandardMaterial3D_qckrl")
+mesh = SubResource("SphereMesh_k64ky")
+
+[node name="LaceScallop59" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=760457107]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 4.215584, 0.027, -2.2532763)
+material_override = SubResource("StandardMaterial3D_bp6dn")
+mesh = SubResource("SphereMesh_r2a25")
+
+[node name="LaceScallop60" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1610898815]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 4.4161444, 0.027, -1.8292269)
+material_override = SubResource("StandardMaterial3D_bdqv7")
+mesh = SubResource("SphereMesh_qvjqq")
+
+[node name="LaceScallop61" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1248305075]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 4.574175, 0.027, -1.3875607)
+material_override = SubResource("StandardMaterial3D_0s3x7")
+mesh = SubResource("SphereMesh_fainx")
+
+[node name="LaceScallop62" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1621796526]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 4.6881537, 0.027, -0.9325317)
+material_override = SubResource("StandardMaterial3D_ce02q")
+mesh = SubResource("SphereMesh_40727")
+
+[node name="LaceScallop63" type="MeshInstance3D" parent="RooftopCatHouse/CircularCarpet" unique_id=1565346643]
+transform = Transform3D(1, 0, 0, 0, 0.08, 0, 0, 0, 1, 4.756983, 0.027, -0.46852192)
+material_override = SubResource("StandardMaterial3D_pj1d0")
+mesh = SubResource("SphereMesh_ldxal")
+
+[node name="RoofCatLogo" type="MeshInstance3D" parent="RooftopCatHouse" unique_id=82086717]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 9.980296, 14.476, 14.777652)
+material_override = ExtResource("15_d4jn1")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_qe3f0")
+
+[node name="CatPortal" type="Node3D" parent="RooftopCatHouse" unique_id=2102492077]
+script = ExtResource("16_sk062")
+
+[node name="ChocolateCatOutline" type="CSGPolygon3D" parent="RooftopCatHouse/CatPortal" unique_id=1369216307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.48, 4.32, 9.829652)
+visible = false
+polygon = PackedVector2Array(-1.2291666, 1.7433333, -1.2283121, 1.8396794, -1.2145182, 1.959414, -1.1896892, 2.0923324, -1.1557292, 2.2282293, -1.1145426, 2.3568995, -1.0680338, 2.468138, -1.018107, 2.55174, -0.96666664, 2.5975, -0.91686195, 2.6097314, -0.8541667, 2.5961328, -0.7820963, 2.5609522, -0.70416665, 2.5084374, -0.6238932, 2.442837, -0.54479164, 2.3683984, -0.4703776, 2.28937, -0.40416667, 2.21, -0.30555013, 2.2305079, -0.20664063, 2.2451563, -0.10753581, 2.2539454, -0.008333334, 2.256875, 0.09086914, 2.2539454, 0.18997397, 2.2451563, 0.28888348, 2.2305079, 0.3875, 2.21, 0.45202637, 2.2797997, 0.5271484, 2.354336, 0.60861814, 2.4281886, 0.6921875, 2.4959376, 0.7736084, 2.5521631, 0.8486328, 2.5914452, 0.9130127, 2.6083643, 0.9625, 2.5975, 1.0098307, 2.543366, 1.0567708, 2.458177, 1.1013672, 2.3499415, 1.1416667, 2.2266667, 1.1757162, 2.0963607, 1.2015625, 1.9670312, 1.2172526, 1.8466862, 1.2208333, 1.7433333, 1.2725179, 1.6631738, 1.3202474, 1.5762761, 1.3624104, 1.4833236, 1.3973958, 1.385, 1.4235921, 1.281989, 1.439388, 1.174974, 1.4431722, 1.0646386, 1.4333333, 0.95166665, 1.3914144, 0.7496322, 1.3073567, 0.5721094, 1.1827718, 0.4197819, 1.0192708, 0.29333332, 0.8184652, 0.19344726, 0.58196616, 0.12080729, 0.3113851, 0.076097004, 0.008333334, 0.06, -0.28381348, 0.072264, -0.5491536, 0.11201823, -0.78509927, 0.17901856, -0.9890625, 0.27302083, -1.1584554, 0.39378092, -1.2906901, 0.54105467, -1.3831787, 0.714598, -1.4333333, 0.9141667, -1.4421631, 1.0330224, -1.4383464, 1.1486068, -1.4232992, 1.2603825, -1.3984375, 1.3678125, -1.3651774, 1.4703597, -1.3249348, 1.567487, -1.2791259, 1.6586572)
+depth = 0.12
+material = SubResource("StandardMaterial3D_52rq7")
+
+[node name="FlowingRainbow" type="CSGPolygon3D" parent="RooftopCatHouse/CatPortal" unique_id=1859732142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.48, 4.32, 9.844651)
+visible = false
+polygon = PackedVector2Array(-1.143125, 1.7144, -1.1423303, 1.8040018, -1.1295019, 1.9153551, -1.1064109, 2.038969, -1.0748281, 2.165353, -1.0365247, 2.2850165, -0.99327147, 2.3884683, -0.9468396, 2.4662182, -0.899, 2.508775, -0.85268164, 2.5201502, -0.794375, 2.5075035, -0.72734964, 2.4747856, -0.654875, 2.425947, -0.5802207, 2.3649383, -0.5066562, 2.2957106, -0.43745118, 2.2222142, -0.375875, 2.1484, -0.28416163, 2.1674724, -0.19217578, 2.1810954, -0.1000083, 2.189269, -0.00775, 2.1919937, 0.0845083, 2.189269, 0.17667578, 2.1810954, 0.26866162, 2.1674724, 0.360375, 2.1484, 0.42038453, 2.2133138, 0.49024805, 2.2826324, 0.5660149, 2.3513153, 0.6437344, 2.414322, 0.71945584, 2.4666116, 0.7892285, 2.503144, 0.8491018, 2.5188787, 0.895125, 2.508775, 0.9391426, 2.4584303, 0.98279685, 2.3792048, 1.0242715, 2.2785456, 1.06175, 2.1639, 1.093416, 2.0427153, 1.1174531, 1.9224391, 1.1320449, 1.8105181, 1.135375, 1.7144, 1.1834416, 1.6398517, 1.22783, 1.5590367, 1.2670418, 1.4725909, 1.2995781, 1.38115, 1.3239406, 1.2853497, 1.3386309, 1.1858258, 1.3421501, 1.0832139, 1.333, 0.97815, 1.2940154, 0.79025793, 1.2158418, 0.6251617, 1.0999777, 0.48349717, 0.9479219, 0.3659, 0.7611726, 0.27300596, 0.54122853, 0.20545079, 0.28958812, 0.16387022, 0.00775, 0.1489, -0.26394653, 0.16030551, -0.51071286, 0.19727695, -0.73014235, 0.25958726, -0.9198281, 0.34700936, -1.0773635, 0.45931625, -1.2003418, 0.5962809, -1.2863562, 0.7576761, -1.333, 0.943275, -1.3412117, 1.0538108, -1.3376621, 1.1613044, -1.3236682, 1.2652557, -1.3005469, 1.3651656, -1.2696149, 1.4605346, -1.2321894, 1.5508629, -1.1895871, 1.6356512)
+depth = 0.025
+material = ExtResource("17_j07tx")
+
+[node name="Whisker0" type="CSGBox3D" parent="RooftopCatHouse/CatPortal" unique_id=1878781223]
+transform = Transform3D(0.98338217, 0.18154748, 0, -0.18154748, 0.98338217, 0, 0, 0, 1, 5.4279165, 5.3341665, 9.869652)
+visible = false
+size = Vector3(0.27541006, 0.045, 0.018)
+material = SubResource("StandardMaterial3D_n437x")
+
+[node name="Whisker1" type="CSGBox3D" parent="RooftopCatHouse/CatPortal" unique_id=2070490461]
+transform = Transform3D(0.9486833, -0.31622776, 0, 0.31622776, 0.9486833, 0, 0, 0, 1, 5.4466667, 5.088333, 9.869652)
+visible = false
+size = Vector3(0.26352313, 0.045, 0.018)
+material = SubResource("StandardMaterial3D_iryfr")
+
+[node name="Whisker2" type="CSGBox3D" parent="RooftopCatHouse/CatPortal" unique_id=1409811128]
+transform = Transform3D(0.98338217, -0.18154748, 0, 0.18154748, 0.98338217, 0, 0, 0, 1, 7.519583, 5.3341665, 9.869652)
+visible = false
+size = Vector3(0.27541006, 0.045, 0.018)
+material = SubResource("StandardMaterial3D_5qfsv")
+
+[node name="Whisker3" type="CSGBox3D" parent="RooftopCatHouse/CatPortal" unique_id=313554393]
+transform = Transform3D(0.9486833, 0.31622776, 0, -0.31622776, 0.9486833, 0, 0, 0, 1, 7.4966664, 5.088333, 9.869652)
+visible = false
+size = Vector3(0.26352313, 0.045, 0.018)
+material = SubResource("StandardMaterial3D_irohl")
+
+[node name="ExitLanding" type="CSGBox3D" parent="RooftopCatHouse/CatPortal" unique_id=484865926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4202957, 4.26, 10.217651)
+use_collision = true
+size = Vector3(0.9, 0.12, 0.9)
+material = SubResource("StandardMaterial3D_3578f")
+
+[node name="UpperTrigger" type="Area3D" parent="RooftopCatHouse/CatPortal" unique_id=92994463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.48, 5.45, 10.12)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RooftopCatHouse/CatPortal/UpperTrigger" unique_id=1700301415]
+shape = SubResource("BoxShape3D_48fbj")
+
+[node name="LowerTrigger" type="Area3D" parent="RooftopCatHouse/CatPortal" unique_id=493102514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.32, 0.5, 10.217651)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RooftopCatHouse/CatPortal/LowerTrigger" unique_id=90931869]
+shape = SubResource("BoxShape3D_iryfr")
+
+[node name="UpperArrival" type="Marker3D" parent="RooftopCatHouse/CatPortal" unique_id=758846093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.48, 4.4, 11.08)
+
+[node name="LowerArrival" type="Marker3D" parent="RooftopCatHouse/CatPortal" unique_id=1098726994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.08, 0.08, 10.217651)
+
+[node name="PortalGlow" type="OmniLight3D" parent="RooftopCatHouse/CatPortal" unique_id=951426000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.48, 5.6, 10.28)
+visible = false
+light_color = Color(0.5, 0.3, 1, 1)
+light_energy = 0.65
+omni_range = 3.3
+
+[node name="LowerPortalSurface" type="CSGPolygon3D" parent="RooftopCatHouse/CatPortal" unique_id=1304707603]
+transform = Transform3D(-7.212379e-08, 0, -1, 0, 1.65, 0, 1.65, 0, -4.371139e-08, 4.81, 0.035, 10.217651)
+visible = false
+polygon = PackedVector2Array(-0.28270835, 0.38716668, -0.2825118, 0.40932626, -0.2793392, 0.43686524, -0.2736285, 0.46743643, -0.2658177, 0.49869272, -0.2563448, 0.5282869, -0.24564779, 0.55387175, -0.23416463, 0.57310015, -0.22233333, 0.583625, -0.21087825, 0.58643824, -0.19645834, 0.58331054, -0.17988217, 0.575219, -0.16195834, 0.56314063, -0.14349544, 0.5480525, -0.12530208, 0.53093165, -0.10818685, 0.51275516, -0.09295833, 0.4945, -0.07027653, 0.4992168, -0.047527343, 0.50258595, -0.024733236, 0.50460744, -0.0019166666, 0.50528127, 0.020899903, 0.50460744, 0.043694012, 0.50258595, 0.0664432, 0.4992168, 0.089125, 0.4945, 0.103966065, 0.51055396, 0.12124414, 0.52769727, 0.13998218, 0.54468334, 0.15920313, 0.5602656, 0.17792994, 0.5731975, 0.19518554, 0.5822324, 0.20999292, 0.58612376, 0.221375, 0.583625, 0.23226106, 0.57117414, 0.2430573, 0.5515807, 0.25331447, 0.52668655, 0.26258335, 0.49833333, 0.2704147, 0.46836296, 0.27635938, 0.4386172, 0.2799681, 0.41093782, 0.28079167, 0.38716668, 0.29267913, 0.36872998, 0.3036569, 0.3487435, 0.3133544, 0.32736441, 0.32140103, 0.30475, 0.3274262, 0.28105745, 0.33105925, 0.256444, 0.3319296, 0.2310669, 0.32966667, 0.20508334, 0.3200253, 0.1586154, 0.30069205, 0.117785156, 0.2720375, 0.082749836, 0.2344323, 0.053666666, 0.188247, 0.030692872, 0.13385221, 0.013985677, 0.07161857, 0.0037023113, 0.0019166666, 0, -0.0652771, 0.0028207195, -0.12630534, 0.011964193, -0.18057284, 0.027374268, -0.22748438, 0.04899479, -0.26644474, 0.07676961, -0.29685873, 0.110642575, -0.3181311, 0.15055753, -0.32966667, 0.19645834, -0.33169752, 0.22379516, -0.33081967, 0.25037956, -0.3273588, 0.27608797, -0.3216406, 0.30079687, -0.3139908, 0.32438272, -0.30473503, 0.346722, -0.29419896, 0.36769116)
+depth = 0.015
+material = ExtResource("17_j07tx")
+
+[node name="LowerIdleOutline" type="MeshInstance3D" parent="RooftopCatHouse/CatPortal" unique_id=1299223152]
+transform = Transform3D(-6.119594e-08, 0, -1, 0, 1.4, 0, 1.4, 0, -4.371139e-08, 4.815, 0.525, 10.217651)
+material_override = ExtResource("15_d4jn1")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_c4sms")
+
+[node name="UpperIdleOutline" type="MeshInstance3D" parent="RooftopCatHouse/CatPortal" unique_id=630085705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.48, 5.65, 9.85)
+material_override = ExtResource("15_d4jn1")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_33rai")
+
+[node name="Wall116" type="Node3D" parent="RooftopCatHouse/CatPortal" unique_id=697858786]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -58.73536, 0, -6.2176576)
+
+[node name="IdleOutline" type="MeshInstance3D" parent="RooftopCatHouse/CatPortal/Wall116" unique_id=1428729729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.525, 0.005)
+material_override = ExtResource("15_d4jn1")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_sk062")
+
+[node name="Rainbow" type="CSGPolygon3D" parent="RooftopCatHouse/CatPortal/Wall116" unique_id=275987372]
+transform = Transform3D(1.65, 0, 0, 0, 1.65, 0, 0, 0, 1, 0, 0.035, 0.022)
+visible = false
+polygon = PackedVector2Array(-0.28270835, 0.38716668, -0.2825118, 0.40932626, -0.2793392, 0.43686524, -0.2736285, 0.46743643, -0.2658177, 0.49869272, -0.2563448, 0.5282869, -0.24564779, 0.55387175, -0.23416463, 0.57310015, -0.22233333, 0.583625, -0.21087825, 0.58643824, -0.19645834, 0.58331054, -0.17988217, 0.575219, -0.16195834, 0.56314063, -0.14349544, 0.5480525, -0.12530208, 0.53093165, -0.10818685, 0.51275516, -0.09295833, 0.4945, -0.07027653, 0.4992168, -0.047527343, 0.50258595, -0.024733236, 0.50460744, -0.0019166666, 0.50528127, 0.020899903, 0.50460744, 0.043694012, 0.50258595, 0.0664432, 0.4992168, 0.089125, 0.4945, 0.103966065, 0.51055396, 0.12124414, 0.52769727, 0.13998218, 0.54468334, 0.15920313, 0.5602656, 0.17792994, 0.5731975, 0.19518554, 0.5822324, 0.20999292, 0.58612376, 0.221375, 0.583625, 0.23226106, 0.57117414, 0.2430573, 0.5515807, 0.25331447, 0.52668655, 0.26258335, 0.49833333, 0.2704147, 0.46836296, 0.27635938, 0.4386172, 0.2799681, 0.41093782, 0.28079167, 0.38716668, 0.29267913, 0.36872998, 0.3036569, 0.3487435, 0.3133544, 0.32736441, 0.32140103, 0.30475, 0.3274262, 0.28105745, 0.33105925, 0.256444, 0.3319296, 0.2310669, 0.32966667, 0.20508334, 0.3200253, 0.1586154, 0.30069205, 0.117785156, 0.2720375, 0.082749836, 0.2344323, 0.053666666, 0.188247, 0.030692872, 0.13385221, 0.013985677, 0.07161857, 0.0037023113, 0.0019166666, 0, -0.0652771, 0.0028207195, -0.12630534, 0.011964193, -0.18057284, 0.027374268, -0.22748438, 0.04899479, -0.26644474, 0.07676961, -0.29685873, 0.110642575, -0.3181311, 0.15055753, -0.32966667, 0.19645834, -0.33169752, 0.22379516, -0.33081967, 0.25037956, -0.3273588, 0.27608797, -0.3216406, 0.30079687, -0.3139908, 0.32438272, -0.30473503, 0.346722, -0.29419896, 0.36769116)
+depth = 0.015
+material = ExtResource("17_j07tx")
+
+[node name="Trigger" type="Area3D" parent="RooftopCatHouse/CatPortal/Wall116" unique_id=7043333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.5)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RooftopCatHouse/CatPortal/Wall116/Trigger" unique_id=2103306921]
+shape = SubResource("BoxShape3D_c4sms")
+
+[node name="Arrival" type="Marker3D" parent="RooftopCatHouse/CatPortal/Wall116" unique_id=351596753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 1.2)
+
+[node name="Wall211" type="Node3D" parent="RooftopCatHouse/CatPortal" unique_id=715333480]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -31.20455, 0, 16.042295)
+
+[node name="IdleOutline" type="MeshInstance3D" parent="RooftopCatHouse/CatPortal/Wall211" unique_id=1608042124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.525, 0.005)
+material_override = ExtResource("15_d4jn1")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_gf0tr")
+
+[node name="Rainbow" type="CSGPolygon3D" parent="RooftopCatHouse/CatPortal/Wall211" unique_id=1182122965]
+transform = Transform3D(1.65, 0, 0, 0, 1.65, 0, 0, 0, 1, 0, 0.035, 0.022)
+visible = false
+polygon = PackedVector2Array(-0.28270835, 0.38716668, -0.2825118, 0.40932626, -0.2793392, 0.43686524, -0.2736285, 0.46743643, -0.2658177, 0.49869272, -0.2563448, 0.5282869, -0.24564779, 0.55387175, -0.23416463, 0.57310015, -0.22233333, 0.583625, -0.21087825, 0.58643824, -0.19645834, 0.58331054, -0.17988217, 0.575219, -0.16195834, 0.56314063, -0.14349544, 0.5480525, -0.12530208, 0.53093165, -0.10818685, 0.51275516, -0.09295833, 0.4945, -0.07027653, 0.4992168, -0.047527343, 0.50258595, -0.024733236, 0.50460744, -0.0019166666, 0.50528127, 0.020899903, 0.50460744, 0.043694012, 0.50258595, 0.0664432, 0.4992168, 0.089125, 0.4945, 0.103966065, 0.51055396, 0.12124414, 0.52769727, 0.13998218, 0.54468334, 0.15920313, 0.5602656, 0.17792994, 0.5731975, 0.19518554, 0.5822324, 0.20999292, 0.58612376, 0.221375, 0.583625, 0.23226106, 0.57117414, 0.2430573, 0.5515807, 0.25331447, 0.52668655, 0.26258335, 0.49833333, 0.2704147, 0.46836296, 0.27635938, 0.4386172, 0.2799681, 0.41093782, 0.28079167, 0.38716668, 0.29267913, 0.36872998, 0.3036569, 0.3487435, 0.3133544, 0.32736441, 0.32140103, 0.30475, 0.3274262, 0.28105745, 0.33105925, 0.256444, 0.3319296, 0.2310669, 0.32966667, 0.20508334, 0.3200253, 0.1586154, 0.30069205, 0.117785156, 0.2720375, 0.082749836, 0.2344323, 0.053666666, 0.188247, 0.030692872, 0.13385221, 0.013985677, 0.07161857, 0.0037023113, 0.0019166666, 0, -0.0652771, 0.0028207195, -0.12630534, 0.011964193, -0.18057284, 0.027374268, -0.22748438, 0.04899479, -0.26644474, 0.07676961, -0.29685873, 0.110642575, -0.3181311, 0.15055753, -0.32966667, 0.19645834, -0.33169752, 0.22379516, -0.33081967, 0.25037956, -0.3273588, 0.27608797, -0.3216406, 0.30079687, -0.3139908, 0.32438272, -0.30473503, 0.346722, -0.29419896, 0.36769116)
+depth = 0.015
+material = ExtResource("17_j07tx")
+
+[node name="Trigger" type="Area3D" parent="RooftopCatHouse/CatPortal/Wall211" unique_id=261885280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.5)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RooftopCatHouse/CatPortal/Wall211/Trigger" unique_id=1239951696]
+shape = SubResource("BoxShape3D_qfj41")
+
+[node name="Arrival" type="Marker3D" parent="RooftopCatHouse/CatPortal/Wall211" unique_id=1075439539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 1.2)
+
+[node name="ShaftBottom" type="Marker3D" parent="RooftopCatHouse/CatPortal" unique_id=553539887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4202957, 0.08, 10.217651)
+
+[node name="SpiralAudio" type="AudioStreamPlayer" parent="RooftopCatHouse/CatPortal" unique_id=641372412]
+stream = ExtResource("18_j07tx")
+volume_db = -7.0
+
+[node name="StartSign" type="Node3D" parent="RooftopCatHouse" unique_id=2096092977]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9.980296, 6.35, 19.75)
+script = ExtResource("19_start_sign")

@@ -90,7 +90,8 @@ func run(tree: SceneTree) -> Dictionary:
 	check(game.finished and game.result_label.text == "成功", "task victory works after escape")
 	game.result_button.pressed.emit()
 	await tree.process_frame
-	check(tree.current_scene.scene_file_path == "res://scenes/levels/cat_home.tscn", "victory returns home")
+	await tree.process_frame
+	check(tree.current_scene.scene_file_path == "res://scenes/levels/prototype.tscn", "victory returns home")
 	game = await new_game(tree)
 	game.get_node("Teacher").caught.emit()
 	quiz = game.cage_quiz
@@ -100,7 +101,8 @@ func run(tree: SceneTree) -> Dictionary:
 	check(not state.match_active and not game.cat.controls_enabled, "failure ends match")
 	game.result_button.pressed.emit()
 	await tree.process_frame
-	check(tree.current_scene.scene_file_path == "res://scenes/levels/cat_home.tscn", "failure returns home")
+	await tree.process_frame
+	check(tree.current_scene.scene_file_path == "res://scenes/levels/prototype.tscn", "failure returns home")
 	game = await new_game(tree)
 	game.get_node("Teacher").caught.emit()
 	quiz = game.cage_quiz
@@ -109,6 +111,7 @@ func run(tree: SceneTree) -> Dictionary:
 	check(game.finished and quiz.correct_count == 0 and game.result_detail.text.contains("超时"), "late answer cannot beat timeout")
 	game.result_button.pressed.emit()
 	await tree.process_frame
+	await tree.process_frame
 	game = await new_game(tree)
 	game.get_node("Teacher").caught.emit()
 	quiz = game.cage_quiz
@@ -116,6 +119,7 @@ func run(tree: SceneTree) -> Dictionary:
 	quiz._process(0.016)
 	check(game.finished and game.result_detail.text.contains("超时"), "idle timeout fails")
 	game.result_button.pressed.emit()
+	await tree.process_frame
 	await tree.process_frame
 	var failures: Array = []
 	for entry in checks:

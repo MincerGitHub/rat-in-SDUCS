@@ -57,7 +57,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			noise_made.emit(global_position, 3.0)
 	if controls_enabled and event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		camera_pivot.rotate_y(-event.relative.x * 0.003)
-		camera_pivot.rotation.x = clamp(camera_pivot.rotation.x - event.relative.y * 0.003, deg_to_rad(-55), deg_to_rad(20))
+		camera_pivot.rotation.x = clamp(camera_pivot.rotation.x - event.relative.y * 0.003, deg_to_rad(-55), deg_to_rad(85))
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():

@@ -47,8 +47,8 @@ func run() -> void:
 	game._process(0.016)
 	await process_frame
 	var home: Node = current_scene
-	check(home.scene_file_path == "res://scenes/levels/cat_home.tscn", "return pad leads to cat home")
-	home.enter_classroom(next_spawn)
+	check(home.scene_file_path == "res://scenes/levels/prototype.tscn", "return pad leads to cat home")
+	home.cat.global_position = home.spawn_markers[next_spawn].global_position
 	await physics_frame
 	await physics_frame
 	game = current_scene
@@ -65,11 +65,12 @@ func run() -> void:
 	check(game.result_overlay.visible and game.result_label.text == "成功", "success result is displayed")
 	game.result_button.pressed.emit()
 	await process_frame
-	check(current_scene.scene_file_path == "res://scenes/levels/cat_home.tscn", "success button returns to cat home")
+	await process_frame
+	check(current_scene.scene_file_path == "res://scenes/levels/prototype.tscn", "success button returns to cat home")
 	state.begin_match()
 	state.select_spawn(state.active_spawns[0])
 	home = current_scene
-	home.enter_classroom(state.active_spawns[0])
+	home._on_game_started()
 	await physics_frame
 	await physics_frame
 	game = current_scene
@@ -81,7 +82,8 @@ func run() -> void:
 	check(game.finished and game.result_overlay.visible and game.result_label.text == "失败", "quiz timeout displays failure result")
 	game.result_button.pressed.emit()
 	await process_frame
-	check(current_scene.scene_file_path == "res://scenes/levels/cat_home.tscn", "failure button returns to cat home")
+	await process_frame
+	check(current_scene.scene_file_path == "res://scenes/levels/prototype.tscn", "failure button returns to cat home")
 	var quiz_report: Dictionary = await load("res://tests/cage_quiz_integration.gd").new().run(self)
 	for issue in quiz_report.failures:
 		check(false, str(issue))
