@@ -75,9 +75,16 @@ func run() -> void:
 	game = current_scene
 	game.get_node("Teacher").set_physics_process(false)
 	game.get_node("Teacher").caught.emit()
-	check(game.finished and game.result_overlay.visible and game.result_label.text == "失败", "caught state displays failure result")
+	check(game.cage_quiz.active and not game.finished, "caught state starts cage quiz")
+	game.cage_quiz.deadline_msec = Time.get_ticks_msec() - 1
+	game.cage_quiz._process(0.016)
+	check(game.finished and game.result_overlay.visible and game.result_label.text == "失败", "quiz timeout displays failure result")
 	game.result_button.pressed.emit()
 	await process_frame
 	check(current_scene.scene_file_path == "res://scenes/levels/cat_home.tscn", "failure button returns to cat home")
+	var quiz_report: Dictionary = await load("res://tests/cage_quiz_integration.gd").new().run(self)
+	for issue in quiz_report.failures:
+		check(false, str(issue))
+	check(quiz_report.failures.is_empty(), "cage quiz integration: %d checks" % quiz_report.total)
 	print("COLLEGE_TEST_FAILURES=", failures)
 	quit(failures)

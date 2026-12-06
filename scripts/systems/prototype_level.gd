@@ -12,6 +12,12 @@ var chew_noise_timer := 0.0
 var status_label: Label
 var prompt_label: Label
 var result_label: Label
+var result_detail: Label
+var cage_quiz: Node3D
+var captured_transform := Transform3D.IDENTITY
+var captured_visual_rotation := Vector3.ZERO
+var captured_physics_enabled := true
+var geometry_process_mode := Node.PROCESS_MODE_INHERIT
 var result_overlay: Control
 var result_button: Button
 var finished := false
@@ -47,7 +53,11 @@ func _ready() -> void:
 		emit_noise(location, radius)
 		play_sound(preload("res://assets/audio/footstep_stone.ogg"), location, -22.0 if radius < 2 else -12.0)
 	)
-	$Teacher.caught.connect(func(): end_game(false))
+	cage_quiz = preload("res://scenes/objects/quiz_cage.tscn").instantiate()
+	add_child(cage_quiz)
+	cage_quiz.escaped.connect(escape_cage)
+	cage_quiz.failed.connect(func(reason: String): end_game(false, reason))
+	$Teacher.caught.connect(capture_cat)
 	update_status()
 
 func build_return_pads() -> void:
@@ -111,6 +121,11 @@ func build_ui() -> void:
 	result_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	result_label.add_theme_font_size_override("font_size", 36)
 	layout.add_child(result_label)
+	result_detail = Label.new()
+	result_detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	result_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	result_detail.custom_minimum_size.x = 420
+	layout.add_child(result_detail)
 	result_button = Button.new()
 	result_button.text = "返回猫窝"
 	result_button.custom_minimum_size = Vector2(180, 48)
@@ -121,7 +136,7 @@ func update_status() -> void:
 	status_label.text = "任务：%s 啃断电线  %s 偷走鼠标  %s 触发铃声\nWASD 移动 | Shift 潜行 | 空格跳跃 | E互动 | 站到色块回猫窝" % ["[完成]" if game_state.completed.has("cable") else "[ ]", "[完成]" if game_state.completed.has("mouse") else "[ ]", "[完成]" if game_state.completed.has("bell") else "[ ]"]
 
 func _process(delta: float) -> void:
-	if finished:
+	if finished or cage_quiz.active:
 		return
 	for pad in return_pads:
 		if Vector2(cat.global_position.x - pad.global_position.x, cat.global_position.z - pad.global_position.z).length() < 1.0:
@@ -162,10 +177,14 @@ func _process(delta: float) -> void:
 			"bell": prompt_label.text = "按 E 触发铃声"
 			"hiding": prompt_label.text = "按 E 躲进柜子"
 			_: prompt_label.text = "完成三个任务即获胜，可随时返回猫窝"
+	if $Teacher.capture_grace_left > 0:
+		prompt_label.text += "\n脱笼保护：%d 秒，快离开这里！" % ceili($Teacher.capture_grace_left)
 	if game_state.completed.size() == 3:
 		end_game(true)
 
 func interact() -> void:
+	if finished or cage_quiz.active:
+		return
 	if current_target == "hiding":
 		cat.hiding = not cat.hiding
 		cat.global_position = hiding_inside if cat.hiding else hiding_entrance
@@ -174,7 +193,7 @@ func interact() -> void:
 		complete_objective(current_target)
 
 func complete_objective(key: String) -> void:
-	if game_state.completed.has(key):
+	if finished or cage_quiz.active or game_state.completed.has(key):
 		return
 	game_state.complete_objective(key)
 	var object: Node3D = objectives[key]
@@ -200,13 +219,55 @@ func play_sound(stream: AudioStream, location: Vector3, volume: float = -5.0) ->
 func emit_noise(location: Vector3, radius: float) -> void:
 	$Teacher.hear(location, radius)
 
-func end_game(won: bool) -> void:
+func capture_cat() -> void:
+	if finished or cage_quiz.active or $Teacher.capture_grace_left > 0:
+		return
+	captured_transform = cat.global_transform
+	captured_visual_rotation = cat.visual.rotation
+	captured_physics_enabled = cat.is_physics_processing()
+	geometry_process_mode = $LevelGeometry.process_mode
+	current_target = ""
+	hold_time = 0.0
+	chew_noise_timer = 0.0
+	cat.hiding = false
+	cat.controls_enabled = false
+	cat.velocity = Vector3.ZERO
+	cat.set_physics_process(false)
+	$Teacher.set_physics_process(false)
+	$LevelGeometry.process_mode = Node.PROCESS_MODE_DISABLED
+	cat.global_position = cage_quiz.get_node("Prisoner").global_position
+	cat.visual.rotation = Vector3.ZERO
+	status_label.hide()
+	prompt_label.hide()
+	cage_quiz.start()
+
+func escape_cage() -> void:
+	cat.global_transform = captured_transform
+	cat.visual.rotation = captured_visual_rotation
+	cat.velocity = Vector3.ZERO
+	cat.controls_enabled = true
+	cat.set_physics_process(captured_physics_enabled)
+	cat.camera.make_current()
+	cage_quiz.hide()
+	$LevelGeometry.process_mode = geometry_process_mode
+	$Teacher.resume_after_escape(5.0)
+	status_label.show()
+	prompt_label.show()
+	update_status()
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func end_game(won: bool, reason: String = "") -> void:
 	if finished:
 		return
 	finished = true
+	cage_quiz.active = false
+	cage_quiz.overlay.hide()
+	cat.set_physics_process(false)
+	$LevelGeometry.process_mode = Node.PROCESS_MODE_DISABLED
 	cat.controls_enabled = false
 	$Teacher.set_physics_process(false)
-	game_state.finish_match("完成任务" if won else "被教师抓住")
+	game_state.finish_match("完成任务" if won else reason)
+	result_detail.text = "三个任务全部完成！" if won else "Game Over\n" + reason
 	result_label.text = "成功" if won else "失败"
 	status_label.visible = false
 	prompt_label.visible = false
@@ -215,6 +276,8 @@ func end_game(won: bool) -> void:
 	result_button.grab_focus()
 
 func return_home(_reason: String) -> void:
+	if cage_quiz.active:
+		return
 	if not finished:
 		game_state.leave_classroom()
 	var home: Node = load(HOME_SCENE_PATH).instantiate()

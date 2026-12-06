@@ -1,0 +1,318 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/cage_quiz.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="Metal"]
+albedo_color = Color(0.3, 0.38, 0.46, 1)
+metallic = 0.75
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Floor"]
+albedo_color = Color(0.045, 0.065, 0.09, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Lock"]
+albedo_color = Color(0.96, 0.8, 0.46, 1)
+emission_enabled = true
+
+[sub_resource type="BoxMesh" id="Cube"]
+size = Vector3(1, 1, 1)
+
+[node name="CageQuiz" type="Node3D"]
+position = Vector3(0, -15, 0)
+visible = false
+script = ExtResource("1")
+
+[node name="Prisoner" type="Marker3D" parent="."]
+position = Vector3(0, 0.08, 0)
+
+[node name="CageCamera" type="Camera3D" parent="."]
+position = Vector3(3, 2.2, 5)
+fov = 52.0
+h_offset = 2.0
+
+[node name="KeyLight" type="OmniLight3D" parent="."]
+position = Vector3(0, 4, 3)
+light_color = Color(0.75, 0.85, 1, 1)
+light_energy = 3.0
+omni_range = 10.0
+shadow_enabled = true
+
+[node name="FillLight" type="OmniLight3D" parent="."]
+position = Vector3(-2, 2, -1)
+light_color = Color(1, 0.7, 0.35, 1)
+light_energy = 1.5
+omni_range = 6.0
+
+[node name="StageFloor" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.2, 0)
+scale = Vector3(20, 0.2, 20)
+mesh = SubResource("Cube")
+material_override = SubResource("Floor")
+
+[node name="Backdrop" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3, -3.5)
+scale = Vector3(20, 6, 0.1)
+mesh = SubResource("Cube")
+material_override = SubResource("Floor")
+
+[node name="CageBase" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+scale = Vector3(2.2, 0.16, 2.2)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="CageRoof" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.85, 0)
+scale = Vector3(2.2, 0.12, 2.2)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="BackBar0" type="MeshInstance3D" parent="."]
+position = Vector3(-1, 0.95, -1)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="LeftBar0" type="MeshInstance3D" parent="."]
+position = Vector3(-1, 0.95, -1)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="RightBar0" type="MeshInstance3D" parent="."]
+position = Vector3(1, 0.95, -1)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="BackBar1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.75, 0.95, -1)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="LeftBar1" type="MeshInstance3D" parent="."]
+position = Vector3(-1, 0.95, -0.75)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="RightBar1" type="MeshInstance3D" parent="."]
+position = Vector3(1, 0.95, -0.75)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="BackBar2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.5, 0.95, -1)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="LeftBar2" type="MeshInstance3D" parent="."]
+position = Vector3(-1, 0.95, -0.5)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="RightBar2" type="MeshInstance3D" parent="."]
+position = Vector3(1, 0.95, -0.5)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="BackBar3" type="MeshInstance3D" parent="."]
+position = Vector3(-0.25, 0.95, -1)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="LeftBar3" type="MeshInstance3D" parent="."]
+position = Vector3(-1, 0.95, -0.25)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="RightBar3" type="MeshInstance3D" parent="."]
+position = Vector3(1, 0.95, -0.25)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="BackBar4" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.95, -1)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="LeftBar4" type="MeshInstance3D" parent="."]
+position = Vector3(-1, 0.95, 0)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="RightBar4" type="MeshInstance3D" parent="."]
+position = Vector3(1, 0.95, 0)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="BackBar5" type="MeshInstance3D" parent="."]
+position = Vector3(0.25, 0.95, -1)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="LeftBar5" type="MeshInstance3D" parent="."]
+position = Vector3(-1, 0.95, 0.25)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="RightBar5" type="MeshInstance3D" parent="."]
+position = Vector3(1, 0.95, 0.25)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="BackBar6" type="MeshInstance3D" parent="."]
+position = Vector3(0.5, 0.95, -1)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="LeftBar6" type="MeshInstance3D" parent="."]
+position = Vector3(-1, 0.95, 0.5)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="RightBar6" type="MeshInstance3D" parent="."]
+position = Vector3(1, 0.95, 0.5)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="BackBar7" type="MeshInstance3D" parent="."]
+position = Vector3(0.75, 0.95, -1)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="LeftBar7" type="MeshInstance3D" parent="."]
+position = Vector3(-1, 0.95, 0.75)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="RightBar7" type="MeshInstance3D" parent="."]
+position = Vector3(1, 0.95, 0.75)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="BackBar8" type="MeshInstance3D" parent="."]
+position = Vector3(1, 0.95, -1)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="LeftBar8" type="MeshInstance3D" parent="."]
+position = Vector3(-1, 0.95, 1)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="RightBar8" type="MeshInstance3D" parent="."]
+position = Vector3(1, 0.95, 1)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="Gate" type="Node3D" parent="."]
+position = Vector3(-1, 0, 1)
+
+[node name="Bar0" type="MeshInstance3D" parent="Gate"]
+position = Vector3(0, 0.95, 0)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="Bar1" type="MeshInstance3D" parent="Gate"]
+position = Vector3(0.25, 0.95, 0)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="Bar2" type="MeshInstance3D" parent="Gate"]
+position = Vector3(0.5, 0.95, 0)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="Bar3" type="MeshInstance3D" parent="Gate"]
+position = Vector3(0.75, 0.95, 0)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="Bar4" type="MeshInstance3D" parent="Gate"]
+position = Vector3(1, 0.95, 0)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="Bar5" type="MeshInstance3D" parent="Gate"]
+position = Vector3(1.25, 0.95, 0)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="Bar6" type="MeshInstance3D" parent="Gate"]
+position = Vector3(1.5, 0.95, 0)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="Bar7" type="MeshInstance3D" parent="Gate"]
+position = Vector3(1.75, 0.95, 0)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="Bar8" type="MeshInstance3D" parent="Gate"]
+position = Vector3(2, 0.95, 0)
+scale = Vector3(0.045, 1.8, 0.045)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="LowerRail" type="MeshInstance3D" parent="Gate"]
+position = Vector3(1, 0.18, 0)
+scale = Vector3(2, 0.08, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="UpperRail" type="MeshInstance3D" parent="Gate"]
+position = Vector3(1, 1.72, 0)
+scale = Vector3(2, 0.08, 0.08)
+mesh = SubResource("Cube")
+material_override = SubResource("Metal")
+
+[node name="Lock0" type="MeshInstance3D" parent="Gate"]
+position = Vector3(0.6, 0.9, 0.08)
+scale = Vector3(0.22, 0.28, 0.12)
+mesh = SubResource("Cube")
+material_override = SubResource("Lock")
+
+[node name="Lock1" type="MeshInstance3D" parent="Gate"]
+position = Vector3(1, 0.9, 0.08)
+scale = Vector3(0.22, 0.28, 0.12)
+mesh = SubResource("Cube")
+material_override = SubResource("Lock")
+
+[node name="Lock2" type="MeshInstance3D" parent="Gate"]
+position = Vector3(1.4, 0.9, 0.08)
+scale = Vector3(0.22, 0.28, 0.12)
+mesh = SubResource("Cube")
+material_override = SubResource("Lock")

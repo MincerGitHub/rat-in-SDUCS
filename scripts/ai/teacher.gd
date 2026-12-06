@@ -31,6 +31,19 @@ var facing := Vector3.LEFT
 var label: Label3D
 var last_seen := Vector3.ZERO
 var visited_traces: Array[Node3D] = []
+var capture_grace_left := 0.0
+
+func resume_after_escape(safe_seconds: float) -> void:
+	capture_grace_left = safe_seconds
+	state = "巡逻"
+	patrol_index = (patrol_index + 1) % points.size()
+	destination = points[patrol_index]
+	path.clear()
+	path_timer = 0.0
+	wait_timer = 0.0
+	lost_timer = 0.0
+	velocity = Vector3.ZERO
+	set_physics_process(true)
 
 func _ready() -> void:
 	collision_layer = 4
@@ -86,7 +99,7 @@ func find_open_cell(cell: Vector2i) -> Vector2i:
 	return cell
 
 func hear(location: Vector3, radius: float) -> void:
-	if state == "追逐" or global_position.distance_to(location) > radius:
+	if capture_grace_left > 0 or state == "追逐" or global_position.distance_to(location) > radius:
 		return
 	state = "调查声音"
 	destination = location
@@ -109,7 +122,8 @@ func _physics_process(delta: float) -> void:
 		return
 	if not is_on_floor():
 		velocity.y -= 9.8 * delta
-	var sees_cat: bool = not cat.is_hidden_from_teacher() and can_see(cat.global_position + Vector3.UP * 0.35)
+	capture_grace_left = maxf(0.0, capture_grace_left - delta)
+	var sees_cat: bool = capture_grace_left <= 0 and not cat.is_hidden_from_teacher() and can_see(cat.global_position + Vector3.UP * 0.35)
 	if sees_cat:
 		state = "追逐"
 		last_seen = cat.global_position
