@@ -1,6 +1,7 @@
 extends Node3D
 
 const COLLEGE_SPAWNS := ["Spawn_A", "Spawn_B", "Spawn_C", "Spawn_D"]
+const CHEW_SECONDS := 2.0
 
 var cat: CharacterBody3D
 var objectives := {}
@@ -8,8 +9,6 @@ var game_state: Node
 var current_target := ""
 var hold_time := 0.0
 var chew_noise_timer := 0.0
-var status_label: Label
-var prompt_label: Label
 var result_label: Label
 var result_detail: Label
 var cage_quiz: Node3D
@@ -30,9 +29,39 @@ var spawn_colors := [Color("#3b82f6"), Color("#ef4444"), Color("#22c55e"), Color
 var return_offsets := [Vector3(1.8, -0.08, 0), Vector3(0, -0.08, 1.8), Vector3(0, -0.08, 1.8), Vector3(0, -0.08, 1.8)]
 var return_pads: Array[StaticBody3D] = []
 
+@onready var task_panel: PanelContainer = $HUD/TaskPanel
+@onready var mp_bar: ProgressBar = $HUD/MPBarRoot/MPPanel/Layout/Bar
+@onready var mp_label: Label = $HUD/MPBarRoot/MPPanel/Layout/MPLabel
+
 func _ready() -> void:
 	game_state = get_node("/root/GameState")
 	cat = $Cat
+	var progress := ProgressBar.new()
+	progress.name = "ChewProgress"
+	progress.custom_minimum_size = Vector2(132, 14)
+	progress.max_value = CHEW_SECONDS
+	progress.step = 0.01
+	progress.show_percentage = false
+	progress.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var background := StyleBoxFlat.new()
+	background.bg_color = Color("#172735")
+	background.border_color = Color("#bfd6e8")
+	background.set_border_width_all(1)
+	background.set_corner_radius_all(6)
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = Color("#ffae63")
+	fill.set_corner_radius_all(5)
+	progress.add_theme_stylebox_override("background", background)
+	progress.add_theme_stylebox_override("fill", fill)
+	$HUD.add_child(progress)
+	progress.hide()
+	mp_bar.max_value = cat.MAX_MP
+	mp_bar.value = cat.mp
+	mp_label.text = "MP %d / %d" % [ceili(cat.mp), int(cat.MAX_MP)]
+	cat.mp_changed.connect(func(current: float, maximum: float):
+		mp_bar.value = current
+		mp_label.text = "MP %d / %d" % [ceili(current), int(maximum)]
+	)
 	for marker_name in COLLEGE_SPAWNS:
 		spawn_markers.append($LevelGeometry.get_node(marker_name))
 	cat.global_position = Vector3(6.48, 4.4, 16.6)
@@ -49,7 +78,7 @@ func _ready() -> void:
 	$Objectives/Exit.visible = false
 	$Objectives/Exit.collision_layer = 0
 	build_return_pads()
-	build_ui()
+	build_result_ui()
 	cat.interact_pressed.connect(interact)
 	cat.noise_made.connect(func(location: Vector3, radius: float):
 		emit_noise(location, radius)
@@ -65,14 +94,14 @@ func _ready() -> void:
 	$Teacher.caught.connect(capture_cat)
 	$Teacher/TeacherVisual.capture_grabbed.connect(lift_captured_cat)
 	$Teacher/TeacherVisual.capture_finished.connect(begin_cage_quiz)
-	update_status()
+	update_task_panel()
 	$Teacher.set_physics_process(game_state.match_active)
-	status_label.visible = game_state.match_active
+	task_panel.visible = game_state.match_active
 
 func _on_game_started() -> void:
 	$Teacher.set_physics_process(true)
-	status_label.show()
-	update_status()
+	task_panel.show()
+	update_task_panel()
 
 func build_return_pads() -> void:
 	for index in game_state.active_spawns:
@@ -107,21 +136,12 @@ func build_return_pads() -> void:
 		pad.add_child(label)
 		return_pads.append(pad)
 
-func build_ui() -> void:
-	var layer := CanvasLayer.new()
-	layer.name = "HUD"
-	add_child(layer)
-	status_label = Label.new()
-	status_label.position = Vector2(20, 20)
-	layer.add_child(status_label)
-	prompt_label = Label.new()
-	prompt_label.position = Vector2(20, 110)
-	layer.add_child(prompt_label)
+func build_result_ui() -> void:
 	result_overlay = Control.new()
 	result_overlay.name = "ResultOverlay"
 	result_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	result_overlay.visible = false
-	layer.add_child(result_overlay)
+	$HUD.add_child(result_overlay)
 	var background := ColorRect.new()
 	background.color = Color(0, 0, 0, 0.75)
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -146,11 +166,17 @@ func build_ui() -> void:
 	result_button.pressed.connect(func(): return_home("结算返回"))
 	layout.add_child(result_button)
 
-func update_status() -> void:
-	status_label.text = "任务：%s 啃断电线  %s 偷走鼠标  %s 触发铃声\nWASD 移动 | Shift 潜行 | 空格跳跃 | E互动 | 站到色块回猫窝" % ["[完成]" if game_state.completed.has("cable") else "[ ]", "[完成]" if game_state.completed.has("mouse") else "[ ]", "[完成]" if game_state.completed.has("bell") else "[ ]"]
+func update_task_panel() -> void:
+	for key in objectives:
+		var checkbox: CheckBox = task_panel.get_node("Tasks/" + key)
+		checkbox.set_pressed_no_signal(game_state.completed.has(key))
 
 func _process(delta: float) -> void:
+	var progress: ProgressBar = $HUD/ChewProgress
+	progress.hide()
 	if not game_state.match_active or finished or capturing or cage_quiz.active:
+		hold_time = 0.0
+		chew_noise_timer = 0.0
 		return
 	for pad in return_pads:
 		if Vector2(cat.global_position.x - pad.global_position.x, cat.global_position.z - pad.global_position.z).length() < 1.0:
@@ -158,7 +184,8 @@ func _process(delta: float) -> void:
 			return
 	if cat.hiding:
 		current_target = "hiding"
-		prompt_label.text = "躲藏中：按 E 离开柜子"
+		hold_time = 0.0
+		chew_noise_timer = 0.0
 		return
 	current_target = ""
 	var closest := 1.6
@@ -179,20 +206,18 @@ func _process(delta: float) -> void:
 			play_sound(preload("res://assets/audio/chew.wav"), cat.global_position)
 			emit_noise(cat.global_position, 4.5)
 			chew_noise_timer = 0.7
-		prompt_label.text = "按住 E 啃断电线：%d%%" % int(min(hold_time / 2.0, 1.0) * 100)
-		if hold_time >= 2.0:
+		progress.value = hold_time
+		if hold_time >= CHEW_SECONDS:
 			complete_objective("cable")
+		else:
+			var camera := get_viewport().get_camera_3d()
+			var point: Vector3 = objectives["cable"].global_position + Vector3.UP * 0.45
+			progress.position = camera.unproject_position(point) - Vector2(progress.size.x * 0.5, progress.size.y)
+			progress.visible = not camera.is_position_behind(point)
 	else:
-		hold_time = 0
-		chew_noise_timer = 0
-		match current_target:
-			"cable": prompt_label.text = "按住 E 啃断电线"
-			"mouse": prompt_label.text = "按 E 偷走鼠标"
-			"bell": prompt_label.text = "按 E 触发铃声"
-			"hiding": prompt_label.text = "按 E 躲进柜子"
-			_: prompt_label.text = "完成三个任务即获胜，可随时返回猫窝"
-	if $Teacher.capture_grace_left > 0:
-		prompt_label.text += "\n脱笼保护：%d 秒，快离开这里！" % ceili($Teacher.capture_grace_left)
+		hold_time = 0.0
+		chew_noise_timer = 0.0
+		progress.value = 0.0
 	if game_state.completed.size() == 3:
 		end_game(true)
 
@@ -219,7 +244,7 @@ func complete_objective(key: String) -> void:
 	var trace := box($Objectives, "Trace", Vector3(0.4, 0.06, 0.4), Vector3(object.position.x, 0.05, object.position.z), Color.ORANGE_RED)
 	trace.collision_layer = 0
 	trace.add_to_group("traces")
-	update_status()
+	update_task_panel()
 
 func play_sound(stream: AudioStream, location: Vector3, volume: float = -5.0) -> void:
 	var player := AudioStreamPlayer3D.new()
@@ -254,9 +279,7 @@ func capture_cat() -> void:
 	var offset: Vector3 = cat.global_position - $Teacher.global_position
 	if Vector2(offset.x, offset.z).length() > 0.01:
 		$Teacher.rotation.y = atan2(-offset.x, -offset.z)
-	status_label.hide()
-	prompt_label.text = "被助教抓住了！"
-	prompt_label.show()
+	task_panel.hide()
 	$Teacher.label.hide()
 	$Objectives.hide()
 	show_capture_camera()
@@ -303,7 +326,6 @@ func begin_cage_quiz() -> void:
 	cat.global_position = cage_quiz.get_node("Prisoner").global_position
 	cat.rotation = Vector3.ZERO
 	cat.visual.rotation = Vector3.ZERO
-	prompt_label.hide()
 	cage_quiz.start()
 
 func escape_cage() -> void:
@@ -318,9 +340,8 @@ func escape_cage() -> void:
 	$Teacher.resume_after_escape(5.0)
 	$Teacher.label.show()
 	$Objectives.show()
-	status_label.show()
-	prompt_label.show()
-	update_status()
+	task_panel.show()
+	update_task_panel()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func end_game(won: bool, reason: String = "") -> void:
@@ -340,8 +361,7 @@ func end_game(won: bool, reason: String = "") -> void:
 	game_state.finish_match("完成任务" if won else reason)
 	result_detail.text = "三个任务全部完成！" if won else "Game Over\n" + reason
 	result_label.text = "成功" if won else "失败"
-	status_label.visible = false
-	prompt_label.visible = false
+	task_panel.visible = false
 	result_overlay.visible = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	result_button.grab_focus()

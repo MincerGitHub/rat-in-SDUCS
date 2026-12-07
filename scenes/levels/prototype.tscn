@@ -3,9 +3,8 @@
 [ext_resource type="Script" uid="uid://k7qa2ogc58nb" path="res://scripts/systems/prototype_level.gd" id="1_qq37k"]
 [ext_resource type="PackedScene" uid="uid://dt3uuxcg8cpw2" path="res://scenes/characters/cat.tscn" id="2_dovyc"]
 [ext_resource type="PackedScene" uid="uid://cog4rr1gj74to" path="res://scenes/characters/teacher.tscn" id="3_a1d61"]
-[ext_resource type="PackedScene" path="res://scenes/levels/prototype_geometry.tscn" id="4_corbn"]
-[ext_resource type="PackedScene" path="res://scenes/levels/prototype_objectives.tscn" id="5_js0vw"]
-
+[ext_resource type="PackedScene" uid="uid://do2m780ruylfd" path="res://scenes/levels/prototype_geometry.tscn" id="4_corbn"]
+[ext_resource type="PackedScene" uid="uid://dbqcnjlp176sg" path="res://scenes/levels/prototype_objectives.tscn" id="5_js0vw"]
 [ext_resource type="PackedScene" path="res://scenes/levels/teacher_patrol_route.tscn" id="6_patrol"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_js0vw"]
@@ -21,6 +20,46 @@ sky_material = SubResource("ProceduralSkyMaterial_js0vw")
 background_mode = 2
 sky = SubResource("Sky_pyrxr")
 ambient_light_source = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_task_panel"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 13.0
+bg_color = Color(0.063, 0.094, 0.133, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.57, 0.7, 0.42)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.26)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="Theme" id="Theme_task_panel"]
+CheckBox/colors/font_disabled_color = Color(0.94, 0.96, 0.99, 1)
+CheckBox/constants/h_separation = 10
+CheckBox/font_sizes/font_size = 18
+Label/colors/font_color = Color(0.66, 0.79, 0.9, 1)
+Label/font_sizes/font_size = 15
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_task_panel")
+VBoxContainer/constants/separation = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pyrxr"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.29411766, 0.7411765, 0.9098039, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 6
 
 [node name="Prototype" type="Node3D" unique_id=1691634804]
 script = ExtResource("1_qq37k")
@@ -42,4 +81,80 @@ environment = SubResource("Environment_1qj2g")
 
 [node name="Objectives" parent="." unique_id=1943204843 instance=ExtResource("5_js0vw")]
 
-[node name="PatrolRoute" parent="." instance=ExtResource("6_patrol")]
+[node name="PatrolRoute" parent="." unique_id=1119837262 instance=ExtResource("6_patrol")]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=864350263]
+
+[node name="TaskPanel" type="PanelContainer" parent="HUD" unique_id=955112967]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 198.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme = SubResource("Theme_task_panel")
+
+[node name="Tasks" type="VBoxContainer" parent="HUD/TaskPanel" unique_id=1180342460]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="HUD/TaskPanel/Tasks" unique_id=29695335]
+layout_mode = 2
+text = "任务"
+
+[node name="cable" type="CheckBox" parent="HUD/TaskPanel/Tasks" unique_id=1745418549]
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 2
+disabled = true
+text = "啃断电线"
+
+[node name="mouse" type="CheckBox" parent="HUD/TaskPanel/Tasks" unique_id=1851557346]
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 2
+disabled = true
+text = "偷走鼠标"
+
+[node name="bell" type="CheckBox" parent="HUD/TaskPanel/Tasks" unique_id=2098212227]
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 2
+disabled = true
+text = "触发铃声"
+
+[node name="MPBarRoot" type="Control" parent="HUD" unique_id=2009873859]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -92.0
+offset_right = 280.0
+offset_bottom = -24.0
+mouse_filter = 2
+
+[node name="MPPanel" type="PanelContainer" parent="HUD/MPBarRoot" unique_id=1816750942]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Layout" type="VBoxContainer" parent="HUD/MPBarRoot/MPPanel" unique_id=2087813435]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="MPLabel" type="Label" parent="HUD/MPBarRoot/MPPanel/Layout" unique_id=133790093]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.54901963, 0.9098039, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "MP 100 / 100"
+horizontal_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="HUD/MPBarRoot/MPPanel/Layout" unique_id=50285104]
+custom_minimum_size = Vector2(232, 22)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_pyrxr")
+value = 100.0
+show_percentage = false

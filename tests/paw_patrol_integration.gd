@@ -14,8 +14,8 @@ func key(code: Key, pressed: bool) -> void:
 	event.pressed = pressed
 	Input.parse_input_event(event)
 
-func on_paw(quiet: bool, landing: bool, cat: CharacterBody3D) -> void:
-	paw_events.append({"quiet": quiet, "landing": landing, "db": cat.paw_audio.volume_db, "sound": cat.paw_audio.stream.resource_path})
+func on_paw(landing: bool, cat: CharacterBody3D) -> void:
+	paw_events.append({"landing": landing, "sound": cat.paw_audio.stream.resource_path})
 
 func run(tree: SceneTree) -> Dictionary:
 	var old_scene := tree.current_scene
@@ -47,21 +47,10 @@ func run(tree: SceneTree) -> Dictionary:
 		await tree.physics_frame
 	key(KEY_D, false)
 	check(paw_events.size() >= 5 and paw_events.size() <= 12, "running produces quick small-paw rhythm")
-	var normal_db: float = paw_events[0].db if not paw_events.is_empty() else 0.0
 	var sounds := {}
 	for event in paw_events:
 		sounds[event.sound] = true
 	check(sounds.size() > 1, "paw sounds vary between steps")
-	for i in range(15):
-		await tree.physics_frame
-	paw_events.clear()
-	key(KEY_SHIFT, true)
-	key(KEY_D, true)
-	for i in range(90):
-		await tree.physics_frame
-	key(KEY_D, false)
-	key(KEY_SHIFT, false)
-	check(not paw_events.is_empty() and paw_events[0].quiet and paw_events[0].db < normal_db - 5.0, "sneaking has softer paw sounds")
 	for i in range(15):
 		await tree.physics_frame
 	cat.global_position = Vector3(-52, 2.0, 0)

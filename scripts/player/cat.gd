@@ -1,9 +1,16 @@
 extends CharacterBody3D
 
 signal noise_made(location: Vector3, radius: float)
-signal paw_step_made(quiet: bool, landing: bool)
+signal paw_step_made(landing: bool)
+signal mp_changed(current: float, maximum: float)
 signal interact_pressed
 signal escape_taunt_finished
+
+const NORMAL_SPEED := 3.5
+const SPRINT_SPEED := 6.0
+const MAX_MP := 100.0
+const SPRINT_DRAIN_RATE := 28.0
+const MP_REGEN_RATE := 18.0
 
 var escape_taunting := false
 var escape_taunt_tween: Tween
@@ -24,7 +31,8 @@ var paw_index := 0
 var paw_sample := -1
 var footstep_timer := 0.0
 var controls_enabled := true
-var sneaking := false
+var sprint_exhausted := false
+var mp := MAX_MP
 var hiding := false
 
 func _ready() -> void:
@@ -128,11 +136,14 @@ func _physics_process(delta: float) -> void:
 	var input := Vector2.ZERO
 	if controls_enabled and not hiding:
 		input = Vector2(float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)), float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_W))).normalized()
-	sneaking = controls_enabled and Input.is_physical_key_pressed(KEY_SHIFT)
+	var shift_pressed := Input.is_physical_key_pressed(KEY_SHIFT)
+	if not shift_pressed:
+		sprint_exhausted = false
+	var sprinting := shift_pressed and not sprint_exhausted and input != Vector2.ZERO and mp > 0.0
 	var direction := camera_pivot.global_basis * Vector3(input.x, 0, input.y)
 	direction.y = 0
 	direction = direction.normalized()
-	var speed := 1.5 if sneaking else 3.5
+	var speed := SPRINT_SPEED if sprinting else NORMAL_SPEED
 	velocity.x = move_toward(velocity.x, direction.x * speed, 14.0 * delta)
 	velocity.z = move_toward(velocity.z, direction.z * speed, 14.0 * delta)
 	if direction.length() > 0.1:
@@ -141,6 +152,18 @@ func _physics_process(delta: float) -> void:
 	var before_move := global_position
 	move_and_slide()
 	var distance_moved := Vector2(global_position.x - before_move.x, global_position.z - before_move.z).length()
+	var previous_mp := mp
+	if sprinting and distance_moved > 0.005:
+		mp = maxf(0.0, mp - SPRINT_DRAIN_RATE * delta)
+		if mp == 0.0:
+			sprint_exhausted = true
+			var horizontal := Vector2(velocity.x, velocity.z).limit_length(NORMAL_SPEED)
+			velocity.x = horizontal.x
+			velocity.z = horizontal.y
+	else:
+		mp = minf(MAX_MP, mp + MP_REGEN_RATE * delta)
+	if mp != previous_mp:
+		mp_changed.emit(mp, MAX_MP)
 	if not controls_enabled or hiding:
 		paw_distance = 0.0
 		footstep_timer = 0.0
@@ -150,15 +173,14 @@ func _physics_process(delta: float) -> void:
 		paw_distance = 0.0
 	elif is_on_floor() and distance_moved > 0.005:
 		paw_distance += distance_moved
-		var spacing: float = 0.56 if sneaking else PAW_SPACING[paw_index % PAW_SPACING.size()]
+		var spacing: float = PAW_SPACING[paw_index % PAW_SPACING.size()]
 		if paw_distance >= spacing:
 			paw_distance -= spacing
 			play_paw_step(false)
-		# Hearing pulses keep their existing radius/cadence, independent of audio.
 		footstep_timer -= delta
 		if footstep_timer <= 0:
-			noise_made.emit(global_position, 1.0 if sneaking else 3.0)
-			footstep_timer = 0.65 if sneaking else 0.4
+			noise_made.emit(global_position, 3.0)
+			footstep_timer = 0.4
 	else:
 		paw_distance = 0.0
 		footstep_timer = 0.0
@@ -168,7 +190,7 @@ func play_paw_step(landing: bool) -> void:
 	paw_sample = (paw_sample + randi_range(1, PAW_SOUNDS.size() - 1)) % PAW_SOUNDS.size()
 	paw_audio.stream = PAW_SOUNDS[paw_sample]
 	paw_audio.pitch_scale = randf_range(0.94, 1.09)
-	paw_audio.volume_db = -23.0 if sneaking else (-11.0 if landing else -15.0)
+	paw_audio.volume_db = -11.0 if landing else -15.0
 	paw_audio.play()
 	paw_index += 1
-	paw_step_made.emit(sneaking, landing)
+	paw_step_made.emit(landing)
