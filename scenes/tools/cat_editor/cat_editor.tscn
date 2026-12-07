@@ -1,0 +1,439 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scenes/tools/cat_editor/cat_editor.gd" id="1_editor"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_background"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_surface"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.076, 0.095, 0.091, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.86, 0.94, 0.85, 0.28)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_right = 13
+corner_radius_bottom_left = 13
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.84, 0.94, 0.89, 0.09)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_active"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.33, 0.76, 0.60, 0.3)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_focus"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.62, 0.93, 0.79, 0.85)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="Theme" id="Theme_controls"]
+Button/colors/font_color = Color(0.92, 0.96, 0.93, 1)
+Button/colors/font_disabled_color = Color(0.73, 0.8, 0.76, 0.52)
+Button/colors/font_hover_color = Color(0.97, 1, 0.98, 1)
+Button/colors/font_pressed_color = Color(0.96, 1, 0.97, 1)
+Button/styles/disabled = SubResource("StyleBoxFlat_button")
+Button/styles/focus = SubResource("StyleBoxFlat_button_focus")
+Button/styles/hover = SubResource("StyleBoxFlat_button_active")
+Button/styles/normal = SubResource("StyleBoxFlat_button")
+Button/styles/pressed = SubResource("StyleBoxFlat_button_active")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_apply"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.28, 0.65, 0.49, 0.43)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_preset_list"]
+content_margin_left = 4.0
+content_margin_top = 3.0
+content_margin_right = 4.0
+content_margin_bottom = 3.0
+bg_color = Color(0.016, 0.037, 0.036, 0.42)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8, 0.92, 0.86, 0.2)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="Environment" id="Environment_preview"]
+background_mode = 1
+background_color = Color(0.16, 0.22, 0.23, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.9, 0.96, 1, 1)
+ambient_light_energy = 0.65
+
+[node name="CatEditor" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+script = ExtResource("1_editor")
+
+[node name="SceneCamera" type="Camera3D" parent="."]
+near = 0.04
+fov = 42.0
+
+[node name="Panel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_controls")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_background")
+
+[node name="Margins" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 18
+
+[node name="Layout" type="VBoxContainer" parent="Panel/Margins"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margins/Layout"]
+layout_mode = 2
+
+[node name="TitlePanel" type="PanelContainer" parent="Panel/Margins/Layout/Header"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_surface")
+
+[node name="Title" type="Label" parent="Panel/Margins/Layout/Header/TitlePanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 24
+text = "小猫皮肤编辑器"
+
+[node name="HeaderSpacer" type="Control" parent="Panel/Margins/Layout/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="ClosePanel" type="PanelContainer" parent="Panel/Margins/Layout/Header"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_surface")
+
+[node name="Close" type="Button" parent="Panel/Margins/Layout/Header/ClosePanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(66, 30)
+layout_mode = 2
+text = "关闭"
+
+[node name="WorkArea" type="HBoxContainer" parent="Panel/Margins/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="Preview" type="SubViewportContainer" parent="Panel/Margins/Layout/WorkArea"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 230)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 3
+stretch = true
+
+[node name="Viewport" type="SubViewport" parent="Panel/Margins/Layout/WorkArea/Preview"]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(640, 450)
+render_target_update_mode = 0
+
+[node name="Camera" type="Camera3D" parent="Panel/Margins/Layout/WorkArea/Preview/Viewport"]
+environment = SubResource("Environment_preview")
+current = true
+fov = 43.0
+
+[node name="KeyLight" type="DirectionalLight3D" parent="Panel/Margins/Layout/WorkArea/Preview/Viewport"]
+rotation_degrees = Vector3(-38, -32, 0)
+light_color = Color(1, 0.92, 0.82, 1)
+light_energy = 0.95
+
+[node name="WorldView" type="Control" parent="Panel/Margins/Layout/WorkArea"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(250, 230)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+mouse_default_cursor_shape = 3
+
+[node name="ToolsPanel" type="PanelContainer" parent="Panel/Margins/Layout/WorkArea"]
+custom_minimum_size = Vector2(258, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_surface")
+
+[node name="ToolLayout" type="VBoxContainer" parent="Panel/Margins/Layout/WorkArea/ToolsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ToolScroll" type="ScrollContainer" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Tools" type="VBoxContainer" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="StrokeTools" type="HBoxContainer" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Brush" type="Button" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/StrokeTools"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_pressed = true
+text = "画笔"
+
+[node name="Erase" type="Button" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/StrokeTools"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+text = "橡皮"
+
+[node name="ColorTools" type="HBoxContainer" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ColorLabel" type="Label" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/ColorTools"]
+layout_mode = 2
+text = "颜色和透明度"
+
+[node name="Color" type="ColorPickerButton" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/ColorTools"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.27, 0.79, 0.65, 0.8)
+
+[node name="RadiusTools" type="HBoxContainer" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RadiusLabel" type="Label" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/RadiusTools"]
+layout_mode = 2
+text = "笔刷大小"
+
+[node name="Radius" type="HSlider" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/RadiusTools"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 2.0
+max_value = 48.0
+value = 12.0
+
+[node name="History" type="HBoxContainer" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Undo" type="Button" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/History"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text = "撤销"
+
+[node name="Redo" type="Button" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/History"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text = "重做"
+
+[node name="ResetTools" type="HBoxContainer" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Clear" type="Button" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/ResetTools"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "清空涂层"
+
+[node name="ResetView" type="Button" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/ResetTools"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "重置视角"
+
+[node name="PresetHeading" type="Label" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.87, 0.8, 1)
+text = "皮肤预设"
+
+[node name="PresetPanel" type="PanelContainer" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools"]
+custom_minimum_size = Vector2(0, 94)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_preset_list")
+
+[node name="PresetList" type="ItemList" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/PresetPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_background")
+theme_override_styles/selected = SubResource("StyleBoxFlat_button_active")
+theme_override_styles/selected_focus = SubResource("StyleBoxFlat_button_active")
+allow_reselect = true
+fixed_icon_size = Vector2i(40, 40)
+text_overrun_behavior = 3
+
+[node name="PresetEmpty" type="Label" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/PresetPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.7, 0.81, 0.78, 1)
+text = "暂无皮肤预设"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ImportRow" type="HBoxContainer" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Import" type="Button" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/ImportRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "导入到小猫"
+
+[node name="ImportPreset" type="Button" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/ImportRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "导入到预设"
+
+[node name="ExportRow" type="HBoxContainer" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Export" type="Button" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/ExportRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "导出到 PNG"
+
+[node name="ExportPreset" type="Button" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/ExportRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "导出到预设"
+
+[node name="Apply" type="Button" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.94, 0.82, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_apply")
+text = "应用并返回"
+
+[node name="StatusPanel" type="PanelContainer" parent="Panel/Margins/Layout"]
+custom_minimum_size = Vector2(348, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_surface")
+
+[node name="Status" type="Label" parent="Panel/Margins/Layout/StatusPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.70, 0.81, 0.78, 1)
+text = "左键绘制  ·  右键旋转  ·  滚轮缩放"
+text_overrun_behavior = 3
+
+[node name="OpenFile" type="FileDialog" parent="."]
+title = "导入小猫皮肤"
+mode_overrides_title = false
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.png ; PNG 皮肤")
+use_native_dialog = true
+
+[node name="OpenPresetFile" type="FileDialog" parent="."]
+title = "导入皮肤预设"
+mode_overrides_title = false
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.png ; PNG 皮肤")
+use_native_dialog = true
+
+[node name="SaveFile" type="FileDialog" parent="."]
+title = "导出小猫皮肤"
+mode_overrides_title = false
+file_mode = 4
+access = 2
+filters = PackedStringArray("*.png ; PNG 皮肤")
+use_native_dialog = true
+
+[node name="PresetName" type="ConfirmationDialog" parent="."]
+title = "保存皮肤预设"
+size = Vector2i(390, 126)
+min_size = Vector2i(350, 0)
+ok_button_text = "保存"
+cancel_button_text = "取消"
+dialog_hide_on_ok = false
+
+[node name="PresetNameFields" type="VBoxContainer" parent="PresetName"]
+theme_override_constants/separation = 6
+
+[node name="PresetNameText" type="LineEdit" parent="PresetName/PresetNameFields"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "输入预设名称"
+
+[node name="PresetNameError" type="Label" parent="PresetName/PresetNameFields"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.64, 0.51, 1)
+autowrap_mode = 3
+
+[node name="PresetOverwrite" type="ConfirmationDialog" parent="."]
+title = "覆盖同名预设"
+ok_button_text = "覆盖"
+cancel_button_text = "返回"
+
+[node name="ConfirmClose" type="ConfirmationDialog" parent="."]
+title = "未应用的改动"
+dialog_text = "要把当前预览应用到小猫吗？"
