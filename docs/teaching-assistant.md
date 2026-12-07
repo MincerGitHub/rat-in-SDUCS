@@ -29,6 +29,8 @@
 
 路径移动会消耗已到达的中间点，并限制最后一段位移，避免速度提升后在同一路径点附近反复移动。
 
+巡逻现使用 `scenes/levels/teacher_patrol_route.tscn` 的 15 个可编辑点，覆盖约 70 米长的走廊、西端电线、实验室入口及中央大厅铃铛区域。点位会检查网格可达性；脚步与完整巡逻检查见 `docs/paw-patrol.md`。
+
 `tests/teacher_behavior_integration.gd` 验证正常奔跑时距离缩短、实际速度、骨骼冲刺动画、躲藏脱离追逐和暴露后抓捕。已有总检查会调用它：
 
 ```powershell

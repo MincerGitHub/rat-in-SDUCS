@@ -1,6 +1,7 @@
 extends CharacterBody3D
 
 signal noise_made(location: Vector3, radius: float)
+signal paw_step_made(quiet: bool, landing: bool)
 signal interact_pressed
 signal escape_taunt_finished
 
@@ -11,6 +12,16 @@ var escape_taunt_audio: AudioStreamPlayer
 var camera_pivot: Node3D
 var visual: Node3D
 var camera: Camera3D
+const PAW_SOUNDS := [
+	preload("res://assets/audio/cat_paw_1.wav"),
+	preload("res://assets/audio/cat_paw_2.wav"),
+	preload("res://assets/audio/cat_paw_3.wav"),
+]
+const PAW_SPACING := [0.48, 0.60, 0.48, 0.72]
+var paw_audio: AudioStreamPlayer3D
+var paw_distance := 0.0
+var paw_index := 0
+var paw_sample := -1
 var footstep_timer := 0.0
 var controls_enabled := true
 var sneaking := false
@@ -26,6 +37,12 @@ func _ready() -> void:
 	collision.shape = capsule
 	collision.position.y = 0.25
 	add_child(collision)
+	paw_audio = AudioStreamPlayer3D.new()
+	paw_audio.name = "PawFootsteps"
+	paw_audio.position.y = 0.03
+	paw_audio.unit_size = 5.0
+	paw_audio.max_distance = 16.0
+	add_child(paw_audio)
 	visual = $CatVisual
 	escape_taunt_audio = AudioStreamPlayer.new()
 	escape_taunt_audio.name = "EscapeTauntSound"
@@ -120,9 +137,38 @@ func _physics_process(delta: float) -> void:
 	velocity.z = move_toward(velocity.z, direction.z * speed, 14.0 * delta)
 	if direction.length() > 0.1:
 		visual.rotation.y = lerp_angle(visual.rotation.y, atan2(-direction.x, -direction.z), 12 * delta)
-		if is_on_floor():
-			footstep_timer -= delta
-			if footstep_timer <= 0:
-				noise_made.emit(global_position, 1.0 if sneaking else 3.0)
-				footstep_timer = 0.65 if sneaking else 0.4
+	var was_grounded := is_on_floor()
+	var before_move := global_position
 	move_and_slide()
+	var distance_moved := Vector2(global_position.x - before_move.x, global_position.z - before_move.z).length()
+	if not controls_enabled or hiding:
+		paw_distance = 0.0
+		footstep_timer = 0.0
+		return
+	if is_on_floor() and not was_grounded:
+		play_paw_step(true)
+		paw_distance = 0.0
+	elif is_on_floor() and distance_moved > 0.005:
+		paw_distance += distance_moved
+		var spacing: float = 0.56 if sneaking else PAW_SPACING[paw_index % PAW_SPACING.size()]
+		if paw_distance >= spacing:
+			paw_distance -= spacing
+			play_paw_step(false)
+		# Hearing pulses keep their existing radius/cadence, independent of audio.
+		footstep_timer -= delta
+		if footstep_timer <= 0:
+			noise_made.emit(global_position, 1.0 if sneaking else 3.0)
+			footstep_timer = 0.65 if sneaking else 0.4
+	else:
+		paw_distance = 0.0
+		footstep_timer = 0.0
+
+func play_paw_step(landing: bool) -> void:
+	# Choose another short pad sound to avoid a repeating boot-like sample.
+	paw_sample = (paw_sample + randi_range(1, PAW_SOUNDS.size() - 1)) % PAW_SOUNDS.size()
+	paw_audio.stream = PAW_SOUNDS[paw_sample]
+	paw_audio.pitch_scale = randf_range(0.94, 1.09)
+	paw_audio.volume_db = -23.0 if sneaking else (-11.0 if landing else -15.0)
+	paw_audio.play()
+	paw_index += 1
+	paw_step_made.emit(sneaking, landing)
