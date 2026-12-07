@@ -48,6 +48,14 @@ albedo_color = Color(0, 0, 0, 1)
 lightmap_size_hint = Vector2i(14, 21)
 material = SubResource("StandardMaterial3D_2c1ij")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rnwew"]
+albedo_color = Color(2.290252, 2.290252, 0.93902427, 1)
+
+[sub_resource type="TextMesh" id="TextMesh_7lerr"]
+material = SubResource("StandardMaterial3D_rnwew")
+text = "*"
+font_size = 8
+
 [node name="CatVisual" type="Node3D" unique_id=685060279]
 
 [node name="Body" type="MeshInstance3D" parent="." unique_id=1721709257]
@@ -87,3 +95,7 @@ mesh = SubResource("BoxMesh_u8tsu")
 transform = Transform3D(0.41521907, 0, 0, 0, 0.41521907, 0, 0, 0, 0.99999994, 0.26216835, 0.26399755, -0.07447243)
 mesh = SubResource("BoxMesh_1i4mm")
 skeleton = NodePath("../..")
+
+[node name="PY" type="MeshInstance3D" parent="." unique_id=295617024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30370042, 0.2530719)
+mesh = SubResource("TextMesh_7lerr")
