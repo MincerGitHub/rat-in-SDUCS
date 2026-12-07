@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://dt3uuxcg8cpw2"]
 
 [ext_resource type="Script" uid="uid://5lrbvo76oc03" path="res://scripts/player/cat.gd" id="1_ev7rg"]
-[ext_resource type="PackedScene" path="res://scenes/characters/cat_visual.tscn" id="2_43gcw"]
+[ext_resource type="PackedScene" uid="uid://4ug6cjd84asb" path="res://scenes/characters/cat_visual.tscn" id="2_43gcw"]
+[ext_resource type="PackedScene" path="res://scenes/tools/cat_editor/cat_editor.tscn" id="3_udfqm"]
 
 [node name="Cat" type="CharacterBody3D" unique_id=267361419]
 script = ExtResource("1_ev7rg")
 
 [node name="CatVisual" parent="." unique_id=685060279 instance=ExtResource("2_43gcw")]
+
+[node name="CatEditor" parent="." unique_id=344208323 instance=ExtResource("3_udfqm")]
