@@ -1,6 +1,8 @@
 extends Node3D
 
 const HOLD_SECONDS := 1.0
+# The original center trigger lines were positioned for a 0.22 m capsule.
+const ORIGINAL_BODY_REACH := 0.22
 const ACTIVE_SECONDS := 3.0
 const COOLDOWN_MS := 1500
 const SPIRAL_PLAYBACK_SECONDS := 1.4
@@ -76,7 +78,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 
 func _is_cat(body: Node) -> bool:
-	return body is CharacterBody3D and body.has_signal("noise_made") and not body.get_meta("cat_portal_in_transit", false)
+	return body is CharacterBody3D and body.has_signal("noise_made") and body.get("controls_enabled") == true and not body.get("hiding") and not body.get_meta("cat_portal_in_transit", false)
 
 func _entrance_areas() -> Array:
 	return [$UpperTrigger, $LowerTrigger, $Wall116/Trigger, $Wall211/Trigger]
@@ -173,7 +175,7 @@ func _physics_process(_delta: float) -> void:
 			var key := str(area.get_instance_id()) + ":" + str(body.get_instance_id())
 			var previous: float = float(approach_distances.get(key, distance))
 			seen[key] = distance
-			if distance <= 0.0 and (distance < previous - 0.0005 or _walking_into(body, normal)):
+			if distance <= _contact_allowance(body, normal) and (distance < previous - 0.0005 or _walking_into(body, normal)):
 				if area == $UpperTrigger:
 					_random_transport(body)
 				else:
@@ -182,6 +184,23 @@ func _physics_process(_delta: float) -> void:
 						body.set_meta("cat_home_return", arrival.get_path())
 					_on_body_entered(body, $UpperArrival)
 	approach_distances = seen
+
+func _contact_allowance(body: CharacterBody3D, outward: Vector3) -> float:
+	# Respect the actual front of the actor instead of demanding that its center
+	# cross a wall. Rotation and head/body offsets are included in the projection.
+	var reach := ORIGINAL_BODY_REACH
+	for node in body.get_children():
+		if not node is CollisionShape3D or node.disabled:
+			continue
+		var center: Vector3 = node.global_position - body.global_position
+		if node.shape is BoxShape3D:
+			var half: Vector3 = node.shape.size * 0.5
+			var axes: Basis = node.global_basis
+			var extent := absf(outward.dot(axes.x)) * half.x + absf(outward.dot(axes.y)) * half.y + absf(outward.dot(axes.z)) * half.z
+			reach = maxf(reach, -outward.dot(center) + extent)
+		elif node.shape is CapsuleShape3D:
+			reach = maxf(reach, -outward.dot(center) + node.shape.radius)
+	return maxf(0.0, reach - ORIGINAL_BODY_REACH) + 0.015
 
 func _walking_into(body: CharacterBody3D, outward: Vector3) -> bool:
 	if body.velocity.dot(outward) < -0.05:
@@ -218,7 +237,7 @@ func _on_body_entered(body: Node3D, destination: Marker3D) -> void:
 	_transport.call_deferred(body, destination)
 
 func _transport(body: CharacterBody3D, destination: Marker3D) -> void:
-	if not is_instance_valid(body):
+	if not is_instance_valid(body) or not _is_cat(body):
 		return
 	if destination == $UpperArrival:
 		_start_ascent(body)

@@ -12,7 +12,6 @@ func new_game(tree: SceneTree) -> Node3D:
 		await tree.process_frame
 	var state := tree.root.get_node("GameState")
 	state.begin_match()
-	state.select_spawn(state.active_spawns[0])
 	var game: Node3D = load("res://scenes/levels/prototype.tscn").instantiate()
 	tree.root.add_child(game)
 	tree.current_scene = game

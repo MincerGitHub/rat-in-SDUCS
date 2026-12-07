@@ -23,6 +23,7 @@ config/icon="res://icon.png"
 
 _mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
 GameState="*res://scripts/systems/game_state.gd"
+Achievements="*res://scripts/systems/achievements.gd"
 
 [editor]
 

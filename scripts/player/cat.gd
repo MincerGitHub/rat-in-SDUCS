@@ -16,6 +16,11 @@ var escape_taunting := false
 var escape_taunt_tween: Tween
 var escape_taunt_audio: AudioStreamPlayer
 
+var body_collision: CollisionShape3D
+var head_collision: CollisionShape3D
+var body_collision_rest := Transform3D.IDENTITY
+var head_collision_rest := Transform3D.IDENTITY
+
 var camera_pivot: Node3D
 var visual: Node3D
 var camera: Camera3D
@@ -51,6 +56,23 @@ func _ready() -> void:
 	paw_audio.unit_size = 5.0
 	paw_audio.max_distance = 16.0
 	add_child(paw_audio)
+	# Match the visible body and head; the small upright capsule still handles feet.
+	body_collision = CollisionShape3D.new()
+	body_collision.name = "BodyCollision"
+	var body_shape := BoxShape3D.new()
+	body_shape.size = Vector3(0.37, 0.34, 0.57)
+	body_collision.shape = body_shape
+	body_collision.position = Vector3(0, 0.28, 0)
+	add_child(body_collision)
+	body_collision_rest = body_collision.transform
+	head_collision = CollisionShape3D.new()
+	head_collision.name = "HeadCollision"
+	var head_shape := BoxShape3D.new()
+	head_shape.size = Vector3(0.34, 0.31, 0.32)
+	head_collision.shape = head_shape
+	head_collision.position = Vector3(0, 0.38, -0.34)
+	add_child(head_collision)
+	head_collision_rest = head_collision.transform
 	visual = $CatVisual
 	escape_taunt_audio = AudioStreamPlayer.new()
 	escape_taunt_audio.name = "EscapeTauntSound"
@@ -147,7 +169,8 @@ func _physics_process(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, direction.x * speed, 14.0 * delta)
 	velocity.z = move_toward(velocity.z, direction.z * speed, 14.0 * delta)
 	if direction.length() > 0.1:
-		visual.rotation.y = lerp_angle(visual.rotation.y, atan2(-direction.x, -direction.z), 12 * delta)
+		turn_toward_movement(atan2(-direction.x, -direction.z), delta)
+	update_model_collision(visual.rotation.y)
 	var was_grounded := is_on_floor()
 	var before_move := global_position
 	move_and_slide()
@@ -184,6 +207,37 @@ func _physics_process(delta: float) -> void:
 	else:
 		paw_distance = 0.0
 		footstep_timer = 0.0
+
+func update_model_collision(yaw: float) -> void:
+	var turn := Transform3D(Basis(Vector3.UP, yaw), Vector3.ZERO)
+	body_collision.transform = turn * body_collision_rest
+	head_collision.transform = turn * head_collision_rest
+
+func turn_toward_movement(target_yaw: float, delta: float) -> void:
+	var requested := lerp_angle(visual.rotation.y, target_yaw, minf(12.0 * delta, 1.0))
+	var start_yaw := visual.rotation.y
+	var turn_delta := angle_difference(start_yaw, requested)
+	var steps := maxi(1, ceili(absf(turn_delta) / 0.06))
+	# Swept rotation: test small angles so the nose cannot swing through a corner.
+	for step in range(1, steps + 1):
+		var candidate := start_yaw + turn_delta * float(step) / float(steps)
+		if not model_turn_is_clear(candidate):
+			break
+		visual.rotation.y = candidate
+
+func model_turn_is_clear(yaw: float) -> bool:
+	var turn := global_transform * Transform3D(Basis(Vector3.UP, yaw), Vector3.ZERO)
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.collision_mask = collision_mask
+	query.exclude = [get_rid()]
+	query.shape = body_collision.shape
+	query.transform = turn * body_collision_rest
+	var space := get_world_3d().direct_space_state
+	if not space.intersect_shape(query, 1).is_empty():
+		return false
+	query.shape = head_collision.shape
+	query.transform = turn * head_collision_rest
+	return space.intersect_shape(query, 1).is_empty()
 
 func play_paw_step(landing: bool) -> void:
 	# Choose another short pad sound to avoid a repeating boot-like sample.
