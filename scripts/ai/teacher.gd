@@ -80,6 +80,12 @@ func register_doors() -> void:
 	for door in get_tree().get_nodes_in_group("interactive_wood_doors"):
 		if not get_parent().is_ancestor_of(door) or doors.has(door):
 			continue
+		# The interaction group also contains single-leaf cubicle doors.
+		# Only double-leaf doors implement this navigation contract.
+		if not door.has_signal("navigation_changed") or not door.has_method("navigation_bounds") or not door.has_method("request_open"):
+			continue
+		if not door.has_node("LeftLeaf") or not door.has_node("RightLeaf"):
+			continue
 		doors.append(door)
 		door.navigation_changed.connect(_on_door_navigation_changed)
 		for leaf_name in ["LeftLeaf", "RightLeaf"]:

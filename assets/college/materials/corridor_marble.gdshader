@@ -62,4 +62,22 @@ void fragment() {
  ALBEDO=mix(room_color,tiled,hall);
  ROUGHNESS=mix(mix(0.92,0.52,room_face),mix(0.95,0.07,face),hall);
  SPECULAR=mix(0.28,0.78,hall);
+
+ // Restroom ceramic tiles: cool gray glaze, narrow charcoal grout.
+ float restroom=region(world_pos.xz,vec4(-62.079281,-15.51982,-45.884686,-4.048649));
+ vec2 bath_grid=world_pos.xz/0.60;
+ vec2 bath_cell=floor(bath_grid);
+ vec2 bath_uv=fract(bath_grid);
+ vec2 bath_edge=min(bath_uv,1.0-bath_uv)*0.60;
+ float bath_distance=min(bath_edge.x,bath_edge.y);
+ float bath_aa=max(fwidth(bath_distance),0.0004);
+ float bath_face=smoothstep(0.0015-bath_aa,0.0035+bath_aa,bath_distance);
+ float bath_variation=(hash(bath_cell)-0.5)*0.035;
+ float bath_cloud=(noise2(world_pos.xz*5.0)-0.5)*0.012;
+ vec3 bath_gray=vec3(0.55,0.56,0.58)+bath_variation+bath_cloud;
+ vec3 bath_color=mix(vec3(0.075,0.08,0.085),bath_gray,bath_face);
+ ALBEDO=mix(ALBEDO,bath_color,restroom);
+ ROUGHNESS=mix(ROUGHNESS,mix(0.9,0.26,bath_face),restroom);
+ SPECULAR=mix(SPECULAR,0.65,restroom);
+
 }

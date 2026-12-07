@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dx0coc0emp8ih"]
+
+[ext_resource type="Shader" uid="uid://bluuqq5qwc60j" path="res://assets/college/materials/pantry_wall_panel.gdshader" id="1_o0hoe"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_o0hoe")

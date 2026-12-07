@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://defv03ysjq6jw"]
+
+[ext_resource type="Shader" uid="uid://dnirbg6m6c3gx" path="res://assets/college/materials/restroom_wall_tile.gdshader" id="1_7cx50"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_7cx50")

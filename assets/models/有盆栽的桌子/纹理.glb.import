@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://c0imkdvbybxcc"
-path="res://.godot/imported/摄像头1-纹理-48758.glb-a04b7ccbb4fa77d33058a94ebdf59eb1.scn"
+uid="uid://bcac15yxe05qa"
+path="res://.godot/imported/纹理.glb-240607a1ab546e512f0742ee90c1ef06.scn"
 
 [deps]
 
-source_file="res://assets/models/摄像头1/摄像头1-纹理-48758.glb"
-dest_files=["res://.godot/imported/摄像头1-纹理-48758.glb-a04b7ccbb4fa77d33058a94ebdf59eb1.scn"]
+source_file="res://assets/models/有盆栽的桌子/纹理.glb"
+dest_files=["res://.godot/imported/纹理.glb-240607a1ab546e512f0742ee90c1ef06.scn"]
 
 [params]
 
@@ -35,7 +35,7 @@ animation/fps=30
 animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
-import_script/path=""
+import_script/path="res://scripts/import/glb_collision_import.gd"
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
