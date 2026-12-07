@@ -6,6 +6,7 @@ var cat: CharacterBody3D
 
 @export_category("教师行为参数")
 @export var patrol_speed: float = 1.8
+@export var patrol_route_path: NodePath = NodePath("../PatrolRoute")
 @export var investigate_speed: float = 2.5
 @export var chase_speed: float = 4.0
 @export var vision_range: float = 9.0
@@ -64,6 +65,7 @@ func _ready() -> void:
 	cat = get_parent().get_node("Cat")
 	await get_tree().physics_frame
 	build_navigation()
+	build_patrol_route()
 	destination = points[0]
 
 func build_navigation() -> void:
@@ -82,6 +84,25 @@ func build_navigation() -> void:
 			var floor_ray := PhysicsRayQueryParameters3D.create(pos + Vector3.UP * 0.3, pos - Vector3.UP * 0.5, 1)
 			if get_world_3d().direct_space_state.intersect_ray(floor_ray).is_empty() or not get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty():
 				grid.set_point_solid(Vector2i(x, z))
+
+func build_patrol_route() -> void:
+	var route := get_node_or_null(patrol_route_path)
+	if route == null:
+		return
+	var reachable: Array[Vector3] = []
+	var start_cell := find_open_cell(cell_from_world(global_position))
+	for child in route.get_children():
+		if not child is Marker3D:
+			continue
+		var cell := find_open_cell(cell_from_world(child.global_position))
+		if grid.is_point_solid(cell) or grid.get_id_path(start_cell, cell).is_empty():
+			push_warning("Skipping unreachable assistant patrol marker: " + str(child.name))
+			continue
+		# Use the reachable cell center so a prop cannot hide the final target.
+		reachable.append(world_from_cell(cell))
+	if not reachable.is_empty():
+		points = reachable
+		patrol_index = 0
 
 func world_from_cell(cell: Vector2i) -> Vector3:
 	return Vector3(NAV_ORIGIN.x + (cell.x + 0.5) * NAV_STEP, 0, NAV_ORIGIN.y + (cell.y + 0.5) * NAV_STEP)

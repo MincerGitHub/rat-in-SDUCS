@@ -53,7 +53,6 @@ func _ready() -> void:
 	cat.interact_pressed.connect(interact)
 	cat.noise_made.connect(func(location: Vector3, radius: float):
 		emit_noise(location, radius)
-		play_sound(preload("res://assets/audio/footstep_stone.ogg"), location, -22.0 if radius < 2 else -12.0)
 	)
 	cage_quiz = preload("res://scenes/objects/quiz_cage.tscn").instantiate()
 	add_child(cage_quiz)

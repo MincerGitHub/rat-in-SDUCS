@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" path="res://scenes/levels/prototype_geometry.tscn" id="4_corbn"]
 [ext_resource type="PackedScene" path="res://scenes/levels/prototype_objectives.tscn" id="5_js0vw"]
 
+[ext_resource type="PackedScene" path="res://scenes/levels/teacher_patrol_route.tscn" id="6_patrol"]
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_js0vw"]
 sky_top_color = Color(0.38, 0.45, 0.55, 1)
 sky_horizon_color = Color(0.65, 0.67, 0.7, 1)
@@ -39,3 +41,5 @@ shadow_enabled = true
 environment = SubResource("Environment_1qj2g")
 
 [node name="Objectives" parent="." unique_id=1943204843 instance=ExtResource("5_js0vw")]
+
+[node name="PatrolRoute" parent="." instance=ExtResource("6_patrol")]
