@@ -1,7 +1,5 @@
 extends Node3D
 
-const COLLEGE_SPAWNS := ["Spawn_A", "Spawn_B", "Spawn_C", "Spawn_D"]
-
 var cat: CharacterBody3D
 var objectives := {}
 var game_state: Node
@@ -20,21 +18,16 @@ var geometry_process_mode := Node.PROCESS_MODE_INHERIT
 var result_overlay: Control
 var result_button: Button
 var finished := false
+var safe_exit_reported := false
 var capturing := false
 var capture_camera: Camera3D
 var capture_lift_tween: Tween
 var hiding_entrance := Vector3(-12, 0, 6.4)
 var hiding_inside := Vector3(-12, 0, 7.4)
-var spawn_markers: Array[Marker3D] = []
-var spawn_colors := [Color("#3b82f6"), Color("#ef4444"), Color("#22c55e"), Color("#eab308")]
-var return_offsets := [Vector3(1.8, -0.08, 0), Vector3(0, -0.08, 1.8), Vector3(0, -0.08, 1.8), Vector3(0, -0.08, 1.8)]
-var return_pads: Array[StaticBody3D] = []
 
 func _ready() -> void:
 	game_state = get_node("/root/GameState")
 	cat = $Cat
-	for marker_name in COLLEGE_SPAWNS:
-		spawn_markers.append($LevelGeometry.get_node(marker_name))
 	cat.global_position = Vector3(6.48, 4.4, 16.6)
 	cat.camera_pivot.rotation.y = PI
 	$LevelGeometry/RooftopCatHouse/StartSign.game_started.connect(_on_game_started)
@@ -43,12 +36,11 @@ func _ready() -> void:
 	hiding_inside = $LevelGeometry/HideInside.global_position
 	for key in ["cable", "mouse", "bell"]:
 		objectives[key] = $Objectives.get_node(key)
-		if game_state.completed.has(key):
+		if game_state.match_active and game_state.completed.has(key):
 			objectives[key].visible = false
 			objectives[key].collision_layer = 0
 	$Objectives/Exit.visible = false
 	$Objectives/Exit.collision_layer = 0
-	build_return_pads()
 	build_ui()
 	cat.interact_pressed.connect(interact)
 	cat.noise_made.connect(func(location: Vector3, radius: float):
@@ -70,42 +62,10 @@ func _ready() -> void:
 	status_label.visible = game_state.match_active
 
 func _on_game_started() -> void:
+	safe_exit_reported = false
 	$Teacher.set_physics_process(true)
 	status_label.show()
 	update_status()
-
-func build_return_pads() -> void:
-	for index in game_state.active_spawns:
-		var pad := StaticBody3D.new()
-		pad.name = "ReturnPad_%d" % index
-		pad.position = spawn_markers[index].global_position + return_offsets[index]
-		add_child(pad)
-		var marker := spawn_markers[index]
-		var badge := MeshInstance3D.new()
-		var cylinder := CylinderMesh.new()
-		cylinder.top_radius = 0.8
-		cylinder.bottom_radius = 0.8
-		cylinder.height = 0.05
-		var badge_material := StandardMaterial3D.new()
-		badge_material.albedo_color = spawn_colors[index]
-		cylinder.material = badge_material
-		badge.mesh = cylinder
-		badge.position = marker.global_position + Vector3(0, -0.02, 0)
-		add_child(badge)
-		var mesh := MeshInstance3D.new()
-		var box_mesh := BoxMesh.new()
-		box_mesh.size = Vector3(1.5, 0.05, 1.5)
-		var material := StandardMaterial3D.new()
-		material.albedo_color = spawn_colors[index]
-		box_mesh.material = material
-		mesh.mesh = box_mesh
-		pad.add_child(mesh)
-		var label := Label3D.new()
-		label.text = "站上色块返回猫窝"
-		label.position.y = 0.8
-		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		pad.add_child(label)
-		return_pads.append(pad)
 
 func build_ui() -> void:
 	var layer := CanvasLayer.new()
@@ -147,15 +107,22 @@ func build_ui() -> void:
 	layout.add_child(result_button)
 
 func update_status() -> void:
-	status_label.text = "任务：%s 啃断电线  %s 偷走鼠标  %s 触发铃声\nWASD 移动 | Shift 潜行 | 空格跳跃 | E互动 | 站到色块回猫窝" % ["[完成]" if game_state.completed.has("cable") else "[ ]", "[完成]" if game_state.completed.has("mouse") else "[ ]", "[完成]" if game_state.completed.has("bell") else "[ ]"]
+	status_label.text = "任务：%s 啃断电线  %s 偷走鼠标  %s 触发铃声\nWASD 移动 | Shift 潜行 | 空格跳跃 | E互动 | 长按 E 激活传送门回猫窝" % ["[完成]" if game_state.completed.has("cable") else "[ ]", "[完成]" if game_state.completed.has("mouse") else "[ ]", "[完成]" if game_state.completed.has("bell") else "[ ]"]
+
+func _physics_process(_delta: float) -> void:
+	# The floor is at y = 0: only a genuine fall below it counts as an exit.
+	# Capture/quiz staging and the portal cinematic must never award this.
+	if not game_state.match_active or finished or capturing or cage_quiz.active:
+		return
+	if not cat.controls_enabled or cat.hiding or cat.get_meta("cat_portal_in_transit", false):
+		return
+	if not safe_exit_reported and cat.global_position.y < -2.0 and cat.velocity.y < -0.1:
+		safe_exit_reported = true
+		get_node("/root/Achievements").safe_exit_music.begin(self)
 
 func _process(delta: float) -> void:
 	if not game_state.match_active or finished or capturing or cage_quiz.active:
 		return
-	for pad in return_pads:
-		if Vector2(cat.global_position.x - pad.global_position.x, cat.global_position.z - pad.global_position.z).length() < 1.0:
-			return_home("色块返回")
-			return
 	if cat.hiding:
 		current_target = "hiding"
 		prompt_label.text = "躲藏中：按 E 离开柜子"

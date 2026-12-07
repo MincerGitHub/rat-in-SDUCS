@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<rect width="512" height="512" fill="#000"/>
+<path d="M48 32H466V490H361l39-40V59H114V335C60 335 60 417 114 417v33l-34 40H48z" fill="#9aff00"/>
+<circle cx="315" cy="113" r="32" fill="#9aff00"/>
+<!-- A single filled silhouette keeps the hips and both legs joined cleanly. -->
+<path d="M196 151H282Q308 151 325 176L358 219H401V277H344Q332 277 325 265L304 239L274 280L326 405Q341 441 319 453Q295 466 279 432L231 326L212 383Q205 401 187 401H112Q84 399 83 376Q82 349 111 349H179L198 282L234 205H207L176 252Q160 273 141 260Q122 246 136 223L169 170Q179 151 196 151Z" fill="#9aff00"/>
+</svg>
