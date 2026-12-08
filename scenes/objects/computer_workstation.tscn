@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/lab_desk.tscn" id="1_desk"]
+[ext_resource type="PackedScene" path="res://scenes/objects/lab_black_chair.tscn" id="2_chair"]
+
+[node name="ComputerWorkstation" type="Node3D"]
+
+[node name="Desk" parent="." instance=ExtResource("1_desk")]
+position = Vector3(0.02206, 0.002, -0.094891)
+scale = Vector3(1.45, 1.45, 1.45)
+
+[node name="Chair" parent="." instance=ExtResource("2_chair")]
+position = Vector3(-0.000988, 0.002, 0.661011)
+rotation = Vector3(0, 3.1415927, 0)

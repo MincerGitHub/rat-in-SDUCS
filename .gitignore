@@ -61,3 +61,6 @@ Thumbs.db
 *.tmp
 *.log
 *.bak
+
+# Offline asset processing dependencies
+/tools/node_modules/

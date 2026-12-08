@@ -1,0 +1,192 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/computer_workstation.tscn" id="1_station"]
+[ext_resource type="PackedScene" path="res://scenes/objects/lab_black_chair.tscn" id="2_chair"]
+
+[node name="ComputerLabFurniture" type="Node3D"]
+
+[node name="Row1" type="Node3D" parent="."]
+position = Vector3(0, 0, 8)
+
+[node name="LeftBank" type="Node3D" parent="Row1"]
+
+[node name="Station01" parent="Row1/LeftBank" instance=ExtResource("1_station")]
+position = Vector3(-28.71, 0, 0)
+
+[node name="Station02" parent="Row1/LeftBank" instance=ExtResource("1_station")]
+position = Vector3(-27.81, 0, 0)
+
+[node name="Station03" parent="Row1/LeftBank" instance=ExtResource("1_station")]
+position = Vector3(-26.91, 0, 0)
+
+[node name="Station04" parent="Row1/LeftBank" instance=ExtResource("1_station")]
+position = Vector3(-26.01, 0, 0)
+
+[node name="Station05" parent="Row1/LeftBank" instance=ExtResource("1_station")]
+position = Vector3(-25.11, 0, 0)
+
+[node name="Station06" parent="Row1/LeftBank" instance=ExtResource("1_station")]
+position = Vector3(-24.21, 0, 0)
+
+[node name="RightBank" type="Node3D" parent="Row1"]
+
+[node name="Station01" parent="Row1/RightBank" instance=ExtResource("1_station")]
+position = Vector3(-21.81, 0, 0)
+
+[node name="Station02" parent="Row1/RightBank" instance=ExtResource("1_station")]
+position = Vector3(-20.91, 0, 0)
+
+[node name="Station03" parent="Row1/RightBank" instance=ExtResource("1_station")]
+position = Vector3(-20.01, 0, 0)
+
+[node name="Station04" parent="Row1/RightBank" instance=ExtResource("1_station")]
+position = Vector3(-19.11, 0, 0)
+
+[node name="Station05" parent="Row1/RightBank" instance=ExtResource("1_station")]
+position = Vector3(-18.21, 0, 0)
+
+[node name="Station06" parent="Row1/RightBank" instance=ExtResource("1_station")]
+position = Vector3(-17.31, 0, 0)
+
+[node name="Row2" type="Node3D" parent="."]
+position = Vector3(0, 0, 10.25)
+
+[node name="LeftBank" type="Node3D" parent="Row2"]
+
+[node name="Station01" parent="Row2/LeftBank" instance=ExtResource("1_station")]
+position = Vector3(-28.71, 0, 0)
+
+[node name="Station02" parent="Row2/LeftBank" instance=ExtResource("1_station")]
+position = Vector3(-27.81, 0, 0)
+
+[node name="Station03" parent="Row2/LeftBank" instance=ExtResource("1_station")]
+position = Vector3(-26.91, 0, 0)
+
+[node name="Station04" parent="Row2/LeftBank" instance=ExtResource("1_station")]
+position = Vector3(-26.01, 0, 0)
+
+[node name="Station05" parent="Row2/LeftBank" instance=ExtResource("1_station")]
+position = Vector3(-25.11, 0, 0)
+
+[node name="Station06" parent="Row2/LeftBank" instance=ExtResource("1_station")]
+position = Vector3(-24.21, 0, 0)
+
+[node name="RightBank" type="Node3D" parent="Row2"]
+
+[node name="Station01" parent="Row2/RightBank" instance=ExtResource("1_station")]
+position = Vector3(-21.81, 0, 0)
+
+[node name="Station02" parent="Row2/RightBank" instance=ExtResource("1_station")]
+position = Vector3(-20.91, 0, 0)
+
+[node name="Station03" parent="Row2/RightBank" instance=ExtResource("1_station")]
+position = Vector3(-20.01, 0, 0)
+
+[node name="Station04" parent="Row2/RightBank" instance=ExtResource("1_station")]
+position = Vector3(-19.11, 0, 0)
+
+[node name="Station05" parent="Row2/RightBank" instance=ExtResource("1_station")]
+position = Vector3(-18.21, 0, 0)
+
+[node name="Station06" parent="Row2/RightBank" instance=ExtResource("1_station")]
+position = Vector3(-17.31, 0, 0)
+
+[node name="Row3" type="Node3D" parent="."]
+position = Vector3(0, 0, 12.5)
+
+[node name="LeftBank" type="Node3D" parent="Row3"]
+
+[node name="Station01" parent="Row3/LeftBank" instance=ExtResource("1_station")]
+position = Vector3(-28.71, 0, 0)
+
+[node name="Station02" parent="Row3/LeftBank" instance=ExtResource("1_station")]
+position = Vector3(-27.81, 0, 0)
+
+[node name="Station03" parent="Row3/LeftBank" instance=ExtResource("1_station")]
+position = Vector3(-26.91, 0, 0)
+
+[node name="Station04" parent="Row3/LeftBank" instance=ExtResource("1_station")]
+position = Vector3(-26.01, 0, 0)
+
+[node name="Station05" parent="Row3/LeftBank" instance=ExtResource("1_station")]
+position = Vector3(-25.11, 0, 0)
+
+[node name="Station06" parent="Row3/LeftBank" instance=ExtResource("1_station")]
+position = Vector3(-24.21, 0, 0)
+
+[node name="RightBank" type="Node3D" parent="Row3"]
+
+[node name="Station01" parent="Row3/RightBank" instance=ExtResource("1_station")]
+position = Vector3(-21.81, 0, 0)
+
+[node name="Station02" parent="Row3/RightBank" instance=ExtResource("1_station")]
+position = Vector3(-20.91, 0, 0)
+
+[node name="Station03" parent="Row3/RightBank" instance=ExtResource("1_station")]
+position = Vector3(-20.01, 0, 0)
+
+[node name="Station04" parent="Row3/RightBank" instance=ExtResource("1_station")]
+position = Vector3(-19.11, 0, 0)
+
+[node name="Station05" parent="Row3/RightBank" instance=ExtResource("1_station")]
+position = Vector3(-18.21, 0, 0)
+
+[node name="Station06" parent="Row3/RightBank" instance=ExtResource("1_station")]
+position = Vector3(-17.31, 0, 0)
+
+[node name="Row4" type="Node3D" parent="."]
+position = Vector3(0, 0, 14.75)
+
+[node name="LeftBank" type="Node3D" parent="Row4"]
+
+[node name="Station01" parent="Row4/LeftBank" instance=ExtResource("1_station")]
+position = Vector3(-28.71, 0, 0)
+
+[node name="Station02" parent="Row4/LeftBank" instance=ExtResource("1_station")]
+position = Vector3(-27.81, 0, 0)
+
+[node name="Station03" parent="Row4/LeftBank" instance=ExtResource("1_station")]
+position = Vector3(-26.91, 0, 0)
+
+[node name="Station04" parent="Row4/LeftBank" instance=ExtResource("1_station")]
+position = Vector3(-26.01, 0, 0)
+
+[node name="Station05" parent="Row4/LeftBank" instance=ExtResource("1_station")]
+position = Vector3(-25.11, 0, 0)
+
+[node name="Station06" parent="Row4/LeftBank" instance=ExtResource("1_station")]
+position = Vector3(-24.21, 0, 0)
+
+[node name="RightBank" type="Node3D" parent="Row4"]
+
+[node name="Station01" parent="Row4/RightBank" instance=ExtResource("1_station")]
+position = Vector3(-21.81, 0, 0)
+
+[node name="Station02" parent="Row4/RightBank" instance=ExtResource("1_station")]
+position = Vector3(-20.91, 0, 0)
+
+[node name="Station03" parent="Row4/RightBank" instance=ExtResource("1_station")]
+position = Vector3(-20.01, 0, 0)
+
+[node name="Station04" parent="Row4/RightBank" instance=ExtResource("1_station")]
+position = Vector3(-19.11, 0, 0)
+
+[node name="Station05" parent="Row4/RightBank" instance=ExtResource("1_station")]
+position = Vector3(-18.21, 0, 0)
+
+[node name="Station06" parent="Row4/RightBank" instance=ExtResource("1_station")]
+position = Vector3(-17.31, 0, 0)
+
+[node name="SpareChairs" type="Node3D" parent="."]
+
+[node name="Chair1" parent="SpareChairs" instance=ExtResource("2_chair")]
+position = Vector3(-15.07, 0.002, 10)
+rotation = Vector3(0, -1.5707964, 0)
+
+[node name="Chair2" parent="SpareChairs" instance=ExtResource("2_chair")]
+position = Vector3(-15.07, 0.002, 11.25)
+rotation = Vector3(0, -1.5707964, 0)
+
+[node name="Chair3" parent="SpareChairs" instance=ExtResource("2_chair")]
+position = Vector3(-15.07, 0.002, 12.5)
+rotation = Vector3(0, -1.5707964, 0)

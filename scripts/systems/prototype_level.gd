@@ -1,6 +1,8 @@
 extends Node3D
 
 const CHEW_SECONDS := 2.0
+# Limit 3D pixel cost on high-DPI windows; CanvasLayer UI stays native resolution.
+const MAX_3D_RENDER_HEIGHT := 1080.0
 
 var cat: CharacterBody3D
 var objectives := {}
@@ -30,6 +32,8 @@ var hiding_inside := Vector3(-12, 0, 7.4)
 @onready var mp_label: Label = $HUD/MPBarRoot/MPPanel/Layout/MPLabel
 
 func _ready() -> void:
+	update_3d_render_scale()
+	get_viewport().size_changed.connect(update_3d_render_scale)
 	game_state = get_node("/root/GameState")
 	cat = $Cat
 	var progress := ProgressBar.new()
@@ -90,6 +94,11 @@ func _ready() -> void:
 	update_task_panel()
 	$Teacher.set_physics_process(game_state.match_active)
 	task_panel.visible = game_state.match_active
+
+func update_3d_render_scale() -> void:
+	var viewport := get_viewport()
+	var height := maxf(viewport.get_visible_rect().size.y, 1.0)
+	viewport.scaling_3d_scale = minf(1.0, MAX_3D_RENDER_HEIGHT / height)
 
 func _on_game_started() -> void:
 	safe_exit_reported = false

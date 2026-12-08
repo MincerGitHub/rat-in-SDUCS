@@ -58,6 +58,7 @@
 [ext_resource type="PackedScene" uid="uid://dflq6xd1odxfv" path="res://assets/models/灭火毯/灭火毯-纹理-22248.glb" id="47_aq5hi"]
 [ext_resource type="PackedScene" uid="uid://defxv0g2bn0kq" path="res://assets/models/饮水机/饮水机-纹理-49550.glb" id="48_4fq4i"]
 [ext_resource type="PackedScene" uid="uid://dk4v0tcpn10e6" path="res://assets/models/铁柜/铁柜.glb" id="51_x6u17"]
+[ext_resource type="PackedScene" path="res://scenes/levels/computer_lab_furniture.tscn" id="58_rxlhl"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kuqtn"]
 albedo_color = Color(0.8509804, 0.8235294, 0.72156864, 1)
@@ -32570,6 +32571,8 @@ transform = Transform3D(0.30824378, 0, 0, 0, 0.30824378, 0, 0, 0, 0.30824378, -1
 
 [node name="灭火器-纹理2" parent="实验室" unique_id=588992975 instance=ExtResource("46_x6u17")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.953447, 4.723627e-08, 5.7604456)
+
+[node name="ComputerLabFurniture" parent="实验室" unique_id=952266308 instance=ExtResource("58_rxlhl")]
 
 [node name="茶水间" type="Node3D" parent="." unique_id=449714117]
 

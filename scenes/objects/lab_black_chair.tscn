@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/computer_lab/black_chair_game.glb" id="1_visual"]
+
+[sub_resource type="BoxShape3D" id="Seat"]
+size = Vector3(0.50, 0.07, 0.48)
+
+[sub_resource type="BoxShape3D" id="Back"]
+size = Vector3(0.48, 0.38, 0.07)
+
+[sub_resource type="BoxShape3D" id="Frame"]
+size = Vector3(0.035, 0.39, 0.50)
+
+[sub_resource type="BoxShape3D" id="Arm"]
+size = Vector3(0.035, 0.035, 0.30)
+
+[node name="LabBlackChair" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Visual" parent="." instance=ExtResource("1_visual")]
+
+[node name="Seat" type="CollisionShape3D" parent="."]
+position = Vector3(-0.014, 0.435, 0.105)
+shape = SubResource("Seat")
+
+[node name="Back" type="CollisionShape3D" parent="."]
+position = Vector3(-0.014, 0.76, -0.20)
+shape = SubResource("Back")
+
+[node name="LeftFrame" type="CollisionShape3D" parent="."]
+position = Vector3(-0.277, 0.195, 0.10)
+shape = SubResource("Frame")
+
+[node name="RightFrame" type="CollisionShape3D" parent="."]
+position = Vector3(0.267, 0.195, 0.10)
+shape = SubResource("Frame")
+
+[node name="LeftArm" type="CollisionShape3D" parent="."]
+position = Vector3(-0.277, 0.70, -0.025)
+shape = SubResource("Arm")
+
+[node name="RightArm" type="CollisionShape3D" parent="."]
+position = Vector3(0.267, 0.70, -0.025)
+shape = SubResource("Arm")

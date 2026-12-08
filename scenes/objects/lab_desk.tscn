@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/computer_lab/lab_desk_game.glb" id="1_visual"]
+
+[sub_resource type="BoxShape3D" id="Top"]
+size = Vector3(0.60, 0.045, 0.56)
+
+[sub_resource type="BoxShape3D" id="Cabinet"]
+size = Vector3(0.16, 0.51, 0.42)
+
+[sub_resource type="BoxShape3D" id="LeftSide"]
+size = Vector3(0.025, 0.51, 0.42)
+
+[sub_resource type="BoxShape3D" id="BackBoard"]
+size = Vector3(0.52, 0.22, 0.022)
+
+[sub_resource type="BoxShape3D" id="Monitor"]
+size = Vector3(0.37, 0.25, 0.03)
+
+[node name="LabDesk" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Visual" parent="." instance=ExtResource("1_visual")]
+
+[node name="TableTop" type="CollisionShape3D" parent="."]
+position = Vector3(-0.015, 0.548, 0.065)
+shape = SubResource("Top")
+
+[node name="ComputerCabinet" type="CollisionShape3D" parent="."]
+position = Vector3(0.165, 0.255, 0.09)
+shape = SubResource("Cabinet")
+
+[node name="LeftSide" type="CollisionShape3D" parent="."]
+position = Vector3(-0.29, 0.255, 0.09)
+shape = SubResource("LeftSide")
+
+[node name="BackBoard" type="CollisionShape3D" parent="."]
+position = Vector3(-0.015, 0.40, -0.10)
+shape = SubResource("BackBoard")
+
+[node name="Monitor" type="CollisionShape3D" parent="."]
+position = Vector3(0.05, 0.76, -0.122)
+shape = SubResource("Monitor")
