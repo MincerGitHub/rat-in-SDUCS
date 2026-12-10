@@ -41,6 +41,7 @@
 [ext_resource type="Script" uid="uid://bgspgj0lbvxkp" path="res://scripts/systems/cubicle_row.gd" id="29_jlh6y"]
 [ext_resource type="PackedScene" path="res://scenes/levels/toilet_cubicles_four.tscn" id="29_njoug"]
 [ext_resource type="PackedScene" path="res://scenes/levels/toilet_cubicles_six.tscn" id="30_yi3c7"]
+[ext_resource type="PackedScene" path="res://scenes/objects/hall_led_sign.tscn" id="31_nmk4p"]
 [ext_resource type="PackedScene" uid="uid://bcac15yxe05qa" path="res://assets/models/有盆栽的桌子/纹理.glb" id="31_q12tt"]
 [ext_resource type="PackedScene" uid="uid://dbi0np640ex2v" path="res://scenes/levels/washbasin_row_126.tscn" id="31_uv4pm"]
 [ext_resource type="PackedScene" uid="uid://dkp13urb30ixb" path="res://scenes/levels/washbasin_row_153_bounded.tscn" id="32_uv4pm"]
@@ -32104,6 +32105,9 @@ metadata/_godot_ai_physics_v1 = {
 
 [node name="纹理5" parent="中央大厅" unique_id=434776238 instance=ExtResource("31_q12tt")]
 transform = Transform3D(-1.3363366, 0, 0.008881516, 0, 1.3363662, 0, -0.008881516, 0, -1.3363366, 6.55551, 7.450581e-09, 16.418533)
+
+[node name="HallLEDSign" parent="中央大厅" unique_id=1454932082 instance=ExtResource("31_nmk4p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0418, 3.35, 5.398198)
 
 [node name="厕所" type="Node3D" parent="." unique_id=302559660]
 
