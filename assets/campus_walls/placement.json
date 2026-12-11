@@ -1,0 +1,730 @@
+[
+  {
+    "node": "EastCorridor/CollegeIntroduction",
+    "texture": "east_introduction",
+    "position": [
+      16.7,
+      2.1,
+      -3.915
+    ],
+    "size": [
+      7.0,
+      2.43
+    ],
+    "yaw": 0
+  },
+  {
+    "node": "EastCorridor/DonorRecognition",
+    "texture": "east_donors",
+    "position": [
+      24.5,
+      2.08,
+      -3.915
+    ],
+    "size": [
+      7.3,
+      2.14
+    ],
+    "yaw": 0
+  },
+  {
+    "node": "EastCorridor/AlumniMosaic",
+    "texture": "east_alumni",
+    "position": [
+      37.9,
+      2.12,
+      -3.915
+    ],
+    "size": [
+      9.5,
+      2.75
+    ],
+    "yaw": 0
+  },
+  {
+    "node": "EastCorridor/ResearchAchievements",
+    "texture": "east_research",
+    "position": [
+      22.27,
+      1.95,
+      5.265
+    ],
+    "size": [
+      10.2,
+      2.72
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "EastCorridor/EquipmentAndOrganization",
+    "texture": "east_equipment",
+    "position": [
+      38.46,
+      1.95,
+      5.265
+    ],
+    "size": [
+      8.5,
+      2.82
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "WestCorridor/ManagementAndHonors",
+    "texture": "west_management",
+    "position": [
+      -23.14,
+      1.95,
+      5.265
+    ],
+    "size": [
+      9.8,
+      2.75
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "WestCorridor/HistoricalDevelopment",
+    "texture": "west_history",
+    "position": [
+      -39.07,
+      1.95,
+      5.265
+    ],
+    "size": [
+      8.6,
+      2.65
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "Lobby/CollegeName",
+    "texture": "college_header",
+    "position": [
+      9.582,
+      3.21,
+      10.85
+    ],
+    "size": [
+      7.55,
+      0.7
+    ],
+    "yaw": -90
+  },
+  {
+    "node": "Lobby/CollegeTV",
+    "texture": "east_wall_display",
+    "position": [
+      9.565,
+      2.03,
+      8.3
+    ],
+    "size": [
+      3.25,
+      1.83
+    ],
+    "yaw": -90
+  },
+  {
+    "node": "Lobby/HonorDisplayCase",
+    "texture": "lobby_display_case",
+    "position": [
+      9.55,
+      1.53,
+      13.15
+    ],
+    "size": [
+      1.42,
+      2.42
+    ],
+    "yaw": -90
+  },
+  {
+    "node": "Lobby/LobbyLeftBulletins",
+    "texture": "lobby_bulletin_left",
+    "position": [
+      -3.9,
+      1.85,
+      -3.915
+    ],
+    "size": [
+      2.9,
+      1.33
+    ],
+    "yaw": 0
+  },
+  {
+    "node": "Lobby/LobbyRightBulletins",
+    "texture": "lobby_bulletin_right",
+    "position": [
+      3.8,
+      1.85,
+      -3.915
+    ],
+    "size": [
+      2.9,
+      1.25
+    ],
+    "yaw": 0
+  },
+  {
+    "node": "Lobby/NorthWayfinding",
+    "texture": "north_directory",
+    "position": [
+      0,
+      2.95,
+      -3.915
+    ],
+    "size": [
+      3.2,
+      0.3
+    ],
+    "yaw": 0
+  },
+  {
+    "node": "Lobby/NorthAwards",
+    "texture": "north_awards",
+    "position": [
+      7.0,
+      2.65,
+      -3.915
+    ],
+    "size": [
+      2.35,
+      0.79
+    ],
+    "yaw": 0
+  },
+  {
+    "node": "DutyRoom/DutyRoomPlate",
+    "texture": "security_room_plate",
+    "position": [
+      -5.395,
+      2.0,
+      5.98
+    ],
+    "size": [
+      0.5,
+      0.28
+    ],
+    "yaw": 90
+  },
+  {
+    "node": "DutyRoom/DutyRoomPolicies",
+    "texture": "security_policies",
+    "position": [
+      -9.55,
+      2.2,
+      5.53
+    ],
+    "size": [
+      1.4,
+      0.56
+    ],
+    "yaw": 0
+  },
+  {
+    "node": "DutyRoom/DutyRoomMonitor",
+    "texture": "east_wall_display",
+    "position": [
+      -5.66,
+      2.3,
+      9.4
+    ],
+    "size": [
+      0.75,
+      0.43
+    ],
+    "yaw": -90
+  },
+  {
+    "node": "DutyRoom/DutyEvacuationPlan",
+    "texture": "evacuation_plan",
+    "position": [
+      -5.395,
+      1.45,
+      5.98
+    ],
+    "size": [
+      0.34,
+      0.54
+    ],
+    "yaw": 90
+  },
+  {
+    "node": "DoorSigns/WoodDoor_00Plate",
+    "texture": "room_0",
+    "position": [
+      -43.52009,
+      2.02,
+      -3.915
+    ],
+    "size": [
+      0.48,
+      0.24
+    ],
+    "yaw": 0
+  },
+  {
+    "node": "ExitSigns/WoodDoor_00Exit",
+    "texture": "exit_directions",
+    "position": [
+      -43.52009,
+      0.57,
+      -3.915
+    ],
+    "size": [
+      0.44,
+      0.165
+    ],
+    "yaw": 0
+  },
+  {
+    "node": "ExitSigns/WoodDoor_00Plan",
+    "texture": "evacuation_plan",
+    "position": [
+      -43.52009,
+      1.35,
+      -3.915
+    ],
+    "size": [
+      0.27,
+      0.43
+    ],
+    "yaw": 0
+  },
+  {
+    "node": "DoorSigns/WoodDoor_02Plate",
+    "texture": "room_1",
+    "position": [
+      -11.265855,
+      2.02,
+      -3.915
+    ],
+    "size": [
+      0.48,
+      0.24
+    ],
+    "yaw": 0
+  },
+  {
+    "node": "ExitSigns/WoodDoor_02Exit",
+    "texture": "exit_directions",
+    "position": [
+      -11.265855,
+      0.57,
+      -3.915
+    ],
+    "size": [
+      0.44,
+      0.165
+    ],
+    "yaw": 0
+  },
+  {
+    "node": "DoorSigns/WoodDoor_03Plate",
+    "texture": "room_2",
+    "position": [
+      12.621171,
+      2.02,
+      -3.915
+    ],
+    "size": [
+      0.48,
+      0.24
+    ],
+    "yaw": 0
+  },
+  {
+    "node": "ExitSigns/WoodDoor_03Exit",
+    "texture": "exit_directions",
+    "position": [
+      12.621171,
+      0.57,
+      -3.915
+    ],
+    "size": [
+      0.44,
+      0.165
+    ],
+    "yaw": 0
+  },
+  {
+    "node": "ExitSigns/WoodDoor_03Plan",
+    "texture": "evacuation_plan",
+    "position": [
+      12.621171,
+      1.35,
+      -3.915
+    ],
+    "size": [
+      0.27,
+      0.43
+    ],
+    "yaw": 0
+  },
+  {
+    "node": "DoorSigns/WoodDoor_05Plate",
+    "texture": "room_3",
+    "position": [
+      45.955045999999996,
+      2.02,
+      -3.915
+    ],
+    "size": [
+      0.48,
+      0.24
+    ],
+    "yaw": 0
+  },
+  {
+    "node": "ExitSigns/WoodDoor_05Exit",
+    "texture": "exit_directions",
+    "position": [
+      45.955045999999996,
+      0.57,
+      -3.915
+    ],
+    "size": [
+      0.44,
+      0.165
+    ],
+    "yaw": 0
+  },
+  {
+    "node": "DoorSigns/WoodDoor_15Plate",
+    "texture": "room_4",
+    "position": [
+      -46.224955,
+      2.02,
+      5.265
+    ],
+    "size": [
+      0.48,
+      0.24
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "ExitSigns/WoodDoor_15Exit",
+    "texture": "exit_directions",
+    "position": [
+      -46.224955,
+      0.57,
+      5.265
+    ],
+    "size": [
+      0.44,
+      0.165
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "ExitSigns/WoodDoor_15Plan",
+    "texture": "evacuation_plan",
+    "position": [
+      -46.224955,
+      1.35,
+      5.265
+    ],
+    "size": [
+      0.27,
+      0.43
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "DoorSigns/WoodDoor_16Plate",
+    "texture": "room_5",
+    "position": [
+      -34.07901,
+      2.02,
+      5.265
+    ],
+    "size": [
+      0.48,
+      0.24
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "ExitSigns/WoodDoor_16Exit",
+    "texture": "exit_directions",
+    "position": [
+      -34.07901,
+      0.57,
+      5.265
+    ],
+    "size": [
+      0.44,
+      0.165
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "DoorSigns/WoodDoor_17Plate",
+    "texture": "room_6",
+    "position": [
+      -30.975044999999998,
+      2.02,
+      5.265
+    ],
+    "size": [
+      0.48,
+      0.24
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "ExitSigns/WoodDoor_17Exit",
+    "texture": "exit_directions",
+    "position": [
+      -30.975044999999998,
+      0.57,
+      5.265
+    ],
+    "size": [
+      0.44,
+      0.165
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "DoorSigns/WoodDoor_18Plate",
+    "texture": "room_7",
+    "position": [
+      -17.47955,
+      2.02,
+      5.265
+    ],
+    "size": [
+      0.48,
+      0.24
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "ExitSigns/WoodDoor_18Exit",
+    "texture": "exit_directions",
+    "position": [
+      -17.47955,
+      0.57,
+      5.265
+    ],
+    "size": [
+      0.44,
+      0.165
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "ExitSigns/WoodDoor_18Plan",
+    "texture": "evacuation_plan",
+    "position": [
+      -17.47955,
+      1.35,
+      5.265
+    ],
+    "size": [
+      0.27,
+      0.43
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "DoorSigns/WoodDoor_19Plate",
+    "texture": "room_8",
+    "position": [
+      14.09991,
+      2.02,
+      5.265
+    ],
+    "size": [
+      0.48,
+      0.24
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "ExitSigns/WoodDoor_19Exit",
+    "texture": "exit_directions",
+    "position": [
+      14.09991,
+      0.57,
+      5.265
+    ],
+    "size": [
+      0.44,
+      0.165
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "DoorSigns/WoodDoor_20Plate",
+    "texture": "room_9",
+    "position": [
+      28.27018,
+      2.02,
+      5.265
+    ],
+    "size": [
+      0.48,
+      0.24
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "ExitSigns/WoodDoor_20Exit",
+    "texture": "exit_directions",
+    "position": [
+      28.27018,
+      0.57,
+      5.265
+    ],
+    "size": [
+      0.44,
+      0.165
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "ExitSigns/WoodDoor_20Plan",
+    "texture": "evacuation_plan",
+    "position": [
+      28.27018,
+      1.35,
+      5.265
+    ],
+    "size": [
+      0.27,
+      0.43
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "DoorSigns/WoodDoor_21Plate",
+    "texture": "room_10",
+    "position": [
+      31.374143000000004,
+      2.02,
+      5.265
+    ],
+    "size": [
+      0.48,
+      0.24
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "ExitSigns/WoodDoor_21Exit",
+    "texture": "exit_directions",
+    "position": [
+      31.374143000000004,
+      0.57,
+      5.265
+    ],
+    "size": [
+      0.44,
+      0.165
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "DoorSigns/WoodDoor_22Plate",
+    "texture": "room_11",
+    "position": [
+      43.385133,
+      2.02,
+      5.265
+    ],
+    "size": [
+      0.48,
+      0.24
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "ExitSigns/WoodDoor_22Exit",
+    "texture": "exit_directions",
+    "position": [
+      43.385133,
+      0.57,
+      5.265
+    ],
+    "size": [
+      0.44,
+      0.165
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "ExitSigns/WoodDoor_22Plan",
+    "texture": "evacuation_plan",
+    "position": [
+      43.385133,
+      1.35,
+      5.265
+    ],
+    "size": [
+      0.27,
+      0.43
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "ExitSigns/MainEntranceExit",
+    "texture": "exit_overdoor",
+    "position": [
+      0.82,
+      3.83,
+      16.71
+    ],
+    "size": [
+      0.65,
+      0.3
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "ExitSigns/MainEntranceDoorLabel",
+    "texture": "fire_door_label",
+    "position": [
+      0.82,
+      2.65,
+      16.71
+    ],
+    "size": [
+      0.62,
+      0.125
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "ExitSigns/LobbyLowExit",
+    "texture": "exit_directions",
+    "position": [
+      9.58,
+      0.56,
+      7.0
+    ],
+    "size": [
+      0.44,
+      0.165
+    ],
+    "yaw": -90
+  },
+  {
+    "node": "ExitSigns/WestLowExit",
+    "texture": "exit_directions",
+    "position": [
+      -10.93,
+      0.56,
+      5.265
+    ],
+    "size": [
+      0.44,
+      0.165
+    ],
+    "yaw": 180
+  }
+]

@@ -60,6 +60,7 @@
 [ext_resource type="PackedScene" uid="uid://defxv0g2bn0kq" path="res://assets/models/饮水机/饮水机-纹理-49550.glb" id="48_4fq4i"]
 [ext_resource type="PackedScene" uid="uid://dk4v0tcpn10e6" path="res://assets/models/铁柜/铁柜.glb" id="51_x6u17"]
 [ext_resource type="PackedScene" path="res://scenes/levels/computer_lab_furniture.tscn" id="58_rxlhl"]
+[ext_resource type="PackedScene" path="res://scenes/levels/campus_wall_details.tscn" id="61_xy6yf"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kuqtn"]
 albedo_color = Color(0.8509804, 0.8235294, 0.72156864, 1)
@@ -32582,3 +32583,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.953447, 4.723627e-08, 5.7
 
 [node name="饮水机-纹理-49550" parent="茶水间" unique_id=625164051 instance=ExtResource("48_4fq4i")]
 transform = Transform3D(1.1499135, 0, 1.3555112, 0, 1.6835833, 0, -1.5610313, 0, 0.9985198, -61.09086, 7.450581e-09, -6.2619114)
+
+[node name="CampusWallDetails" parent="." unique_id=1225694533 instance=ExtResource("61_xy6yf")]
