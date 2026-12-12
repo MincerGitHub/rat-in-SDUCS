@@ -1,674 +1,697 @@
-[gd_scene load_steps=60 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Shader" path="res://assets/college/materials/cubicle_frosted.gdshader" id="1_frosted"]
+[ext_resource type="PackedScene" path="res://scenes/levels/squat_toilet.tscn" id="2_xgwmu"]
 
 [sub_resource type="ShaderMaterial" id="panel"]
+render_priority = 0
 shader = ExtResource("1_frosted")
 
+[sub_resource type="BoxMesh" id="m1"]
+material = SubResource("panel")
+size = Vector3(1.8, 2.2, 0.045)
+
+[sub_resource type="BoxShape3D" id="s1"]
+size = Vector3(1.8, 2.2, 0.045)
+
 [sub_resource type="StandardMaterial3D" id="metal"]
-albedo_color = Color(0.72,0.74,0.76,1)
+albedo_color = Color(0.72, 0.74, 0.76, 1)
 metallic = 0.75
 roughness = 0.3
 
-[sub_resource type="BoxMesh" id="m1"]
-size = Vector3(1.8,2.2,0.045)
-material = SubResource("panel")
-
-[sub_resource type="BoxShape3D" id="s1"]
-size = Vector3(1.8,2.2,0.045)
-
 [sub_resource type="BoxMesh" id="m2"]
-size = Vector3(1.84,0.055,0.065)
 material = SubResource("metal")
+size = Vector3(1.84, 0.055, 0.065)
 
 [sub_resource type="BoxMesh" id="m3"]
-size = Vector3(0.075,0.2,0.075)
 material = SubResource("metal")
+size = Vector3(0.075, 0.2, 0.075)
 
 [sub_resource type="BoxMesh" id="m4"]
-size = Vector3(0.075,0.2,0.075)
 material = SubResource("metal")
+size = Vector3(0.075, 0.2, 0.075)
 
 [sub_resource type="BoxMesh" id="m5"]
-size = Vector3(1.8,2.2,0.045)
 material = SubResource("panel")
+size = Vector3(1.8, 2.2, 0.045)
 
 [sub_resource type="BoxShape3D" id="s5"]
-size = Vector3(1.8,2.2,0.045)
+size = Vector3(1.8, 2.2, 0.045)
 
 [sub_resource type="BoxMesh" id="m6"]
-size = Vector3(1.84,0.055,0.065)
 material = SubResource("metal")
+size = Vector3(1.84, 0.055, 0.065)
 
 [sub_resource type="BoxMesh" id="m7"]
-size = Vector3(0.075,0.2,0.075)
 material = SubResource("metal")
+size = Vector3(0.075, 0.2, 0.075)
 
 [sub_resource type="BoxMesh" id="m8"]
-size = Vector3(0.075,0.2,0.075)
 material = SubResource("metal")
+size = Vector3(0.075, 0.2, 0.075)
 
 [sub_resource type="BoxMesh" id="m9"]
-size = Vector3(1.8,2.2,0.045)
 material = SubResource("panel")
+size = Vector3(1.8, 2.2, 0.045)
 
 [sub_resource type="BoxShape3D" id="s9"]
-size = Vector3(1.8,2.2,0.045)
+size = Vector3(1.8, 2.2, 0.045)
 
 [sub_resource type="BoxMesh" id="m10"]
-size = Vector3(1.84,0.055,0.065)
 material = SubResource("metal")
+size = Vector3(1.84, 0.055, 0.065)
 
 [sub_resource type="BoxMesh" id="m11"]
-size = Vector3(0.075,0.2,0.075)
 material = SubResource("metal")
+size = Vector3(0.075, 0.2, 0.075)
 
 [sub_resource type="BoxMesh" id="m12"]
-size = Vector3(0.075,0.2,0.075)
 material = SubResource("metal")
+size = Vector3(0.075, 0.2, 0.075)
 
 [sub_resource type="BoxMesh" id="m13"]
-size = Vector3(1.8,2.2,0.045)
 material = SubResource("panel")
+size = Vector3(1.8, 2.2, 0.045)
 
 [sub_resource type="BoxShape3D" id="s13"]
-size = Vector3(1.8,2.2,0.045)
+size = Vector3(1.8, 2.2, 0.045)
 
 [sub_resource type="BoxMesh" id="m14"]
-size = Vector3(1.84,0.055,0.065)
 material = SubResource("metal")
+size = Vector3(1.84, 0.055, 0.065)
 
 [sub_resource type="BoxMesh" id="m15"]
-size = Vector3(0.075,0.2,0.075)
 material = SubResource("metal")
+size = Vector3(0.075, 0.2, 0.075)
 
 [sub_resource type="BoxMesh" id="m16"]
-size = Vector3(0.075,0.2,0.075)
 material = SubResource("metal")
+size = Vector3(0.075, 0.2, 0.075)
 
 [sub_resource type="BoxMesh" id="m17"]
-size = Vector3(0.045,2.2,0.255)
 material = SubResource("panel")
+size = Vector3(0.045, 2.2, 0.255)
 
 [sub_resource type="BoxShape3D" id="s17"]
-size = Vector3(0.045,2.2,0.255)
+size = Vector3(0.045, 2.2, 0.255)
 
 [sub_resource type="BoxMesh" id="m18"]
-size = Vector3(0.045,2.2,0.255)
 material = SubResource("panel")
+size = Vector3(0.045, 2.2, 0.255)
 
 [sub_resource type="BoxShape3D" id="s18"]
-size = Vector3(0.045,2.2,0.255)
+size = Vector3(0.045, 2.2, 0.255)
 
 [sub_resource type="BoxMesh" id="m19"]
-size = Vector3(0.045,1.98,0.92)
 material = SubResource("panel")
+size = Vector3(0.045, 1.98, 0.92)
 
 [sub_resource type="BoxShape3D" id="s19"]
-size = Vector3(0.045,1.98,0.92)
+size = Vector3(0.045, 1.98, 0.92)
 
 [sub_resource type="BoxMesh" id="m20"]
-size = Vector3(0.065,0.055,1.5)
 material = SubResource("metal")
+size = Vector3(0.065, 0.055, 1.5)
 
 [sub_resource type="BoxMesh" id="m21"]
-size = Vector3(0.05,0.1,0.09)
 material = SubResource("metal")
+size = Vector3(0.05, 0.1, 0.09)
 
 [sub_resource type="BoxMesh" id="m22"]
-size = Vector3(0.05,0.1,0.09)
 material = SubResource("metal")
+size = Vector3(0.05, 0.1, 0.09)
 
 [sub_resource type="BoxMesh" id="m23"]
-size = Vector3(0.05,0.1,0.09)
 material = SubResource("metal")
+size = Vector3(0.05, 0.1, 0.09)
 
 [sub_resource type="BoxMesh" id="m24"]
-size = Vector3(0.045,0.075,0.06)
 material = SubResource("metal")
+size = Vector3(0.045, 0.075, 0.06)
 
 [sub_resource type="BoxMesh" id="m25"]
-size = Vector3(0.12,0.04,0.04)
 material = SubResource("metal")
+size = Vector3(0.12, 0.04, 0.04)
 
 [sub_resource type="BoxMesh" id="m26"]
-size = Vector3(0.045,2.2,0.255)
 material = SubResource("panel")
+size = Vector3(0.045, 2.2, 0.255)
 
 [sub_resource type="BoxShape3D" id="s26"]
-size = Vector3(0.045,2.2,0.255)
+size = Vector3(0.045, 2.2, 0.255)
 
 [sub_resource type="BoxMesh" id="m27"]
-size = Vector3(0.045,2.2,0.255)
 material = SubResource("panel")
+size = Vector3(0.045, 2.2, 0.255)
 
 [sub_resource type="BoxShape3D" id="s27"]
-size = Vector3(0.045,2.2,0.255)
+size = Vector3(0.045, 2.2, 0.255)
 
 [sub_resource type="BoxMesh" id="m28"]
-size = Vector3(0.045,1.98,0.92)
 material = SubResource("panel")
+size = Vector3(0.045, 1.98, 0.92)
 
 [sub_resource type="BoxShape3D" id="s28"]
-size = Vector3(0.045,1.98,0.92)
+size = Vector3(0.045, 1.98, 0.92)
 
 [sub_resource type="BoxMesh" id="m29"]
-size = Vector3(0.065,0.055,1.5)
 material = SubResource("metal")
+size = Vector3(0.065, 0.055, 1.5)
 
 [sub_resource type="BoxMesh" id="m30"]
-size = Vector3(0.05,0.1,0.09)
 material = SubResource("metal")
+size = Vector3(0.05, 0.1, 0.09)
 
 [sub_resource type="BoxMesh" id="m31"]
-size = Vector3(0.05,0.1,0.09)
 material = SubResource("metal")
+size = Vector3(0.05, 0.1, 0.09)
 
 [sub_resource type="BoxMesh" id="m32"]
-size = Vector3(0.05,0.1,0.09)
 material = SubResource("metal")
+size = Vector3(0.05, 0.1, 0.09)
 
 [sub_resource type="BoxMesh" id="m33"]
-size = Vector3(0.045,0.075,0.06)
 material = SubResource("metal")
+size = Vector3(0.045, 0.075, 0.06)
 
 [sub_resource type="BoxMesh" id="m34"]
-size = Vector3(0.12,0.04,0.04)
 material = SubResource("metal")
+size = Vector3(0.12, 0.04, 0.04)
 
 [sub_resource type="BoxMesh" id="m35"]
-size = Vector3(0.045,2.2,0.255)
 material = SubResource("panel")
+size = Vector3(0.045, 2.2, 0.255)
 
 [sub_resource type="BoxShape3D" id="s35"]
-size = Vector3(0.045,2.2,0.255)
+size = Vector3(0.045, 2.2, 0.255)
 
 [sub_resource type="BoxMesh" id="m36"]
-size = Vector3(0.045,2.2,0.255)
 material = SubResource("panel")
+size = Vector3(0.045, 2.2, 0.255)
 
 [sub_resource type="BoxShape3D" id="s36"]
-size = Vector3(0.045,2.2,0.255)
+size = Vector3(0.045, 2.2, 0.255)
 
 [sub_resource type="BoxMesh" id="m37"]
-size = Vector3(0.045,1.98,0.92)
 material = SubResource("panel")
+size = Vector3(0.045, 1.98, 0.92)
 
 [sub_resource type="BoxShape3D" id="s37"]
-size = Vector3(0.045,1.98,0.92)
+size = Vector3(0.045, 1.98, 0.92)
 
 [sub_resource type="BoxMesh" id="m38"]
-size = Vector3(0.065,0.055,1.5)
 material = SubResource("metal")
+size = Vector3(0.065, 0.055, 1.5)
 
 [sub_resource type="BoxMesh" id="m39"]
-size = Vector3(0.05,0.1,0.09)
 material = SubResource("metal")
+size = Vector3(0.05, 0.1, 0.09)
 
 [sub_resource type="BoxMesh" id="m40"]
-size = Vector3(0.05,0.1,0.09)
 material = SubResource("metal")
+size = Vector3(0.05, 0.1, 0.09)
 
 [sub_resource type="BoxMesh" id="m41"]
-size = Vector3(0.05,0.1,0.09)
 material = SubResource("metal")
+size = Vector3(0.05, 0.1, 0.09)
 
 [sub_resource type="BoxMesh" id="m42"]
-size = Vector3(0.045,0.075,0.06)
 material = SubResource("metal")
+size = Vector3(0.045, 0.075, 0.06)
 
 [sub_resource type="BoxMesh" id="m43"]
-size = Vector3(0.12,0.04,0.04)
 material = SubResource("metal")
+size = Vector3(0.12, 0.04, 0.04)
 
-[node name="ToiletCubicles" type="Node3D"]
+[node name="ToiletCubicles" type="Node3D" unique_id=519399788]
 
-[node name="Partition1" type="MeshInstance3D" parent="."]
-position = Vector3(0.9,1.3,0)
+[node name="Partition1" type="MeshInstance3D" parent="." unique_id=324649078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1.3, 0)
 mesh = SubResource("m1")
 
-[node name="Body" type="StaticBody3D" parent="Partition1"]
+[node name="Body" type="StaticBody3D" parent="Partition1" unique_id=1615960851]
 
-[node name="Shape" type="CollisionShape3D" parent="Partition1/Body"]
+[node name="Shape" type="CollisionShape3D" parent="Partition1/Body" unique_id=426531587]
 shape = SubResource("s1")
 
-[node name="SideRail1" type="MeshInstance3D" parent="."]
-position = Vector3(0.9,2.43,0)
+[node name="SideRail1" type="MeshInstance3D" parent="." unique_id=173759930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 2.43, 0)
 mesh = SubResource("m2")
 
-[node name="Foot0_0.15" type="MeshInstance3D" parent="."]
-position = Vector3(0.15,0.1,0)
+[node name="Foot0_0.15" type="MeshInstance3D" parent="." unique_id=1304833185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.1, 0)
 mesh = SubResource("m3")
 
-[node name="Foot0_1.65" type="MeshInstance3D" parent="."]
-position = Vector3(1.65,0.1,0)
+[node name="Foot0_1.65" type="MeshInstance3D" parent="." unique_id=332355854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 0.1, 0)
 mesh = SubResource("m4")
 
-[node name="Partition2" type="MeshInstance3D" parent="."]
-position = Vector3(0.9,1.3,1.5)
+[node name="Partition2" type="MeshInstance3D" parent="." unique_id=1666371581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1.3, 1.5)
 mesh = SubResource("m5")
 
-[node name="Body" type="StaticBody3D" parent="Partition2"]
+[node name="Body" type="StaticBody3D" parent="Partition2" unique_id=757507559]
 
-[node name="Shape" type="CollisionShape3D" parent="Partition2/Body"]
+[node name="Shape" type="CollisionShape3D" parent="Partition2/Body" unique_id=1552399697]
 shape = SubResource("s5")
 
-[node name="SideRail2" type="MeshInstance3D" parent="."]
-position = Vector3(0.9,2.43,1.5)
+[node name="SideRail2" type="MeshInstance3D" parent="." unique_id=1837851883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 2.43, 1.5)
 mesh = SubResource("m6")
 
-[node name="Foot1_0.15" type="MeshInstance3D" parent="."]
-position = Vector3(0.15,0.1,1.5)
+[node name="Foot1_0.15" type="MeshInstance3D" parent="." unique_id=992084341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.1, 1.5)
 mesh = SubResource("m7")
 
-[node name="Foot1_1.65" type="MeshInstance3D" parent="."]
-position = Vector3(1.65,0.1,1.5)
+[node name="Foot1_1.65" type="MeshInstance3D" parent="." unique_id=720950950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 0.1, 1.5)
 mesh = SubResource("m8")
 
-[node name="Partition3" type="MeshInstance3D" parent="."]
-position = Vector3(0.9,1.3,3)
+[node name="Partition3" type="MeshInstance3D" parent="." unique_id=14587659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1.3, 3)
 mesh = SubResource("m9")
 
-[node name="Body" type="StaticBody3D" parent="Partition3"]
+[node name="Body" type="StaticBody3D" parent="Partition3" unique_id=987983792]
 
-[node name="Shape" type="CollisionShape3D" parent="Partition3/Body"]
+[node name="Shape" type="CollisionShape3D" parent="Partition3/Body" unique_id=1428839930]
 shape = SubResource("s9")
 
-[node name="SideRail3" type="MeshInstance3D" parent="."]
-position = Vector3(0.9,2.43,3)
+[node name="SideRail3" type="MeshInstance3D" parent="." unique_id=225295833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 2.43, 3)
 mesh = SubResource("m10")
 
-[node name="Foot2_0.15" type="MeshInstance3D" parent="."]
-position = Vector3(0.15,0.1,3)
+[node name="Foot2_0.15" type="MeshInstance3D" parent="." unique_id=1297429945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.1, 3)
 mesh = SubResource("m11")
 
-[node name="Foot2_1.65" type="MeshInstance3D" parent="."]
-position = Vector3(1.65,0.1,3)
+[node name="Foot2_1.65" type="MeshInstance3D" parent="." unique_id=1136859382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 0.1, 3)
 mesh = SubResource("m12")
 
-[node name="Partition4" type="MeshInstance3D" parent="."]
-position = Vector3(0.9,1.3,4.5)
+[node name="Partition4" type="MeshInstance3D" parent="." unique_id=2000895442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1.3, 4.5)
 mesh = SubResource("m13")
 
-[node name="Body" type="StaticBody3D" parent="Partition4"]
+[node name="Body" type="StaticBody3D" parent="Partition4" unique_id=1661604651]
 
-[node name="Shape" type="CollisionShape3D" parent="Partition4/Body"]
+[node name="Shape" type="CollisionShape3D" parent="Partition4/Body" unique_id=850248291]
 shape = SubResource("s13")
 
-[node name="SideRail4" type="MeshInstance3D" parent="."]
-position = Vector3(0.9,2.43,4.5)
+[node name="SideRail4" type="MeshInstance3D" parent="." unique_id=2032528797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 2.43, 4.5)
 mesh = SubResource("m14")
 
-[node name="Foot3_0.15" type="MeshInstance3D" parent="."]
-position = Vector3(0.15,0.1,4.5)
+[node name="Foot3_0.15" type="MeshInstance3D" parent="." unique_id=670090739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.1, 4.5)
 mesh = SubResource("m15")
 
-[node name="Foot3_1.65" type="MeshInstance3D" parent="."]
-position = Vector3(1.65,0.1,4.5)
+[node name="Foot3_1.65" type="MeshInstance3D" parent="." unique_id=1156932086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 0.1, 4.5)
 mesh = SubResource("m16")
 
-[node name="Stall1LeftJamb" type="MeshInstance3D" parent="."]
-position = Vector3(1.8,1.3,0.15)
+[node name="Stall1LeftJamb" type="MeshInstance3D" parent="." unique_id=1467774875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.3, 0.15)
 mesh = SubResource("m17")
 
-[node name="Body" type="StaticBody3D" parent="Stall1LeftJamb"]
+[node name="Body" type="StaticBody3D" parent="Stall1LeftJamb" unique_id=571574534]
 
-[node name="Shape" type="CollisionShape3D" parent="Stall1LeftJamb/Body"]
+[node name="Shape" type="CollisionShape3D" parent="Stall1LeftJamb/Body" unique_id=392181289]
 shape = SubResource("s17")
 
-[node name="Stall1RightJamb" type="MeshInstance3D" parent="."]
-position = Vector3(1.8,1.3,1.35)
+[node name="Stall1RightJamb" type="MeshInstance3D" parent="." unique_id=1299213256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.3, 1.35)
 mesh = SubResource("m18")
 
-[node name="Body" type="StaticBody3D" parent="Stall1RightJamb"]
+[node name="Body" type="StaticBody3D" parent="Stall1RightJamb" unique_id=1224672105]
 
-[node name="Shape" type="CollisionShape3D" parent="Stall1RightJamb/Body"]
+[node name="Shape" type="CollisionShape3D" parent="Stall1RightJamb/Body" unique_id=1679797586]
 shape = SubResource("s18")
 
-[node name="Stall1Door" type="MeshInstance3D" parent="."]
-position = Vector3(1.8,1.19,0.75)
+[node name="Stall1Door" type="MeshInstance3D" parent="." unique_id=1232127941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.19, 0.75)
 mesh = SubResource("m19")
 
-[node name="Body" type="StaticBody3D" parent="Stall1Door"]
+[node name="Body" type="StaticBody3D" parent="Stall1Door" unique_id=1095566320]
 
-[node name="Shape" type="CollisionShape3D" parent="Stall1Door/Body"]
+[node name="Shape" type="CollisionShape3D" parent="Stall1Door/Body" unique_id=40239111]
 shape = SubResource("s19")
 
-[node name="Stall1TopRail" type="MeshInstance3D" parent="."]
-position = Vector3(1.8,2.43,0.75)
+[node name="Stall1TopRail" type="MeshInstance3D" parent="." unique_id=1429656102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 2.43, 0.75)
 mesh = SubResource("m20")
 
-[node name="Stall1Hinge0" type="MeshInstance3D" parent="."]
-position = Vector3(1.84,0.45,0.28)
+[node name="Stall1Hinge0" type="MeshInstance3D" parent="." unique_id=852586997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.84, 0.45, 0.28)
 mesh = SubResource("m21")
 
-[node name="Stall1Hinge1" type="MeshInstance3D" parent="."]
-position = Vector3(1.84,1.17,0.28)
+[node name="Stall1Hinge1" type="MeshInstance3D" parent="." unique_id=95680470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.84, 1.17, 0.28)
 mesh = SubResource("m22")
 
-[node name="Stall1Hinge2" type="MeshInstance3D" parent="."]
-position = Vector3(1.84,1.89,0.28)
+[node name="Stall1Hinge2" type="MeshInstance3D" parent="." unique_id=736589750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.84, 1.89, 0.28)
 mesh = SubResource("m23")
 
-[node name="Stall1Lock" type="MeshInstance3D" parent="."]
-position = Vector3(1.84,1.25,1.14)
+[node name="Stall1Lock" type="MeshInstance3D" parent="." unique_id=1917135874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.84, 1.25, 1.14)
 mesh = SubResource("m24")
 
-[node name="Stall1Handle" type="MeshInstance3D" parent="."]
-position = Vector3(1.9,1.1,1.14)
+[node name="Stall1Handle" type="MeshInstance3D" parent="." unique_id=348072689]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 1.1, 1.14)
 mesh = SubResource("m25")
 
-[node name="Stall2LeftJamb" type="MeshInstance3D" parent="."]
-position = Vector3(1.8,1.3,1.65)
+[node name="Stall2LeftJamb" type="MeshInstance3D" parent="." unique_id=1010438226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.3, 1.65)
 mesh = SubResource("m26")
 
-[node name="Body" type="StaticBody3D" parent="Stall2LeftJamb"]
+[node name="Body" type="StaticBody3D" parent="Stall2LeftJamb" unique_id=1281051971]
 
-[node name="Shape" type="CollisionShape3D" parent="Stall2LeftJamb/Body"]
+[node name="Shape" type="CollisionShape3D" parent="Stall2LeftJamb/Body" unique_id=1658609866]
 shape = SubResource("s26")
 
-[node name="Stall2RightJamb" type="MeshInstance3D" parent="."]
-position = Vector3(1.8,1.3,2.85)
+[node name="Stall2RightJamb" type="MeshInstance3D" parent="." unique_id=334778468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.3, 2.85)
 mesh = SubResource("m27")
 
-[node name="Body" type="StaticBody3D" parent="Stall2RightJamb"]
+[node name="Body" type="StaticBody3D" parent="Stall2RightJamb" unique_id=1461193473]
 
-[node name="Shape" type="CollisionShape3D" parent="Stall2RightJamb/Body"]
+[node name="Shape" type="CollisionShape3D" parent="Stall2RightJamb/Body" unique_id=1647172983]
 shape = SubResource("s27")
 
-[node name="Stall2Door" type="MeshInstance3D" parent="."]
-position = Vector3(1.8,1.19,2.25)
+[node name="Stall2Door" type="MeshInstance3D" parent="." unique_id=1487328551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.19, 2.25)
 mesh = SubResource("m28")
 
-[node name="Body" type="StaticBody3D" parent="Stall2Door"]
+[node name="Body" type="StaticBody3D" parent="Stall2Door" unique_id=205938457]
 
-[node name="Shape" type="CollisionShape3D" parent="Stall2Door/Body"]
+[node name="Shape" type="CollisionShape3D" parent="Stall2Door/Body" unique_id=1688148112]
 shape = SubResource("s28")
 
-[node name="Stall2TopRail" type="MeshInstance3D" parent="."]
-position = Vector3(1.8,2.43,2.25)
+[node name="Stall2TopRail" type="MeshInstance3D" parent="." unique_id=2109657715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 2.43, 2.25)
 mesh = SubResource("m29")
 
-[node name="Stall2Hinge0" type="MeshInstance3D" parent="."]
-position = Vector3(1.84,0.45,1.78)
+[node name="Stall2Hinge0" type="MeshInstance3D" parent="." unique_id=2039689360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.84, 0.45, 1.78)
 mesh = SubResource("m30")
 
-[node name="Stall2Hinge1" type="MeshInstance3D" parent="."]
-position = Vector3(1.84,1.17,1.78)
+[node name="Stall2Hinge1" type="MeshInstance3D" parent="." unique_id=207319212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.84, 1.17, 1.78)
 mesh = SubResource("m31")
 
-[node name="Stall2Hinge2" type="MeshInstance3D" parent="."]
-position = Vector3(1.84,1.89,1.78)
+[node name="Stall2Hinge2" type="MeshInstance3D" parent="." unique_id=1590963728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.84, 1.89, 1.78)
 mesh = SubResource("m32")
 
-[node name="Stall2Lock" type="MeshInstance3D" parent="."]
-position = Vector3(1.84,1.25,2.6399999999999997)
+[node name="Stall2Lock" type="MeshInstance3D" parent="." unique_id=1981378613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.84, 1.25, 2.64)
 mesh = SubResource("m33")
 
-[node name="Stall2Handle" type="MeshInstance3D" parent="."]
-position = Vector3(1.9,1.1,2.6399999999999997)
+[node name="Stall2Handle" type="MeshInstance3D" parent="." unique_id=2092978495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 1.1, 2.64)
 mesh = SubResource("m34")
 
-[node name="Stall3LeftJamb" type="MeshInstance3D" parent="."]
-position = Vector3(1.8,1.3,3.15)
+[node name="Stall3LeftJamb" type="MeshInstance3D" parent="." unique_id=854785690]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.3, 3.15)
 mesh = SubResource("m35")
 
-[node name="Body" type="StaticBody3D" parent="Stall3LeftJamb"]
+[node name="Body" type="StaticBody3D" parent="Stall3LeftJamb" unique_id=1196368673]
 
-[node name="Shape" type="CollisionShape3D" parent="Stall3LeftJamb/Body"]
+[node name="Shape" type="CollisionShape3D" parent="Stall3LeftJamb/Body" unique_id=641147054]
 shape = SubResource("s35")
 
-[node name="Stall3RightJamb" type="MeshInstance3D" parent="."]
-position = Vector3(1.8,1.3,4.35)
+[node name="Stall3RightJamb" type="MeshInstance3D" parent="." unique_id=2071807735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.3, 4.35)
 mesh = SubResource("m36")
 
-[node name="Body" type="StaticBody3D" parent="Stall3RightJamb"]
+[node name="Body" type="StaticBody3D" parent="Stall3RightJamb" unique_id=1066189403]
 
-[node name="Shape" type="CollisionShape3D" parent="Stall3RightJamb/Body"]
+[node name="Shape" type="CollisionShape3D" parent="Stall3RightJamb/Body" unique_id=2065487129]
 shape = SubResource("s36")
 
-[node name="Stall3Door" type="MeshInstance3D" parent="."]
-position = Vector3(1.8,1.19,3.75)
+[node name="Stall3Door" type="MeshInstance3D" parent="." unique_id=1690285017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.19, 3.75)
 mesh = SubResource("m37")
 
-[node name="Body" type="StaticBody3D" parent="Stall3Door"]
+[node name="Body" type="StaticBody3D" parent="Stall3Door" unique_id=840872221]
 
-[node name="Shape" type="CollisionShape3D" parent="Stall3Door/Body"]
+[node name="Shape" type="CollisionShape3D" parent="Stall3Door/Body" unique_id=1470933810]
 shape = SubResource("s37")
 
-[node name="Stall3TopRail" type="MeshInstance3D" parent="."]
-position = Vector3(1.8,2.43,3.75)
+[node name="Stall3TopRail" type="MeshInstance3D" parent="." unique_id=1763155481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 2.43, 3.75)
 mesh = SubResource("m38")
 
-[node name="Stall3Hinge0" type="MeshInstance3D" parent="."]
-position = Vector3(1.84,0.45,3.2800000000000002)
+[node name="Stall3Hinge0" type="MeshInstance3D" parent="." unique_id=2118935453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.84, 0.45, 3.28)
 mesh = SubResource("m39")
 
-[node name="Stall3Hinge1" type="MeshInstance3D" parent="."]
-position = Vector3(1.84,1.17,3.2800000000000002)
+[node name="Stall3Hinge1" type="MeshInstance3D" parent="." unique_id=1786255498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.84, 1.17, 3.28)
 mesh = SubResource("m40")
 
-[node name="Stall3Hinge2" type="MeshInstance3D" parent="."]
-position = Vector3(1.84,1.89,3.2800000000000002)
+[node name="Stall3Hinge2" type="MeshInstance3D" parent="." unique_id=1652060984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.84, 1.89, 3.28)
 mesh = SubResource("m41")
 
-[node name="Stall3Lock" type="MeshInstance3D" parent="."]
-position = Vector3(1.84,1.25,4.14)
+[node name="Stall3Lock" type="MeshInstance3D" parent="." unique_id=1160459111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.84, 1.25, 4.14)
 mesh = SubResource("m42")
 
-[node name="Stall3Handle" type="MeshInstance3D" parent="."]
-position = Vector3(1.9,1.1,4.14)
+[node name="Stall3Handle" type="MeshInstance3D" parent="." unique_id=443833644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 1.1, 4.14)
 mesh = SubResource("m43")
-[node name="Partition5" type="MeshInstance3D" parent="."]
-position = Vector3(0.9,1.3,6)
+
+[node name="Partition5" type="MeshInstance3D" parent="." unique_id=59731547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1.3, 6)
 mesh = SubResource("m13")
 
-[node name="Body" type="StaticBody3D" parent="Partition5"]
+[node name="Body" type="StaticBody3D" parent="Partition5" unique_id=866132685]
 
-[node name="Shape" type="CollisionShape3D" parent="Partition5/Body"]
+[node name="Shape" type="CollisionShape3D" parent="Partition5/Body" unique_id=1307856439]
 shape = SubResource("s13")
 
-[node name="SideRail5" type="MeshInstance3D" parent="."]
-position = Vector3(0.9,2.43,6)
+[node name="SideRail5" type="MeshInstance3D" parent="." unique_id=1945271641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 2.43, 6)
 mesh = SubResource("m14")
 
-[node name="Foot4_0.15" type="MeshInstance3D" parent="."]
-position = Vector3(0.15,0.1,6)
+[node name="Foot4_0.15" type="MeshInstance3D" parent="." unique_id=1428337920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.1, 6)
 mesh = SubResource("m15")
 
-[node name="Foot4_1.65" type="MeshInstance3D" parent="."]
-position = Vector3(1.65,0.1,6)
+[node name="Foot4_1.65" type="MeshInstance3D" parent="." unique_id=1413083694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 0.1, 6)
 mesh = SubResource("m16")
 
-[node name="Stall4LeftJamb" type="MeshInstance3D" parent="."]
-position = Vector3(1.8,1.3,4.65)
+[node name="Stall4LeftJamb" type="MeshInstance3D" parent="." unique_id=1787433972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.3, 4.65)
 mesh = SubResource("m35")
 
-[node name="Body" type="StaticBody3D" parent="Stall4LeftJamb"]
+[node name="Body" type="StaticBody3D" parent="Stall4LeftJamb" unique_id=2025109982]
 
-[node name="Shape" type="CollisionShape3D" parent="Stall4LeftJamb/Body"]
+[node name="Shape" type="CollisionShape3D" parent="Stall4LeftJamb/Body" unique_id=741228010]
 shape = SubResource("s35")
 
-[node name="Stall4RightJamb" type="MeshInstance3D" parent="."]
-position = Vector3(1.8,1.3,5.85)
+[node name="Stall4RightJamb" type="MeshInstance3D" parent="." unique_id=269038015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.3, 5.85)
 mesh = SubResource("m36")
 
-[node name="Body" type="StaticBody3D" parent="Stall4RightJamb"]
+[node name="Body" type="StaticBody3D" parent="Stall4RightJamb" unique_id=949661570]
 
-[node name="Shape" type="CollisionShape3D" parent="Stall4RightJamb/Body"]
+[node name="Shape" type="CollisionShape3D" parent="Stall4RightJamb/Body" unique_id=1226124065]
 shape = SubResource("s36")
 
-[node name="Stall4Door" type="MeshInstance3D" parent="."]
-position = Vector3(1.8,1.19,5.25)
+[node name="Stall4Door" type="MeshInstance3D" parent="." unique_id=318769726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.19, 5.25)
 mesh = SubResource("m37")
 
-[node name="Body" type="StaticBody3D" parent="Stall4Door"]
+[node name="Body" type="StaticBody3D" parent="Stall4Door" unique_id=287115462]
 
-[node name="Shape" type="CollisionShape3D" parent="Stall4Door/Body"]
+[node name="Shape" type="CollisionShape3D" parent="Stall4Door/Body" unique_id=2119384838]
 shape = SubResource("s37")
 
-[node name="Stall4TopRail" type="MeshInstance3D" parent="."]
-position = Vector3(1.8,2.43,5.25)
+[node name="Stall4TopRail" type="MeshInstance3D" parent="." unique_id=1072687350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 2.43, 5.25)
 mesh = SubResource("m38")
 
-[node name="Stall4Hinge0" type="MeshInstance3D" parent="."]
-position = Vector3(1.84,0.45,4.78)
+[node name="Stall4Hinge0" type="MeshInstance3D" parent="." unique_id=797093286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.84, 0.45, 4.78)
 mesh = SubResource("m39")
 
-[node name="Stall4Hinge1" type="MeshInstance3D" parent="."]
-position = Vector3(1.84,1.17,4.78)
+[node name="Stall4Hinge1" type="MeshInstance3D" parent="." unique_id=1988587861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.84, 1.17, 4.78)
 mesh = SubResource("m40")
 
-[node name="Stall4Hinge2" type="MeshInstance3D" parent="."]
-position = Vector3(1.84,1.89,4.78)
+[node name="Stall4Hinge2" type="MeshInstance3D" parent="." unique_id=1207296813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.84, 1.89, 4.78)
 mesh = SubResource("m41")
 
-[node name="Stall4Lock" type="MeshInstance3D" parent="."]
-position = Vector3(1.84,1.25,5.64)
+[node name="Stall4Lock" type="MeshInstance3D" parent="." unique_id=840059421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.84, 1.25, 5.64)
 mesh = SubResource("m42")
 
-[node name="Stall4Handle" type="MeshInstance3D" parent="."]
-position = Vector3(1.9,1.1,5.64)
+[node name="Stall4Handle" type="MeshInstance3D" parent="." unique_id=832410486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 1.1, 5.64)
 mesh = SubResource("m43")
-[node name="Partition6" type="MeshInstance3D" parent="."]
-position = Vector3(0.9,1.3,7.5)
+
+[node name="Partition6" type="MeshInstance3D" parent="." unique_id=998748971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1.3, 7.5)
 mesh = SubResource("m13")
 
-[node name="Body" type="StaticBody3D" parent="Partition6"]
+[node name="Body" type="StaticBody3D" parent="Partition6" unique_id=1212811318]
 
-[node name="Shape" type="CollisionShape3D" parent="Partition6/Body"]
+[node name="Shape" type="CollisionShape3D" parent="Partition6/Body" unique_id=1094955356]
 shape = SubResource("s13")
 
-[node name="SideRail6" type="MeshInstance3D" parent="."]
-position = Vector3(0.9,2.43,7.5)
+[node name="SideRail6" type="MeshInstance3D" parent="." unique_id=174411556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 2.43, 7.5)
 mesh = SubResource("m14")
 
-[node name="Foot5_0.15" type="MeshInstance3D" parent="."]
-position = Vector3(0.15,0.1,7.5)
+[node name="Foot5_0.15" type="MeshInstance3D" parent="." unique_id=186692498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.1, 7.5)
 mesh = SubResource("m15")
 
-[node name="Foot5_1.65" type="MeshInstance3D" parent="."]
-position = Vector3(1.65,0.1,7.5)
+[node name="Foot5_1.65" type="MeshInstance3D" parent="." unique_id=768847279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 0.1, 7.5)
 mesh = SubResource("m16")
 
-[node name="Stall5LeftJamb" type="MeshInstance3D" parent="."]
-position = Vector3(1.8,1.3,6.15)
+[node name="Stall5LeftJamb" type="MeshInstance3D" parent="." unique_id=1735594166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.3, 6.15)
 mesh = SubResource("m35")
 
-[node name="Body" type="StaticBody3D" parent="Stall5LeftJamb"]
+[node name="Body" type="StaticBody3D" parent="Stall5LeftJamb" unique_id=1355237188]
 
-[node name="Shape" type="CollisionShape3D" parent="Stall5LeftJamb/Body"]
+[node name="Shape" type="CollisionShape3D" parent="Stall5LeftJamb/Body" unique_id=1379598421]
 shape = SubResource("s35")
 
-[node name="Stall5RightJamb" type="MeshInstance3D" parent="."]
-position = Vector3(1.8,1.3,7.35)
+[node name="Stall5RightJamb" type="MeshInstance3D" parent="." unique_id=189578732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.3, 7.35)
 mesh = SubResource("m36")
 
-[node name="Body" type="StaticBody3D" parent="Stall5RightJamb"]
+[node name="Body" type="StaticBody3D" parent="Stall5RightJamb" unique_id=479682680]
 
-[node name="Shape" type="CollisionShape3D" parent="Stall5RightJamb/Body"]
+[node name="Shape" type="CollisionShape3D" parent="Stall5RightJamb/Body" unique_id=513417562]
 shape = SubResource("s36")
 
-[node name="Stall5Door" type="MeshInstance3D" parent="."]
-position = Vector3(1.8,1.19,6.75)
+[node name="Stall5Door" type="MeshInstance3D" parent="." unique_id=552755233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.19, 6.75)
 mesh = SubResource("m37")
 
-[node name="Body" type="StaticBody3D" parent="Stall5Door"]
+[node name="Body" type="StaticBody3D" parent="Stall5Door" unique_id=710030801]
 
-[node name="Shape" type="CollisionShape3D" parent="Stall5Door/Body"]
+[node name="Shape" type="CollisionShape3D" parent="Stall5Door/Body" unique_id=1186467097]
 shape = SubResource("s37")
 
-[node name="Stall5TopRail" type="MeshInstance3D" parent="."]
-position = Vector3(1.8,2.43,6.75)
+[node name="Stall5TopRail" type="MeshInstance3D" parent="." unique_id=1696668945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 2.43, 6.75)
 mesh = SubResource("m38")
 
-[node name="Stall5Hinge0" type="MeshInstance3D" parent="."]
-position = Vector3(1.84,0.45,6.28)
+[node name="Stall5Hinge0" type="MeshInstance3D" parent="." unique_id=668101703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.84, 0.45, 6.28)
 mesh = SubResource("m39")
 
-[node name="Stall5Hinge1" type="MeshInstance3D" parent="."]
-position = Vector3(1.84,1.17,6.28)
+[node name="Stall5Hinge1" type="MeshInstance3D" parent="." unique_id=158852802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.84, 1.17, 6.28)
 mesh = SubResource("m40")
 
-[node name="Stall5Hinge2" type="MeshInstance3D" parent="."]
-position = Vector3(1.84,1.89,6.28)
+[node name="Stall5Hinge2" type="MeshInstance3D" parent="." unique_id=2075666834]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.84, 1.89, 6.28)
 mesh = SubResource("m41")
 
-[node name="Stall5Lock" type="MeshInstance3D" parent="."]
-position = Vector3(1.84,1.25,7.14)
+[node name="Stall5Lock" type="MeshInstance3D" parent="." unique_id=1670479005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.84, 1.25, 7.14)
 mesh = SubResource("m42")
 
-[node name="Stall5Handle" type="MeshInstance3D" parent="."]
-position = Vector3(1.9,1.1,7.14)
+[node name="Stall5Handle" type="MeshInstance3D" parent="." unique_id=43042942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 1.1, 7.14)
 mesh = SubResource("m43")
-[node name="Partition7" type="MeshInstance3D" parent="."]
-position = Vector3(0.9,1.3,9)
+
+[node name="Partition7" type="MeshInstance3D" parent="." unique_id=646797987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1.3, 9)
 mesh = SubResource("m13")
 
-[node name="Body" type="StaticBody3D" parent="Partition7"]
+[node name="Body" type="StaticBody3D" parent="Partition7" unique_id=761868879]
 
-[node name="Shape" type="CollisionShape3D" parent="Partition7/Body"]
+[node name="Shape" type="CollisionShape3D" parent="Partition7/Body" unique_id=1638412735]
 shape = SubResource("s13")
 
-[node name="SideRail7" type="MeshInstance3D" parent="."]
-position = Vector3(0.9,2.43,9)
+[node name="SideRail7" type="MeshInstance3D" parent="." unique_id=1198241748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 2.43, 9)
 mesh = SubResource("m14")
 
-[node name="Foot6_0.15" type="MeshInstance3D" parent="."]
-position = Vector3(0.15,0.1,9)
+[node name="Foot6_0.15" type="MeshInstance3D" parent="." unique_id=1891738293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.1, 9)
 mesh = SubResource("m15")
 
-[node name="Foot6_1.65" type="MeshInstance3D" parent="."]
-position = Vector3(1.65,0.1,9)
+[node name="Foot6_1.65" type="MeshInstance3D" parent="." unique_id=689521738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 0.1, 9)
 mesh = SubResource("m16")
 
-[node name="Stall6LeftJamb" type="MeshInstance3D" parent="."]
-position = Vector3(1.8,1.3,7.65)
+[node name="Stall6LeftJamb" type="MeshInstance3D" parent="." unique_id=1870103243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.3, 7.65)
 mesh = SubResource("m35")
 
-[node name="Body" type="StaticBody3D" parent="Stall6LeftJamb"]
+[node name="Body" type="StaticBody3D" parent="Stall6LeftJamb" unique_id=1526215299]
 
-[node name="Shape" type="CollisionShape3D" parent="Stall6LeftJamb/Body"]
+[node name="Shape" type="CollisionShape3D" parent="Stall6LeftJamb/Body" unique_id=540122123]
 shape = SubResource("s35")
 
-[node name="Stall6RightJamb" type="MeshInstance3D" parent="."]
-position = Vector3(1.8,1.3,8.85)
+[node name="Stall6RightJamb" type="MeshInstance3D" parent="." unique_id=1372856085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.3, 8.85)
 mesh = SubResource("m36")
 
-[node name="Body" type="StaticBody3D" parent="Stall6RightJamb"]
+[node name="Body" type="StaticBody3D" parent="Stall6RightJamb" unique_id=1524429189]
 
-[node name="Shape" type="CollisionShape3D" parent="Stall6RightJamb/Body"]
+[node name="Shape" type="CollisionShape3D" parent="Stall6RightJamb/Body" unique_id=493682163]
 shape = SubResource("s36")
 
-[node name="Stall6Door" type="MeshInstance3D" parent="."]
-position = Vector3(1.8,1.19,8.25)
+[node name="Stall6Door" type="MeshInstance3D" parent="." unique_id=174448186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.19, 8.25)
 mesh = SubResource("m37")
 
-[node name="Body" type="StaticBody3D" parent="Stall6Door"]
+[node name="Body" type="StaticBody3D" parent="Stall6Door" unique_id=792419081]
 
-[node name="Shape" type="CollisionShape3D" parent="Stall6Door/Body"]
+[node name="Shape" type="CollisionShape3D" parent="Stall6Door/Body" unique_id=1422392393]
 shape = SubResource("s37")
 
-[node name="Stall6TopRail" type="MeshInstance3D" parent="."]
-position = Vector3(1.8,2.43,8.25)
+[node name="Stall6TopRail" type="MeshInstance3D" parent="." unique_id=1997292814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 2.43, 8.25)
 mesh = SubResource("m38")
 
-[node name="Stall6Hinge0" type="MeshInstance3D" parent="."]
-position = Vector3(1.84,0.45,7.78)
+[node name="Stall6Hinge0" type="MeshInstance3D" parent="." unique_id=1779093978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.84, 0.45, 7.78)
 mesh = SubResource("m39")
 
-[node name="Stall6Hinge1" type="MeshInstance3D" parent="."]
-position = Vector3(1.84,1.17,7.78)
+[node name="Stall6Hinge1" type="MeshInstance3D" parent="." unique_id=700622018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.84, 1.17, 7.78)
 mesh = SubResource("m40")
 
-[node name="Stall6Hinge2" type="MeshInstance3D" parent="."]
-position = Vector3(1.84,1.89,7.78)
+[node name="Stall6Hinge2" type="MeshInstance3D" parent="." unique_id=1539566223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.84, 1.89, 7.78)
 mesh = SubResource("m41")
 
-[node name="Stall6Lock" type="MeshInstance3D" parent="."]
-position = Vector3(1.84,1.25,8.64)
+[node name="Stall6Lock" type="MeshInstance3D" parent="." unique_id=558447180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.84, 1.25, 8.64)
 mesh = SubResource("m42")
 
-[node name="Stall6Handle" type="MeshInstance3D" parent="."]
-position = Vector3(1.9,1.1,8.64)
+[node name="Stall6Handle" type="MeshInstance3D" parent="." unique_id=1507935980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 1.1, 8.64)
 mesh = SubResource("m43")
+
+[node name="Stall1SquatToilet" type="Node3D" parent="." unique_id=953668529 instance=ExtResource("2_xgwmu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.005, 0.75)
+
+[node name="Stall2SquatToilet" type="Node3D" parent="." unique_id=1748456446 instance=ExtResource("2_xgwmu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.005, 2.25)
+
+[node name="Stall3SquatToilet" type="Node3D" parent="." unique_id=1643979514 instance=ExtResource("2_xgwmu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.005, 3.75)
+
+[node name="Stall4SquatToilet" type="Node3D" parent="." unique_id=95633883 instance=ExtResource("2_xgwmu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.005, 5.25)
+
+[node name="Stall5SquatToilet" type="Node3D" parent="." unique_id=577662640 instance=ExtResource("2_xgwmu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.005, 6.75)
+
+[node name="Stall6SquatToilet" type="Node3D" parent="." unique_id=1586403433 instance=ExtResource("2_xgwmu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.005, 8.25)
