@@ -1,0 +1,126 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/hall_led_sign.gd" id="1_script"]
+[ext_resource type="Shader" path="res://assets/hall_led/slogans.gdshader" id="2_shader"]
+[ext_resource type="Texture2D" path="res://assets/hall_led/slogans_atlas.png" id="3_slogans"]
+[ext_resource type="Texture2D" path="res://assets/hall_led/clock_face.svg" id="4_clock"]
+
+[sub_resource type="StandardMaterial3D" id="Aluminum"]
+albedo_color = Color(0.24, 0.25, 0.27, 1)
+metallic = 0.65
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="Housing"]
+albedo_color = Color(0.019, 0.021, 0.024, 1)
+metallic = 0.25
+roughness = 0.52
+
+[sub_resource type="BoxMesh" id="TrimMesh"]
+size = Vector3(10.9, 0.98, 0.075)
+material = SubResource("Aluminum")
+
+[sub_resource type="BoxMesh" id="CaseMesh"]
+size = Vector3(10.81, 0.89, 0.12)
+material = SubResource("Housing")
+
+[sub_resource type="ShaderMaterial" id="ScrollingText"]
+shader = ExtResource("2_shader")
+shader_parameter/slogans = ExtResource("3_slogans")
+shader_parameter/cycle_seconds = 15.0
+
+[sub_resource type="QuadMesh" id="ScreenMesh"]
+size = Vector2(8.5, 0.65)
+material = SubResource("ScrollingText")
+
+[sub_resource type="StandardMaterial3D" id="ClockMaterial"]
+shading_mode = 0
+albedo_texture = ExtResource("4_clock")
+emission_enabled = true
+emission_texture = ExtResource("4_clock")
+emission = Color(1, 0.15, 0.1, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="QuadMesh" id="ClockMesh"]
+size = Vector2(0.74, 0.74)
+material = SubResource("ClockMaterial")
+
+[sub_resource type="StandardMaterial3D" id="Red"]
+shading_mode = 0
+albedo_color = Color(1, 0.015, 0.008, 1)
+emission_enabled = true
+emission = Color(1, 0.015, 0.008, 1)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="QuadMesh" id="HourHand"]
+size = Vector2(0.018, 0.175)
+material = SubResource("Red")
+
+[sub_resource type="QuadMesh" id="MinuteHand"]
+size = Vector2(0.012, 0.265)
+material = SubResource("Red")
+
+[sub_resource type="QuadMesh" id="SecondHand"]
+size = Vector2(0.005, 0.295)
+material = SubResource("Red")
+
+[node name="HallLEDSign" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Trim" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -0.025)
+mesh = SubResource("TrimMesh")
+cast_shadow = 0
+
+[node name="Case" type="MeshInstance3D" parent="."]
+mesh = SubResource("CaseMesh")
+cast_shadow = 0
+
+[node name="ScrollingSlogans" type="MeshInstance3D" parent="."]
+position = Vector3(-0.03, 0, 0.065)
+mesh = SubResource("ScreenMesh")
+cast_shadow = 0
+
+[node name="Date" type="Label3D" parent="."]
+position = Vector3(-4.88, 0, 0.068)
+pixel_size = 0.0024
+font_size = 56
+outline_size = 0
+modulate = Color(1, 0.025, 0.015, 1)
+text = "2026/12/10\n星期四"
+shaded = false
+no_depth_test = false
+
+[node name="Clock" type="Node3D" parent="."]
+position = Vector3(4.85, 0, 0.068)
+
+[node name="Face" type="MeshInstance3D" parent="Clock"]
+mesh = SubResource("ClockMesh")
+cast_shadow = 0
+
+[node name="Hour" type="Node3D" parent="Clock"]
+position = Vector3(0, 0, 0.002)
+
+[node name="Hand" type="MeshInstance3D" parent="Clock/Hour"]
+position = Vector3(0, 0.0875, 0)
+mesh = SubResource("HourHand")
+cast_shadow = 0
+
+[node name="Minute" type="Node3D" parent="Clock"]
+position = Vector3(0, 0, 0.003)
+
+[node name="Hand" type="MeshInstance3D" parent="Clock/Minute"]
+position = Vector3(0, 0.1325, 0)
+mesh = SubResource("MinuteHand")
+cast_shadow = 0
+
+[node name="Second" type="Node3D" parent="Clock"]
+position = Vector3(0, 0, 0.004)
+
+[node name="Hand" type="MeshInstance3D" parent="Clock/Second"]
+position = Vector3(0, 0.1475, 0)
+mesh = SubResource("SecondHand")
+cast_shadow = 0
+
+[node name="ClockTick" type="Timer" parent="."]
+wait_time = 1.0
+autostart = true

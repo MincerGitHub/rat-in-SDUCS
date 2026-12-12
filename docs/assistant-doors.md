@@ -22,3 +22,10 @@ Godot --headless --path . --script res://tests/run_teacher_doors.gd --quit-after
 ```
 
 覆盖玩家 E 开门、开关网格同步、快速反复切换、远处开门限制、助教从内外两侧通过、追逐中重新开门、不同教室及旋转门洞、穿门后实际抓到猫。另运行原有关卡、贴墙和脚步/巡逻检查以核对衔接。
+## 固定锁门
+
+college_door.gd 新增 locked 导出参数。为 true 时，玩家 E、toggle、set_open(true) 和助教 request_open 均无法打开门，门保持关闭碰撞；助教的可开门规划不再排除该门扇的碰撞。
+
+主场景 WoodDoor_04_Left（29.437656, 0, -4.2686486）为从学院介绍墙旁入口 WoodDoor_03 进入的教室东门，用于封住经该教室绕到东走廊的路线。入口 WoodDoor_03 与相邻 WoodDoor_04_Right 沿用普通开关门。
+
+验证：tests/locked_classroom_door.gd 覆盖两侧按 E、冲刺跳跃、助教开门请求与导航阻断，同时确认原入口仍可进入。14 项检查通过。

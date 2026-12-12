@@ -1,0 +1,900 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/campus_walls/east_introduction.png" id="T0"]
+[ext_resource type="Texture2D" path="res://assets/campus_walls/east_donors.png" id="T1"]
+[ext_resource type="Texture2D" path="res://assets/campus_walls/east_alumni.png" id="T2"]
+[ext_resource type="Texture2D" path="res://assets/campus_walls/east_research.png" id="T3"]
+[ext_resource type="Texture2D" path="res://assets/campus_walls/east_equipment.png" id="T4"]
+[ext_resource type="Texture2D" path="res://assets/campus_walls/west_management.png" id="T5"]
+[ext_resource type="Texture2D" path="res://assets/campus_walls/west_history.png" id="T6"]
+[ext_resource type="Texture2D" path="res://assets/campus_walls/college_header.png" id="T7"]
+[ext_resource type="Texture2D" path="res://assets/campus_walls/east_wall_display.png" id="T8"]
+[ext_resource type="Texture2D" path="res://assets/campus_walls/lobby_display_case.png" id="T9"]
+[ext_resource type="Texture2D" path="res://assets/campus_walls/lobby_bulletin_left.png" id="T10"]
+[ext_resource type="Texture2D" path="res://assets/campus_walls/lobby_bulletin_right.png" id="T11"]
+[ext_resource type="Texture2D" path="res://assets/campus_walls/north_directory.png" id="T12"]
+[ext_resource type="Texture2D" path="res://assets/campus_walls/north_awards.png" id="T13"]
+[ext_resource type="Texture2D" path="res://assets/campus_walls/security_room_plate.png" id="T14"]
+[ext_resource type="Texture2D" path="res://assets/campus_walls/security_policies.png" id="T15"]
+[ext_resource type="Texture2D" path="res://assets/campus_walls/evacuation_plan.png" id="T16"]
+[ext_resource type="Texture2D" path="res://assets/campus_walls/room_3.png" id="T17"]
+[ext_resource type="Texture2D" path="res://assets/campus_walls/exit_directions.png" id="T18"]
+[ext_resource type="Texture2D" path="res://assets/campus_walls/exit_directions_emission.png" id="E18"]
+[ext_resource type="Texture2D" path="res://assets/campus_walls/room_9.png" id="T19"]
+[ext_resource type="Texture2D" path="res://assets/campus_walls/room_10.png" id="T20"]
+[ext_resource type="Texture2D" path="res://assets/campus_walls/room_11.png" id="T21"]
+[ext_resource type="Texture2D" path="res://assets/campus_walls/exit_overdoor.png" id="T22"]
+[ext_resource type="Texture2D" path="res://assets/campus_walls/exit_overdoor_emission.png" id="E22"]
+[ext_resource type="Texture2D" path="res://assets/campus_walls/fire_door_label.png" id="T23"]
+
+[sub_resource type="StandardMaterial3D" id="ExitHousing"]
+albedo_color = Color(0.34, 0.36, 0.33, 1)
+metallic = 0.55
+roughness = 0.48
+
+[sub_resource type="StandardMaterial3D" id="Frame"]
+albedo_color = Color(0.62, 0.63, 0.60, 1)
+metallic = 0.15
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="M0"]
+shading_mode = 0
+albedo_texture = ExtResource("T0")
+roughness = 0.94
+
+[sub_resource type="QuadMesh" id="Q0"]
+size = Vector2(7.0, 2.43)
+material = SubResource("M0")
+
+[sub_resource type="BoxMesh" id="F0"]
+size = Vector3(7.035, 2.4650000000000003, 0.025)
+material = SubResource("Frame")
+
+[sub_resource type="StandardMaterial3D" id="M1"]
+shading_mode = 0
+albedo_texture = ExtResource("T1")
+roughness = 0.94
+
+[sub_resource type="QuadMesh" id="Q1"]
+size = Vector2(7.3, 2.14)
+material = SubResource("M1")
+
+[sub_resource type="BoxMesh" id="F1"]
+size = Vector3(7.335, 2.1750000000000003, 0.025)
+material = SubResource("Frame")
+
+[sub_resource type="StandardMaterial3D" id="M2"]
+shading_mode = 0
+albedo_texture = ExtResource("T2")
+roughness = 0.94
+transparency = 1
+
+[sub_resource type="QuadMesh" id="Q2"]
+size = Vector2(9.5, 2.75)
+material = SubResource("M2")
+
+[sub_resource type="StandardMaterial3D" id="M3"]
+shading_mode = 0
+albedo_texture = ExtResource("T3")
+roughness = 0.94
+
+[sub_resource type="QuadMesh" id="Q3"]
+size = Vector2(10.2, 2.72)
+material = SubResource("M3")
+
+[sub_resource type="BoxMesh" id="F3"]
+size = Vector3(10.235, 2.7550000000000003, 0.025)
+material = SubResource("Frame")
+
+[sub_resource type="StandardMaterial3D" id="M4"]
+shading_mode = 0
+albedo_texture = ExtResource("T4")
+roughness = 0.94
+
+[sub_resource type="QuadMesh" id="Q4"]
+size = Vector2(8.5, 2.82)
+material = SubResource("M4")
+
+[sub_resource type="BoxMesh" id="F4"]
+size = Vector3(8.535, 2.855, 0.025)
+material = SubResource("Frame")
+
+[sub_resource type="StandardMaterial3D" id="M5"]
+shading_mode = 0
+albedo_texture = ExtResource("T5")
+roughness = 0.94
+
+[sub_resource type="QuadMesh" id="Q5"]
+size = Vector2(9.8, 2.75)
+material = SubResource("M5")
+
+[sub_resource type="BoxMesh" id="F5"]
+size = Vector3(9.835, 2.785, 0.025)
+material = SubResource("Frame")
+
+[sub_resource type="StandardMaterial3D" id="M6"]
+shading_mode = 0
+albedo_texture = ExtResource("T6")
+roughness = 0.94
+
+[sub_resource type="QuadMesh" id="Q6"]
+size = Vector2(8.6, 2.65)
+material = SubResource("M6")
+
+[sub_resource type="BoxMesh" id="F6"]
+size = Vector3(8.635, 2.685, 0.025)
+material = SubResource("Frame")
+
+[sub_resource type="StandardMaterial3D" id="M7"]
+shading_mode = 0
+albedo_texture = ExtResource("T7")
+roughness = 0.94
+
+[sub_resource type="QuadMesh" id="Q7"]
+size = Vector2(7.55, 0.7)
+material = SubResource("M7")
+
+[sub_resource type="BoxMesh" id="F7"]
+size = Vector3(7.585, 0.735, 0.025)
+material = SubResource("Frame")
+
+[sub_resource type="StandardMaterial3D" id="M8"]
+shading_mode = 0
+albedo_texture = ExtResource("T8")
+roughness = 0.94
+
+[sub_resource type="QuadMesh" id="Q8"]
+size = Vector2(3.25, 1.83)
+material = SubResource("M8")
+
+[sub_resource type="BoxMesh" id="F8"]
+size = Vector3(3.285, 1.865, 0.1)
+material = SubResource("Frame")
+
+[sub_resource type="StandardMaterial3D" id="M9"]
+shading_mode = 0
+albedo_texture = ExtResource("T9")
+roughness = 0.94
+
+[sub_resource type="QuadMesh" id="Q9"]
+size = Vector2(1.42, 2.42)
+material = SubResource("M9")
+
+[sub_resource type="BoxMesh" id="F9"]
+size = Vector3(1.4549999999999998, 2.455, 0.08)
+material = SubResource("Frame")
+
+[sub_resource type="StandardMaterial3D" id="M10"]
+shading_mode = 0
+albedo_texture = ExtResource("T10")
+roughness = 0.94
+
+[sub_resource type="QuadMesh" id="Q10"]
+size = Vector2(2.9, 1.33)
+material = SubResource("M10")
+
+[sub_resource type="BoxMesh" id="F10"]
+size = Vector3(2.935, 1.365, 0.025)
+material = SubResource("Frame")
+
+[sub_resource type="StandardMaterial3D" id="M11"]
+shading_mode = 0
+albedo_texture = ExtResource("T11")
+roughness = 0.94
+
+[sub_resource type="QuadMesh" id="Q11"]
+size = Vector2(2.9, 1.25)
+material = SubResource("M11")
+
+[sub_resource type="BoxMesh" id="F11"]
+size = Vector3(2.935, 1.285, 0.025)
+material = SubResource("Frame")
+
+[sub_resource type="StandardMaterial3D" id="M12"]
+shading_mode = 0
+albedo_texture = ExtResource("T12")
+roughness = 0.94
+
+[sub_resource type="QuadMesh" id="Q12"]
+size = Vector2(3.2, 0.3)
+material = SubResource("M12")
+
+[sub_resource type="BoxMesh" id="F12"]
+size = Vector3(3.2350000000000003, 0.33499999999999996, 0.025)
+material = SubResource("Frame")
+
+[sub_resource type="StandardMaterial3D" id="M13"]
+shading_mode = 0
+albedo_texture = ExtResource("T13")
+roughness = 0.94
+
+[sub_resource type="QuadMesh" id="Q13"]
+size = Vector2(2.35, 0.79)
+material = SubResource("M13")
+
+[sub_resource type="BoxMesh" id="F13"]
+size = Vector3(2.3850000000000002, 0.8250000000000001, 0.025)
+material = SubResource("Frame")
+
+[sub_resource type="StandardMaterial3D" id="M14"]
+shading_mode = 0
+albedo_texture = ExtResource("T14")
+roughness = 0.94
+
+[sub_resource type="QuadMesh" id="Q14"]
+size = Vector2(0.5, 0.28)
+material = SubResource("M14")
+
+[sub_resource type="BoxMesh" id="F14"]
+size = Vector3(0.535, 0.31500000000000006, 0.025)
+material = SubResource("Frame")
+
+[sub_resource type="StandardMaterial3D" id="M15"]
+shading_mode = 0
+albedo_texture = ExtResource("T15")
+roughness = 0.94
+
+[sub_resource type="QuadMesh" id="Q15"]
+size = Vector2(1.4, 0.56)
+material = SubResource("M15")
+
+[sub_resource type="BoxMesh" id="F15"]
+size = Vector3(1.4349999999999998, 0.5950000000000001, 0.025)
+material = SubResource("Frame")
+
+[sub_resource type="QuadMesh" id="Q16"]
+size = Vector2(0.75, 0.43)
+material = SubResource("M8")
+
+[sub_resource type="BoxMesh" id="F16"]
+size = Vector3(0.785, 0.46499999999999997, 0.06)
+material = SubResource("Frame")
+
+[sub_resource type="StandardMaterial3D" id="M16"]
+shading_mode = 0
+albedo_texture = ExtResource("T16")
+roughness = 0.94
+
+[sub_resource type="QuadMesh" id="Q17"]
+size = Vector2(0.34, 0.54)
+material = SubResource("M16")
+
+[sub_resource type="BoxMesh" id="F17"]
+size = Vector3(0.375, 0.5750000000000001, 0.025)
+material = SubResource("Frame")
+
+[sub_resource type="StandardMaterial3D" id="M17"]
+shading_mode = 0
+albedo_texture = ExtResource("T17")
+roughness = 0.94
+
+[sub_resource type="QuadMesh" id="Q18"]
+size = Vector2(0.48, 0.24)
+material = SubResource("M17")
+
+[sub_resource type="BoxMesh" id="F18"]
+size = Vector3(0.515, 0.275, 0.025)
+material = SubResource("Frame")
+
+[sub_resource type="StandardMaterial3D" id="M18"]
+shading_mode = 0
+albedo_texture = ExtResource("T18")
+roughness = 0.94
+emission_enabled = true
+emission_texture = ExtResource("E18")
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 1.25
+
+[sub_resource type="QuadMesh" id="Q19"]
+size = Vector2(0.44, 0.165)
+material = SubResource("M18")
+
+[sub_resource type="BoxMesh" id="F19"]
+size = Vector3(0.475, 0.2, 0.025)
+material = SubResource("ExitHousing")
+
+[sub_resource type="StandardMaterial3D" id="M19"]
+shading_mode = 0
+albedo_texture = ExtResource("T19")
+roughness = 0.94
+
+[sub_resource type="QuadMesh" id="Q20"]
+size = Vector2(0.48, 0.24)
+material = SubResource("M19")
+
+[sub_resource type="BoxMesh" id="F20"]
+size = Vector3(0.515, 0.275, 0.025)
+material = SubResource("Frame")
+
+[sub_resource type="QuadMesh" id="Q21"]
+size = Vector2(0.44, 0.165)
+material = SubResource("M18")
+
+[sub_resource type="BoxMesh" id="F21"]
+size = Vector3(0.475, 0.2, 0.025)
+material = SubResource("ExitHousing")
+
+[sub_resource type="QuadMesh" id="Q22"]
+size = Vector2(0.27, 0.43)
+material = SubResource("M16")
+
+[sub_resource type="BoxMesh" id="F22"]
+size = Vector3(0.30500000000000005, 0.46499999999999997, 0.025)
+material = SubResource("Frame")
+
+[sub_resource type="StandardMaterial3D" id="M20"]
+shading_mode = 0
+albedo_texture = ExtResource("T20")
+roughness = 0.94
+
+[sub_resource type="QuadMesh" id="Q23"]
+size = Vector2(0.48, 0.24)
+material = SubResource("M20")
+
+[sub_resource type="BoxMesh" id="F23"]
+size = Vector3(0.515, 0.275, 0.025)
+material = SubResource("Frame")
+
+[sub_resource type="QuadMesh" id="Q24"]
+size = Vector2(0.44, 0.165)
+material = SubResource("M18")
+
+[sub_resource type="BoxMesh" id="F24"]
+size = Vector3(0.475, 0.2, 0.025)
+material = SubResource("ExitHousing")
+
+[sub_resource type="StandardMaterial3D" id="M21"]
+shading_mode = 0
+albedo_texture = ExtResource("T21")
+roughness = 0.94
+
+[sub_resource type="QuadMesh" id="Q25"]
+size = Vector2(0.48, 0.24)
+material = SubResource("M21")
+
+[sub_resource type="BoxMesh" id="F25"]
+size = Vector3(0.515, 0.275, 0.025)
+material = SubResource("Frame")
+
+[sub_resource type="QuadMesh" id="Q26"]
+size = Vector2(0.44, 0.165)
+material = SubResource("M18")
+
+[sub_resource type="BoxMesh" id="F26"]
+size = Vector3(0.475, 0.2, 0.025)
+material = SubResource("ExitHousing")
+
+[sub_resource type="QuadMesh" id="Q27"]
+size = Vector2(0.27, 0.43)
+material = SubResource("M16")
+
+[sub_resource type="BoxMesh" id="F27"]
+size = Vector3(0.30500000000000005, 0.46499999999999997, 0.025)
+material = SubResource("Frame")
+
+[sub_resource type="QuadMesh" id="Q28"]
+size = Vector2(0.44, 0.165)
+material = SubResource("M18")
+
+[sub_resource type="BoxMesh" id="F28"]
+size = Vector3(0.475, 0.2, 0.035)
+material = SubResource("ExitHousing")
+
+[sub_resource type="QuadMesh" id="Q29"]
+size = Vector2(0.44, 0.165)
+material = SubResource("M18")
+
+[sub_resource type="BoxMesh" id="F29"]
+size = Vector3(0.475, 0.2, 0.035)
+material = SubResource("ExitHousing")
+
+[sub_resource type="QuadMesh" id="Q30"]
+size = Vector2(0.44, 0.165)
+material = SubResource("M18")
+
+[sub_resource type="BoxMesh" id="F30"]
+size = Vector3(0.475, 0.2, 0.035)
+material = SubResource("ExitHousing")
+
+[sub_resource type="StandardMaterial3D" id="M22"]
+shading_mode = 0
+albedo_texture = ExtResource("T22")
+roughness = 0.94
+emission_enabled = true
+emission_texture = ExtResource("E22")
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 1.25
+
+[sub_resource type="QuadMesh" id="Q31"]
+size = Vector2(0.65, 0.3)
+material = SubResource("M22")
+
+[sub_resource type="BoxMesh" id="F31"]
+size = Vector3(0.685, 0.33499999999999996, 0.025)
+material = SubResource("ExitHousing")
+
+[sub_resource type="BoxMesh" id="ExitHanger"]
+size = Vector3(0.009, 0.23, 0.009)
+material = SubResource("ExitHousing")
+
+[sub_resource type="StandardMaterial3D" id="M23"]
+shading_mode = 0
+albedo_texture = ExtResource("T23")
+roughness = 0.94
+
+[sub_resource type="QuadMesh" id="Q32"]
+size = Vector2(0.62, 0.125)
+material = SubResource("M23")
+
+[sub_resource type="BoxMesh" id="F32"]
+size = Vector3(0.655, 0.16, 0.025)
+material = SubResource("Frame")
+
+[sub_resource type="QuadMesh" id="Q33"]
+size = Vector2(0.44, 0.165)
+material = SubResource("M18")
+
+[sub_resource type="BoxMesh" id="F33"]
+size = Vector3(0.475, 0.2, 0.025)
+material = SubResource("ExitHousing")
+
+[node name="CampusWallDetails" type="Node3D"]
+
+[node name="Lobby" type="Node3D" parent="."]
+
+[node name="EastCorridor" type="Node3D" parent="."]
+
+[node name="WestCorridor" type="Node3D" parent="."]
+
+[node name="DutyRoom" type="Node3D" parent="."]
+
+[node name="DoorSigns" type="Node3D" parent="."]
+
+[node name="ExitSigns" type="Node3D" parent="."]
+
+[node name="CollegeIntroduction" type="Node3D" parent="EastCorridor"]
+position = Vector3(16.7, 2.1, -3.915)
+rotation = Vector3(0, 0.0, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="EastCorridor/CollegeIntroduction"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F0")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="EastCorridor/CollegeIntroduction"]
+mesh = SubResource("Q0")
+cast_shadow = 0
+
+[node name="DonorRecognition" type="Node3D" parent="EastCorridor"]
+position = Vector3(24.5, 2.08, -3.915)
+rotation = Vector3(0, 0.0, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="EastCorridor/DonorRecognition"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F1")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="EastCorridor/DonorRecognition"]
+mesh = SubResource("Q1")
+cast_shadow = 0
+
+[node name="AlumniMosaic" type="Node3D" parent="EastCorridor"]
+position = Vector3(37.9, 2.12, -3.915)
+rotation = Vector3(0, 0.0, 0)
+
+[node name="Artwork" type="MeshInstance3D" parent="EastCorridor/AlumniMosaic"]
+mesh = SubResource("Q2")
+cast_shadow = 0
+
+[node name="ResearchAchievements" type="Node3D" parent="EastCorridor"]
+position = Vector3(22.27, 1.95, 5.265)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="EastCorridor/ResearchAchievements"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F3")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="EastCorridor/ResearchAchievements"]
+mesh = SubResource("Q3")
+cast_shadow = 0
+
+[node name="EquipmentAndOrganization" type="Node3D" parent="EastCorridor"]
+position = Vector3(38.46, 1.95, 5.265)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="EastCorridor/EquipmentAndOrganization"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F4")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="EastCorridor/EquipmentAndOrganization"]
+mesh = SubResource("Q4")
+cast_shadow = 0
+
+[node name="ManagementAndHonors" type="Node3D" parent="WestCorridor"]
+position = Vector3(-23.14, 1.95, 5.265)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="WestCorridor/ManagementAndHonors"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F5")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="WestCorridor/ManagementAndHonors"]
+mesh = SubResource("Q5")
+cast_shadow = 0
+
+[node name="HistoricalDevelopment" type="Node3D" parent="WestCorridor"]
+position = Vector3(-39.07, 1.95, 5.265)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="WestCorridor/HistoricalDevelopment"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F6")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="WestCorridor/HistoricalDevelopment"]
+mesh = SubResource("Q6")
+cast_shadow = 0
+
+[node name="CollegeName" type="Node3D" parent="Lobby"]
+position = Vector3(9.582, 3.21, 10.85)
+rotation = Vector3(0, -1.5707963267948966, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="Lobby/CollegeName"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F7")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="Lobby/CollegeName"]
+mesh = SubResource("Q7")
+cast_shadow = 0
+
+[node name="CollegeTV" type="Node3D" parent="Lobby"]
+position = Vector3(9.565, 2.03, 8.3)
+rotation = Vector3(0, -1.5707963267948966, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="Lobby/CollegeTV"]
+position = Vector3(0, 0, -0.051000000000000004)
+mesh = SubResource("F8")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="Lobby/CollegeTV"]
+mesh = SubResource("Q8")
+cast_shadow = 0
+
+[node name="HonorDisplayCase" type="Node3D" parent="Lobby"]
+position = Vector3(9.55, 1.53, 13.15)
+rotation = Vector3(0, -1.5707963267948966, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="Lobby/HonorDisplayCase"]
+position = Vector3(0, 0, -0.041)
+mesh = SubResource("F9")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="Lobby/HonorDisplayCase"]
+mesh = SubResource("Q9")
+cast_shadow = 0
+
+[node name="LobbyLeftBulletins" type="Node3D" parent="Lobby"]
+position = Vector3(-3.9, 1.85, -3.915)
+rotation = Vector3(0, 0.0, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="Lobby/LobbyLeftBulletins"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F10")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="Lobby/LobbyLeftBulletins"]
+mesh = SubResource("Q10")
+cast_shadow = 0
+
+[node name="LobbyRightBulletins" type="Node3D" parent="Lobby"]
+position = Vector3(3.8, 1.85, -3.915)
+rotation = Vector3(0, 0.0, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="Lobby/LobbyRightBulletins"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F11")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="Lobby/LobbyRightBulletins"]
+mesh = SubResource("Q11")
+cast_shadow = 0
+
+[node name="NorthWayfinding" type="Node3D" parent="Lobby"]
+position = Vector3(0, 2.95, -3.915)
+rotation = Vector3(0, 0.0, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="Lobby/NorthWayfinding"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F12")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="Lobby/NorthWayfinding"]
+mesh = SubResource("Q12")
+cast_shadow = 0
+
+[node name="NorthAwards" type="Node3D" parent="Lobby"]
+position = Vector3(7.0, 2.65, -3.915)
+rotation = Vector3(0, 0.0, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="Lobby/NorthAwards"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F13")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="Lobby/NorthAwards"]
+mesh = SubResource("Q13")
+cast_shadow = 0
+
+[node name="DutyRoomPlate" type="Node3D" parent="DutyRoom"]
+position = Vector3(-5.395, 2.0, 5.98)
+rotation = Vector3(0, 1.5707963267948966, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="DutyRoom/DutyRoomPlate"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F14")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="DutyRoom/DutyRoomPlate"]
+mesh = SubResource("Q14")
+cast_shadow = 0
+
+[node name="DutyRoomPolicies" type="Node3D" parent="DutyRoom"]
+position = Vector3(-9.55, 2.2, 5.53)
+rotation = Vector3(0, 0.0, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="DutyRoom/DutyRoomPolicies"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F15")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="DutyRoom/DutyRoomPolicies"]
+mesh = SubResource("Q15")
+cast_shadow = 0
+
+[node name="DutyRoomMonitor" type="Node3D" parent="DutyRoom"]
+position = Vector3(-5.66, 2.3, 9.4)
+rotation = Vector3(0, -1.5707963267948966, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="DutyRoom/DutyRoomMonitor"]
+position = Vector3(0, 0, -0.031)
+mesh = SubResource("F16")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="DutyRoom/DutyRoomMonitor"]
+mesh = SubResource("Q16")
+cast_shadow = 0
+
+[node name="DutyEvacuationPlan" type="Node3D" parent="DutyRoom"]
+position = Vector3(-5.395, 1.45, 5.98)
+rotation = Vector3(0, 1.5707963267948966, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="DutyRoom/DutyEvacuationPlan"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F17")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="DutyRoom/DutyEvacuationPlan"]
+mesh = SubResource("Q17")
+cast_shadow = 0
+
+[node name="WoodDoor_05Plate" type="Node3D" parent="DoorSigns"]
+position = Vector3(45.955045999999996, 2.02, -3.915)
+rotation = Vector3(0, 0.0, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="DoorSigns/WoodDoor_05Plate"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F18")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="DoorSigns/WoodDoor_05Plate"]
+mesh = SubResource("Q18")
+cast_shadow = 0
+
+[node name="WoodDoor_05Exit" type="Node3D" parent="ExitSigns"]
+position = Vector3(45.955045999999996, 0.57, -3.915)
+rotation = Vector3(0, 0.0, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="ExitSigns/WoodDoor_05Exit"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F19")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="ExitSigns/WoodDoor_05Exit"]
+mesh = SubResource("Q19")
+cast_shadow = 0
+
+[node name="WoodDoor_20Plate" type="Node3D" parent="DoorSigns"]
+position = Vector3(28.27018, 2.02, 5.265)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="DoorSigns/WoodDoor_20Plate"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F20")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="DoorSigns/WoodDoor_20Plate"]
+mesh = SubResource("Q20")
+cast_shadow = 0
+
+[node name="WoodDoor_20Exit" type="Node3D" parent="ExitSigns"]
+position = Vector3(28.27018, 0.57, 5.265)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="ExitSigns/WoodDoor_20Exit"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F21")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="ExitSigns/WoodDoor_20Exit"]
+mesh = SubResource("Q21")
+cast_shadow = 0
+
+[node name="WoodDoor_20Plan" type="Node3D" parent="ExitSigns"]
+position = Vector3(28.27018, 1.35, 5.265)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="ExitSigns/WoodDoor_20Plan"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F22")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="ExitSigns/WoodDoor_20Plan"]
+mesh = SubResource("Q22")
+cast_shadow = 0
+
+[node name="WoodDoor_21Plate" type="Node3D" parent="DoorSigns"]
+position = Vector3(31.374143000000004, 2.02, 5.265)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="DoorSigns/WoodDoor_21Plate"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F23")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="DoorSigns/WoodDoor_21Plate"]
+mesh = SubResource("Q23")
+cast_shadow = 0
+
+[node name="WoodDoor_21Exit" type="Node3D" parent="ExitSigns"]
+position = Vector3(31.374143000000004, 0.57, 5.265)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="ExitSigns/WoodDoor_21Exit"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F24")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="ExitSigns/WoodDoor_21Exit"]
+mesh = SubResource("Q24")
+cast_shadow = 0
+
+[node name="WoodDoor_22Plate" type="Node3D" parent="DoorSigns"]
+position = Vector3(43.385133, 2.02, 5.265)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="DoorSigns/WoodDoor_22Plate"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F25")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="DoorSigns/WoodDoor_22Plate"]
+mesh = SubResource("Q25")
+cast_shadow = 0
+
+[node name="WoodDoor_22Exit" type="Node3D" parent="ExitSigns"]
+position = Vector3(43.385133, 0.57, 5.265)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="ExitSigns/WoodDoor_22Exit"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F26")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="ExitSigns/WoodDoor_22Exit"]
+mesh = SubResource("Q26")
+cast_shadow = 0
+
+[node name="WoodDoor_22Plan" type="Node3D" parent="ExitSigns"]
+position = Vector3(43.385133, 1.35, 5.265)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="ExitSigns/WoodDoor_22Plan"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F27")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="ExitSigns/WoodDoor_22Plan"]
+mesh = SubResource("Q27")
+cast_shadow = 0
+
+[node name="WoodDoor_15Exit" type="Node3D" parent="ExitSigns"]
+position = Vector3(-43.424955000000004, 0.57, 5.265)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="ExitSigns/WoodDoor_15Exit"]
+position = Vector3(0, 0, -0.018500000000000003)
+mesh = SubResource("F28")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="ExitSigns/WoodDoor_15Exit"]
+mesh = SubResource("Q28")
+cast_shadow = 0
+
+[node name="WoodDoor_17Exit" type="Node3D" parent="ExitSigns"]
+position = Vector3(-31.309549999999998, 0.57, 5.265)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="ExitSigns/WoodDoor_17Exit"]
+position = Vector3(0, 0, -0.018500000000000003)
+mesh = SubResource("F29")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="ExitSigns/WoodDoor_17Exit"]
+mesh = SubResource("Q29")
+cast_shadow = 0
+
+[node name="WestLowExit" type="Node3D" parent="ExitSigns"]
+position = Vector3(-10.65, 0.56, 5.265)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="ExitSigns/WestLowExit"]
+position = Vector3(0, 0, -0.018500000000000003)
+mesh = SubResource("F30")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="ExitSigns/WestLowExit"]
+mesh = SubResource("Q30")
+cast_shadow = 0
+
+[node name="MainEntranceExit" type="Node3D" parent="ExitSigns"]
+position = Vector3(0.82, 3.6, 16.71)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="ExitSigns/MainEntranceExit"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F31")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="ExitSigns/MainEntranceExit"]
+mesh = SubResource("Q31")
+cast_shadow = 0
+
+[node name="Hanger1" type="MeshInstance3D" parent="ExitSigns/MainEntranceExit"]
+position = Vector3(-0.24, 0.265, -0.012)
+mesh = SubResource("ExitHanger")
+cast_shadow = 0
+
+[node name="Hanger2" type="MeshInstance3D" parent="ExitSigns/MainEntranceExit"]
+position = Vector3(0.24, 0.265, -0.012)
+mesh = SubResource("ExitHanger")
+cast_shadow = 0
+
+[node name="MainEntranceDoorLabel" type="Node3D" parent="ExitSigns"]
+position = Vector3(0.82, 2.65, 16.71)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="ExitSigns/MainEntranceDoorLabel"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F32")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="ExitSigns/MainEntranceDoorLabel"]
+mesh = SubResource("Q32")
+cast_shadow = 0
+
+[node name="LobbyLowExit" type="Node3D" parent="ExitSigns"]
+position = Vector3(9.58, 0.56, 7.0)
+rotation = Vector3(0, -1.5707963267948966, 0)
+
+[node name="Backing" type="MeshInstance3D" parent="ExitSigns/LobbyLowExit"]
+position = Vector3(0, 0, -0.013500000000000002)
+mesh = SubResource("F33")
+cast_shadow = 0
+
+[node name="Artwork" type="MeshInstance3D" parent="ExitSigns/LobbyLowExit"]
+mesh = SubResource("Q33")
+cast_shadow = 0

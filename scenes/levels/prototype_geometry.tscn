@@ -43,6 +43,7 @@
 [ext_resource type="Script" uid="uid://bgspgj0lbvxkp" path="res://scripts/systems/cubicle_row.gd" id="29_jlh6y"]
 [ext_resource type="PackedScene" path="res://scenes/levels/toilet_cubicles_four.tscn" id="29_njoug"]
 [ext_resource type="PackedScene" path="res://scenes/levels/toilet_cubicles_six.tscn" id="30_yi3c7"]
+[ext_resource type="PackedScene" path="res://scenes/objects/hall_led_sign.tscn" id="31_nmk4p"]
 [ext_resource type="PackedScene" uid="uid://bcac15yxe05qa" path="res://assets/models/有盆栽的桌子/纹理.glb" id="31_q12tt"]
 [ext_resource type="PackedScene" uid="uid://dbi0np640ex2v" path="res://scenes/levels/washbasin_row_126.tscn" id="31_uv4pm"]
 [ext_resource type="PackedScene" uid="uid://dkp13urb30ixb" path="res://scenes/levels/washbasin_row_153_bounded.tscn" id="32_uv4pm"]
@@ -60,6 +61,7 @@
 [ext_resource type="PackedScene" uid="uid://dflq6xd1odxfv" path="res://assets/models/灭火毯/灭火毯-纹理-22248.glb" id="47_aq5hi"]
 [ext_resource type="PackedScene" uid="uid://defxv0g2bn0kq" path="res://assets/models/饮水机/饮水机-纹理-49550.glb" id="48_4fq4i"]
 [ext_resource type="PackedScene" uid="uid://dk4v0tcpn10e6" path="res://assets/models/铁柜/铁柜.glb" id="51_x6u17"]
+[ext_resource type="PackedScene" path="res://scenes/levels/east_corridor_lounge.tscn" id="57_w76qs"]
 [ext_resource type="PackedScene" path="res://scenes/levels/computer_lab_furniture.tscn" id="58_rxlhl"]
 [ext_resource type="PackedScene" uid="uid://b0stcwhlbk3xx" path="res://assets/models/computer_lab/lab_desk_game.glb" id="61_3aokd"]
 [ext_resource type="Texture2D" uid="uid://dbske2fsmpgoo" path="res://assets/models/computer_lab/lab_desk_game_0.png" id="62_lua3b"]
@@ -69,6 +71,8 @@
 [ext_resource type="PackedScene" uid="uid://c84082ognax6d" path="res://assets/models/computer_lab/black_chair_game.glb" id="66_80m3m"]
 [ext_resource type="PackedScene" path="res://scenes/objects/lab_desk_collision.tscn" id="71_c53ms"]
 [ext_resource type="PackedScene" uid="uid://btwdakwbx1e7h" path="res://assets/models/实验室桌/20261207145127_1b1d4a08.glb" id="72_3aokd"]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/campus_wall_details.tscn" id="61_xy6yf"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kuqtn"]
 albedo_color = Color(0.8509804, 0.8235294, 0.72156864, 1)
@@ -1581,7 +1585,7 @@ size = Vector3(1.0796397, 4, 0.2)
 size = Vector3(0.2, 4, 11.499773)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5xow2"]
-size = Vector3(0.2, 4, 2.834054)
+size = Vector3(0.2, 4, 11.499773)
 
 [sub_resource type="BoxMesh" id="BoxMesh_u67jx"]
 size = Vector3(0.2, 4, 36.43784)
@@ -30532,6 +30536,7 @@ mesh = SubResource("BoxMesh_klip8")
 [node name="WoodDoor_04_Left" type="Node3D" parent="WoodDoors" unique_id=1571807964]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.437656, 0, -4.2686486)
 script = ExtResource("6_1bx2v")
+locked = true
 metadata/source_threshold = "Doors/WoodDoor_04_Left_Threshold"
 metadata/front_direction = Vector3(0, 0, 1)
 metadata/recess_depth = 0.22
@@ -32915,6 +32920,9 @@ metadata/_godot_ai_physics_v1 = {
 [node name="纹理5" parent="中央大厅" unique_id=434776238 instance=ExtResource("31_q12tt")]
 transform = Transform3D(-1.3363366, 0, 0.008881516, 0, 1.3363662, 0, -0.008881516, 0, -1.3363366, 6.55551, 7.450581e-09, 16.418533)
 
+[node name="HallLEDSign" parent="中央大厅" unique_id=1454932082 instance=ExtResource("31_nmk4p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6356878, 3.35, 5.398198)
+
 [node name="厕所" type="Node3D" parent="." unique_id=302559660]
 
 [node name="ToiletCubicles" parent="厕所" unique_id=1130615273 instance=ExtResource("28_yct0s")]
@@ -33629,6 +33637,8 @@ sync_to_physics = false
 [node name="OfficerCapsule" type="CollisionShape3D" parent="走廊/PoliceCheckpoint/Officer/OfficerBody" unique_id=517262598]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94, 0)
 shape = SubResource("CapsuleShape3D_hgjnp")
+
+[node name="EastCorridorLounge" parent="走廊" unique_id=911905655 instance=ExtResource("57_w76qs")]
 
 [node name="实验室" type="Node3D" parent="." unique_id=1606685932]
 
@@ -44444,3 +44454,5 @@ metadata/_godot_ai_physics_v1 = {
 "source": NodePath("../../Mesh"),
 "version": 1
 }
+
+[node name="CampusWallDetails" parent="." unique_id=1225694533 instance=ExtResource("61_xy6yf")]

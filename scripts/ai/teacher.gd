@@ -101,7 +101,7 @@ func openable_leaf_rids() -> Array[RID]:
 	var result: Array[RID] = []
 	for rid in leaf_owners:
 		var door: Node3D = leaf_owners[rid]
-		if not door.opened or door.moving:
+		if not door.locked and (not door.opened or door.moving):
 			result.append(rid)
 	return result
 
@@ -176,7 +176,7 @@ func open_door_on_path() -> bool:
 		# Identify the actual door leaf occupying this part of the planned route.
 		for hit in get_world_3d().direct_space_state.intersect_shape(navigation_query(cell), 16):
 			var door: Node3D = leaf_owners.get(hit.rid)
-			if door == null or (door.opened and not door.moving):
+			if door == null or door.locked or (door.opened and not door.moving):
 				continue
 			if door.request_open(self):
 				label.text = "助教 · 开门"
