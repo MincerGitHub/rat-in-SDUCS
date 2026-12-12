@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/lounge_white_table.tscn" id="1_table"]
+[ext_resource type="PackedScene" path="res://scenes/objects/lounge_chair_green.tscn" id="2_green"]
+[ext_resource type="PackedScene" path="res://scenes/objects/lounge_chair_brown.tscn" id="3_brown"]
+
+[node name="EastCorridorLounge" type="Node3D"]
+
+[node name="CollegeIntroductionSeating" type="Node3D" parent="."]
+position = Vector3(16.9, 0.002, -2.55)
+
+[node name="WhiteTable" parent="CollegeIntroductionSeating" instance=ExtResource("1_table")]
+
+[node name="BrownChair1" parent="CollegeIntroductionSeating" instance=ExtResource("3_brown")]
+position = Vector3(-1.05, 0, -0.05)
+rotation = Vector3(0, -0.0475831, 0)
+
+[node name="BrownChair2" parent="CollegeIntroductionSeating" instance=ExtResource("3_brown")]
+position = Vector3(0, 0, 1.05)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="GreenChair3" parent="CollegeIntroductionSeating" instance=ExtResource("2_green")]
+position = Vector3(1.05, 0, -0.05)
+rotation = Vector3(0, -3.0940096, 0)
+
+[node name="DonorWallSeating" type="Node3D" parent="."]
+position = Vector3(26.3, 0.002, -2.45)
+
+[node name="WhiteTable" parent="DonorWallSeating" instance=ExtResource("1_table")]
+
+[node name="GreenChair1" parent="DonorWallSeating" instance=ExtResource("2_green")]
+position = Vector3(-1.05, 0, 0)
+rotation = Vector3(0, 0.0000000, 0)
+
+[node name="BrownChair2" parent="DonorWallSeating" instance=ExtResource("3_brown")]
+position = Vector3(0, 0, -1.02)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="GreenChair3" parent="DonorWallSeating" instance=ExtResource("2_green")]
+position = Vector3(0.1, 0, 1.03)
+rotation = Vector3(0, 1.6675804, 0)
+
+[node name="AlumniWestSeating" type="Node3D" parent="."]
+position = Vector3(34.6, 0.002, -2.45)
+
+[node name="WhiteTable" parent="AlumniWestSeating" instance=ExtResource("1_table")]
+
+[node name="GreenChair1" parent="AlumniWestSeating" instance=ExtResource("2_green")]
+position = Vector3(0, 0, -1.02)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="GreenChair2" parent="AlumniWestSeating" instance=ExtResource("2_green")]
+position = Vector3(1.05, 0, -0.05)
+rotation = Vector3(0, -3.0940096, 0)
+
+[node name="BrownChair3" parent="AlumniWestSeating" instance=ExtResource("3_brown")]
+position = Vector3(-0.1, 0, 1.03)
+rotation = Vector3(0, 1.4740123, 0)
+
+[node name="AlumniEastSeating" type="Node3D" parent="."]
+position = Vector3(41.3, 0.002, -2.55)
+
+[node name="WhiteTable" parent="AlumniEastSeating" instance=ExtResource("1_table")]
+
+[node name="BrownChair1" parent="AlumniEastSeating" instance=ExtResource("3_brown")]
+position = Vector3(-1.05, 0, -0.05)
+rotation = Vector3(0, -0.0475831, 0)
+
+[node name="GreenChair2" parent="AlumniEastSeating" instance=ExtResource("2_green")]
+position = Vector3(0, 0, 1.05)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="BrownChair3" parent="AlumniEastSeating" instance=ExtResource("3_brown")]
+position = Vector3(1.05, 0, -0.05)
+rotation = Vector3(0, -3.0940096, 0)

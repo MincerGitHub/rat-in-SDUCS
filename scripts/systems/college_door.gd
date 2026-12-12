@@ -4,6 +4,7 @@ signal navigation_changed(door: Node3D)
 
 const OPEN_ANGLE := PI * 0.49
 const OPEN_SECONDS := 0.45
+@export var locked := false
 var opened := false
 var moving := false
 var animation: Tween
@@ -20,6 +21,8 @@ func toggle() -> void:
 	set_open(not opened)
 
 func request_open(actor: Node3D) -> bool:
+	if locked:
+		return false
 	if Vector2(actor.global_position.x - global_position.x, actor.global_position.z - global_position.z).length() > 2.3:
 		return false
 	if not opened:
@@ -27,6 +30,8 @@ func request_open(actor: Node3D) -> bool:
 	return true
 
 func set_open(value: bool) -> void:
+	if value and locked:
+		return
 	if opened == value:
 		return
 	opened = value

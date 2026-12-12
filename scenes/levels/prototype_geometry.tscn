@@ -59,6 +59,7 @@
 [ext_resource type="PackedScene" uid="uid://dflq6xd1odxfv" path="res://assets/models/灭火毯/灭火毯-纹理-22248.glb" id="47_aq5hi"]
 [ext_resource type="PackedScene" uid="uid://defxv0g2bn0kq" path="res://assets/models/饮水机/饮水机-纹理-49550.glb" id="48_4fq4i"]
 [ext_resource type="PackedScene" uid="uid://dk4v0tcpn10e6" path="res://assets/models/铁柜/铁柜.glb" id="51_x6u17"]
+[ext_resource type="PackedScene" path="res://scenes/levels/east_corridor_lounge.tscn" id="57_w76qs"]
 [ext_resource type="PackedScene" path="res://scenes/levels/computer_lab_furniture.tscn" id="58_rxlhl"]
 [ext_resource type="PackedScene" path="res://scenes/levels/campus_wall_details.tscn" id="61_xy6yf"]
 
@@ -1342,7 +1343,7 @@ size = Vector3(1.0796397, 4, 0.2)
 size = Vector3(0.2, 4, 11.499773)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5xow2"]
-size = Vector3(0.2, 4, 2.834054)
+size = Vector3(0.2, 4, 11.499773)
 
 [sub_resource type="BoxMesh" id="BoxMesh_u67jx"]
 size = Vector3(0.2, 4, 36.43784)
@@ -29702,6 +29703,7 @@ mesh = SubResource("BoxMesh_klip8")
 [node name="WoodDoor_04_Left" type="Node3D" parent="WoodDoors" unique_id=1571807964]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.437656, 0, -4.2686486)
 script = ExtResource("6_1bx2v")
+locked = true
 metadata/source_threshold = "Doors/WoodDoor_04_Left_Threshold"
 metadata/front_direction = Vector3(0, 0, 1)
 metadata/recess_depth = 0.22
@@ -32108,7 +32110,7 @@ metadata/_godot_ai_physics_v1 = {
 transform = Transform3D(-1.3363366, 0, 0.008881516, 0, 1.3363662, 0, -0.008881516, 0, -1.3363366, 6.55551, 7.450581e-09, 16.418533)
 
 [node name="HallLEDSign" parent="中央大厅" unique_id=1454932082 instance=ExtResource("31_nmk4p")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0418, 3.35, 5.398198)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6356878, 3.35, 5.398198)
 
 [node name="厕所" type="Node3D" parent="." unique_id=302559660]
 
@@ -32562,6 +32564,8 @@ transform = Transform3D(-0.004745867, 0, -0.99998873, 0, 1, 0, 0.99998873, 0, -0
 
 [node name="铁柜3" parent="走廊" unique_id=1277688523 instance=ExtResource("51_x6u17")]
 transform = Transform3D(-0.004745867, 0, -0.99998873, 0, 1, 0, 0.99998873, 0, -0.004745867, -52.325798, -1.1175871e-07, 21.453733)
+
+[node name="EastCorridorLounge" parent="走廊" unique_id=911905655 instance=ExtResource("57_w76qs")]
 
 [node name="实验室" type="Node3D" parent="." unique_id=1606685932]
 

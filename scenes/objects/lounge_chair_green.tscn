@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/绿色椅子/a36cc91e-9164-45fe-8c53-e6d168df7bf4.glb" id="1_visual"]
+
+[sub_resource type="CylinderShape3D" id="LowerBody"]
+radius = 0.29
+height = 0.39
+
+[sub_resource type="BoxShape3D" id="Back"]
+size = Vector3(0.11, 0.39, 0.57)
+
+[sub_resource type="BoxShape3D" id="Arm"]
+size = Vector3(0.48, 0.22, 0.075)
+
+[node name="LoungeChair" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Visual" parent="." instance=ExtResource("1_visual")]
+position = Vector3(0, 0.39922, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="LowerBody" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.195, 0)
+shape = SubResource("LowerBody")
+
+[node name="Back" type="CollisionShape3D" parent="."]
+position = Vector3(-0.24, 0.585, 0)
+shape = SubResource("Back")
+
+[node name="LeftArm" type="CollisionShape3D" parent="."]
+position = Vector3(0.02, 0.48, -0.27)
+shape = SubResource("Arm")
+
+[node name="RightArm" type="CollisionShape3D" parent="."]
+position = Vector3(0.02, 0.48, 0.27)
+shape = SubResource("Arm")

@@ -13,3 +13,13 @@ Godot --headless --path . --script res://tests/run_cat_wall_collision.gd --quit-
 ```
 
 检查逐帧用可视 Body 和 Head 的包围盒对照实际墙体碰撞，覆盖直顶墙、转身、斜向挤角、反向离开、跳跃撞墙、门洞和桌下躲藏。
+
+## 大厅电视墙碰撞同步
+
+大厅东墙 Walls/@MeshInstance3D@369 的可视长度为 11.499773 米，原有 BoxShape3D_5xow2 仅长 2.834054 米，导致电视下方与展示柜一侧没有墙碰撞。现将该碰撞尺寸对齐到同一 BoxMesh 的 (0.2, 4, 11.499773)，沿用原位置、厚度与高度，既有门洞不受影响。
+
+tests/lobby_wall_collision.gd 覆盖整面墙7个位置的射线、4处真实按键顶墙、背面靠墙、冲刺跳跃、斜向转身、助教导航及沿墙行走，共17项。Godot AI 同位置实测，修复前猫从大厅侧走到 x=10.608（已过墙），修复后停在 x=9.116（头部被墙阻挡）。
+
+```powershell
+Godot --headless --path . --script res://tests/lobby_wall_collision.gd --quit-after 16000
+```
