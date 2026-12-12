@@ -59,7 +59,16 @@ func run() -> void:
 			var art: MeshInstance3D = feature.get_node("Artwork")
 			complete = complete and art.mesh != null and art.mesh.material != null and art.mesh.material.albedo_texture != null
 			above_floor = above_floor and feature.global_position.y - art.mesh.size.y*0.5 > 0.2
-	check(details.get_child_count() == 6 and feature_count == 52,"six regions contain 52 wall features")
+	check(details.get_child_count() == 6 and feature_count == 34,"six regions contain 34 wall features including photographed escape indicators")
+	var signs_preserved := details.get_node("DoorSigns").get_child_count() == 4
+	for plate in details.get_node("DoorSigns").get_children():
+		signs_preserved = signs_preserved and plate.global_position.x > 0
+	var photographed_west_exits := ["WoodDoor_15Exit", "WoodDoor_17Exit", "WestLowExit"]
+	for indicator in details.get_node("ExitSigns").get_children():
+		signs_preserved = signs_preserved and (indicator.global_position.x >= 0 or str(indicator.name) in photographed_west_exits)
+	for indicator_name in photographed_west_exits:
+		signs_preserved = signs_preserved and details.has_node("ExitSigns/" + indicator_name)
+	check(signs_preserved, "west room plates stay handed off while photographed escape indicators are restored")
 	check(complete,"all artwork meshes and textures resolve")
 	check(above_floor,"all artwork stays above floor and traversal space")
 	check(details.find_children("*","CollisionObject3D",true,false).is_empty(),"wall details introduce no new collision bodies")

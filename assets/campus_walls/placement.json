@@ -252,118 +252,6 @@
     "yaw": 90
   },
   {
-    "node": "DoorSigns/WoodDoor_00Plate",
-    "texture": "room_0",
-    "position": [
-      -43.52009,
-      2.02,
-      -3.915
-    ],
-    "size": [
-      0.48,
-      0.24
-    ],
-    "yaw": 0
-  },
-  {
-    "node": "ExitSigns/WoodDoor_00Exit",
-    "texture": "exit_directions",
-    "position": [
-      -43.52009,
-      0.57,
-      -3.915
-    ],
-    "size": [
-      0.44,
-      0.165
-    ],
-    "yaw": 0
-  },
-  {
-    "node": "ExitSigns/WoodDoor_00Plan",
-    "texture": "evacuation_plan",
-    "position": [
-      -43.52009,
-      1.35,
-      -3.915
-    ],
-    "size": [
-      0.27,
-      0.43
-    ],
-    "yaw": 0
-  },
-  {
-    "node": "DoorSigns/WoodDoor_02Plate",
-    "texture": "room_1",
-    "position": [
-      -11.265855,
-      2.02,
-      -3.915
-    ],
-    "size": [
-      0.48,
-      0.24
-    ],
-    "yaw": 0
-  },
-  {
-    "node": "ExitSigns/WoodDoor_02Exit",
-    "texture": "exit_directions",
-    "position": [
-      -11.265855,
-      0.57,
-      -3.915
-    ],
-    "size": [
-      0.44,
-      0.165
-    ],
-    "yaw": 0
-  },
-  {
-    "node": "DoorSigns/WoodDoor_03Plate",
-    "texture": "room_2",
-    "position": [
-      12.621171,
-      2.02,
-      -3.915
-    ],
-    "size": [
-      0.48,
-      0.24
-    ],
-    "yaw": 0
-  },
-  {
-    "node": "ExitSigns/WoodDoor_03Exit",
-    "texture": "exit_directions",
-    "position": [
-      12.621171,
-      0.57,
-      -3.915
-    ],
-    "size": [
-      0.44,
-      0.165
-    ],
-    "yaw": 0
-  },
-  {
-    "node": "ExitSigns/WoodDoor_03Plan",
-    "texture": "evacuation_plan",
-    "position": [
-      12.621171,
-      1.35,
-      -3.915
-    ],
-    "size": [
-      0.27,
-      0.43
-    ],
-    "yaw": 0
-  },
-  {
     "node": "DoorSigns/WoodDoor_05Plate",
     "texture": "room_3",
     "position": [
@@ -390,174 +278,6 @@
       0.165
     ],
     "yaw": 0
-  },
-  {
-    "node": "DoorSigns/WoodDoor_15Plate",
-    "texture": "room_4",
-    "position": [
-      -46.224955,
-      2.02,
-      5.265
-    ],
-    "size": [
-      0.48,
-      0.24
-    ],
-    "yaw": 180
-  },
-  {
-    "node": "ExitSigns/WoodDoor_15Exit",
-    "texture": "exit_directions",
-    "position": [
-      -46.224955,
-      0.57,
-      5.265
-    ],
-    "size": [
-      0.44,
-      0.165
-    ],
-    "yaw": 180
-  },
-  {
-    "node": "ExitSigns/WoodDoor_15Plan",
-    "texture": "evacuation_plan",
-    "position": [
-      -46.224955,
-      1.35,
-      5.265
-    ],
-    "size": [
-      0.27,
-      0.43
-    ],
-    "yaw": 180
-  },
-  {
-    "node": "DoorSigns/WoodDoor_16Plate",
-    "texture": "room_5",
-    "position": [
-      -34.07901,
-      2.02,
-      5.265
-    ],
-    "size": [
-      0.48,
-      0.24
-    ],
-    "yaw": 180
-  },
-  {
-    "node": "ExitSigns/WoodDoor_16Exit",
-    "texture": "exit_directions",
-    "position": [
-      -34.07901,
-      0.57,
-      5.265
-    ],
-    "size": [
-      0.44,
-      0.165
-    ],
-    "yaw": 180
-  },
-  {
-    "node": "DoorSigns/WoodDoor_17Plate",
-    "texture": "room_6",
-    "position": [
-      -30.975044999999998,
-      2.02,
-      5.265
-    ],
-    "size": [
-      0.48,
-      0.24
-    ],
-    "yaw": 180
-  },
-  {
-    "node": "ExitSigns/WoodDoor_17Exit",
-    "texture": "exit_directions",
-    "position": [
-      -30.975044999999998,
-      0.57,
-      5.265
-    ],
-    "size": [
-      0.44,
-      0.165
-    ],
-    "yaw": 180
-  },
-  {
-    "node": "DoorSigns/WoodDoor_18Plate",
-    "texture": "room_7",
-    "position": [
-      -17.47955,
-      2.02,
-      5.265
-    ],
-    "size": [
-      0.48,
-      0.24
-    ],
-    "yaw": 180
-  },
-  {
-    "node": "ExitSigns/WoodDoor_18Exit",
-    "texture": "exit_directions",
-    "position": [
-      -17.47955,
-      0.57,
-      5.265
-    ],
-    "size": [
-      0.44,
-      0.165
-    ],
-    "yaw": 180
-  },
-  {
-    "node": "ExitSigns/WoodDoor_18Plan",
-    "texture": "evacuation_plan",
-    "position": [
-      -17.47955,
-      1.35,
-      5.265
-    ],
-    "size": [
-      0.27,
-      0.43
-    ],
-    "yaw": 180
-  },
-  {
-    "node": "DoorSigns/WoodDoor_19Plate",
-    "texture": "room_8",
-    "position": [
-      14.09991,
-      2.02,
-      5.265
-    ],
-    "size": [
-      0.48,
-      0.24
-    ],
-    "yaw": 180
-  },
-  {
-    "node": "ExitSigns/WoodDoor_19Exit",
-    "texture": "exit_directions",
-    "position": [
-      14.09991,
-      0.57,
-      5.265
-    ],
-    "size": [
-      0.44,
-      0.165
-    ],
-    "yaw": 180
   },
   {
     "node": "DoorSigns/WoodDoor_20Plate",
@@ -672,11 +392,53 @@
     "yaw": 180
   },
   {
+    "node": "ExitSigns/WoodDoor_15Exit",
+    "texture": "exit_directions",
+    "position": [
+      -43.424955000000004,
+      0.57,
+      5.265
+    ],
+    "size": [
+      0.44,
+      0.165
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "ExitSigns/WoodDoor_17Exit",
+    "texture": "exit_directions",
+    "position": [
+      -31.309549999999998,
+      0.57,
+      5.265
+    ],
+    "size": [
+      0.44,
+      0.165
+    ],
+    "yaw": 180
+  },
+  {
+    "node": "ExitSigns/WestLowExit",
+    "texture": "exit_directions",
+    "position": [
+      -10.65,
+      0.56,
+      5.265
+    ],
+    "size": [
+      0.44,
+      0.165
+    ],
+    "yaw": 180
+  },
+  {
     "node": "ExitSigns/MainEntranceExit",
     "texture": "exit_overdoor",
     "position": [
       0.82,
-      3.83,
+      3.6,
       16.71
     ],
     "size": [
@@ -712,19 +474,5 @@
       0.165
     ],
     "yaw": -90
-  },
-  {
-    "node": "ExitSigns/WestLowExit",
-    "texture": "exit_directions",
-    "position": [
-      -10.93,
-      0.56,
-      5.265
-    ],
-    "size": [
-      0.44,
-      0.165
-    ],
-    "yaw": 180
   }
 ]

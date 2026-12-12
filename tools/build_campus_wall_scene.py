@@ -2,6 +2,7 @@
 from pathlib import Path
 import json, math, re
 from PIL import Image,ImageDraw,ImageFont
+import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'assets/campus_walls'
 def make_plate(key,number,title):
@@ -14,6 +15,16 @@ def make_plate(key,number,title):
  d.text((35,149),title,font=ImageFont.truetype(font,44),fill=(35,35,31))
  d.text((35,235),number+'   Computer Science',font=ImageFont.truetype(font,27),fill=(75,75,67))
  im.save(OUT/(key+'.png'),optimize=True)
+def make_exit_emission_masks():
+ # Only the lit pictogram and arrows emit; the metal housing stays dark.
+ for key in ('exit_directions','exit_overdoor'):
+  rgb=np.asarray(Image.open(OUT/(key+'.png')).convert('RGB')).astype(float)
+  r,g,b=rgb[:,:,0],rgb[:,:,1],rgb[:,:,2]
+  lit=((g>r*1.08)&(g>100))|((g>225)&(r>180)&(b>180))
+  mask=np.zeros_like(rgb)
+  mask[lit]=rgb[lit]
+  Image.fromarray(mask.astype('uint8')).save(OUT/(key+'_emission.png'),optimize=True)
+
 materials={};resources=[];subresources=[];nodes=[];manifest=[]
 def material(key,emissive=False,alpha=False):
  cache=(key,emissive,alpha)
@@ -21,7 +32,10 @@ def material(key,emissive=False,alpha=False):
  i=len(materials);mid='M'+str(i);tid='T'+str(i)
  resources.append('[ext_resource type="Texture2D" path="res://assets/campus_walls/'+key+'.png" id="'+tid+'"]')
  props='shading_mode = 0\nalbedo_texture = ExtResource("'+tid+'")\nroughness = 0.94\n'
- if emissive:props+='emission_enabled = true\nemission_texture = ExtResource("'+tid+'")\nemission = Color(0.25, 0.55, 0.35, 1)\nemission_energy_multiplier = 0.25\n'
+ if emissive:
+  eid='E'+str(i)
+  resources.append('[ext_resource type="Texture2D" path="res://assets/campus_walls/'+key+'_emission.png" id="'+eid+'"]')
+  props+='emission_enabled = true\nemission_texture = ExtResource("'+eid+'")\nemission = Color(1, 1, 1, 1)\nemission_energy_multiplier = 1.25\n'
  if alpha:props+='transparency = 1\n'
  subresources.append('[sub_resource type="StandardMaterial3D" id="'+mid+'"]\n'+props)
  materials[cache]=mid;return mid
@@ -30,11 +44,13 @@ def add(name,key,pos,size,yaw=0,group='EastCorridor',emissive=False,alpha=False,
  subresources.append(f'[sub_resource type="QuadMesh" id="{mesh}"]\nsize = Vector2({size[0]}, {size[1]})\nmaterial = SubResource("{mid}")\n')
  nodes.append(f'[node name="{name}" type="Node3D" parent="{group}"]\nposition = Vector3({pos[0]}, {pos[1]}, {pos[2]})\nrotation = Vector3(0, {rot}, 0)\n')
  if not alpha:
-  subresources.append(f'[sub_resource type="BoxMesh" id="{frame}"]\nsize = Vector3({size[0]+.035}, {size[1]+.035}, {depth})\nmaterial = SubResource("Frame")\n')
+  subresources.append(f'[sub_resource type="BoxMesh" id="{frame}"]\nsize = Vector3({size[0]+.035}, {size[1]+.035}, {depth})\nmaterial = SubResource("{'ExitHousing' if emissive else 'Frame'}")\n')
   nodes.append(f'[node name="Backing" type="MeshInstance3D" parent="{group}/{name}"]\nposition = Vector3(0, 0, {-depth/2-.001})\nmesh = SubResource("{frame}")\ncast_shadow = 0\n')
  nodes.append(f'[node name="Artwork" type="MeshInstance3D" parent="{group}/{name}"]\nmesh = SubResource("{mesh}")\ncast_shadow = 0\n')
  manifest.append(dict(node=group+'/'+name,texture=key,position=pos,size=size,yaw=yaw))
 def main():
+ make_exit_emission_masks()
+ subresources.append('[sub_resource type="StandardMaterial3D" id="ExitHousing"]\nalbedo_color = Color(0.34, 0.36, 0.33, 1)\nmetallic = 0.55\nroughness = 0.48\n')
  subresources.append('[sub_resource type="StandardMaterial3D" id="Frame"]\nalbedo_color = Color(0.62, 0.63, 0.60, 1)\nmetallic = 0.15\nroughness = 0.75\n')
  add('CollegeIntroduction','east_introduction',(16.7,2.10,-3.915),(7.0,2.43))
  add('DonorRecognition','east_donors',(24.5,2.08,-3.915),(7.3,2.14))
@@ -56,7 +72,7 @@ def main():
  add('DutyRoomMonitor','east_wall_display',(-5.66,2.3,9.4),(.75,.43),-90,'DutyRoom',depth=.06)
  add('DutyEvacuationPlan','evacuation_plan',(-5.395,1.45,5.98),(.34,.54),90,'DutyRoom')
  # Shared green signs and door labels follow each wooden doorway's orientation.
- text=(ROOT/'scenes/levels/prototype_geometry.tscn').read_text(encoding='utf-8')
+ text=(ROOT/'scenes/levels/prototype_geometry.tscn').read_text(encoding='utf-8',newline='\n')
  doors={}
  for m in re.finditer(r'^\[node name="([^"]+)" type="Node3D" parent="WoodDoors"[^\n]*\n(.*?)(?=^\[|\Z)',text,re.M|re.S):
   t=re.search(r'transform = Transform3D\((.*?)\)',m.group(2))
@@ -67,22 +83,34 @@ def main():
  for index,(name,(number,title)) in enumerate(targets.items()):
   if name not in doors:continue
   transform=doors[name];x,y,z=transform[-3:];south=z>0;sgn=-1 if south else 1;yaw=180 if south else 0
+  # West-wing lab signs are being rebuilt by the teammate; keep east signs only.
+  if x < 0 or name in {'WoodDoor_03', 'WoodDoor_19'}:continue
   zface=5.265 if south else -3.915;xp=x+sgn*1.15
   plate='room_'+str(index);make_plate(plate,number,title)
   add(name+'Plate',plate,(xp,2.02,zface),(.48,.24),yaw,'DoorSigns')
   add(name+'Exit','exit_directions',(xp,.57,zface),(.44,.165),yaw,'ExitSigns',emissive=True)
   if index in [0,2,4,7,9,11]:
    add(name+'Plan','evacuation_plan',(xp,1.35,zface),(.27,.43),yaw,'ExitSigns')
+ # Restore only the two photographed west-wing indicators; plates remain handed off.
+ # Facing the south wall: room 104 has its sign on the left, room 110 on the right.
+ for name,offset in [('WoodDoor_15',1.65),('WoodDoor_17',-1.484505)]:
+  if name in doors:
+   x=doors[name][-3]
+   add(name+'Exit','exit_directions',(x+offset,.57,5.265),(.44,.165),180,'ExitSigns',emissive=True,depth=.035)
+ add('WestLowExit','exit_directions',(-10.65,.56,5.265),(.44,.165),180,'ExitSigns',emissive=True,depth=.035)
  # Entrance sign hangs above existing glass; do not texture over the glass itself.
- add('MainEntranceExit','exit_overdoor',(.82,3.83,16.71),(.65,.30),180,'ExitSigns',emissive=True)
+ add('MainEntranceExit','exit_overdoor',(.82,3.60,16.71),(.65,.30),180,'ExitSigns',emissive=True)
+ # Two slim metal hangers run from the sign's top edge to the existing ceiling.
+ subresources.append('[sub_resource type="BoxMesh" id="ExitHanger"]\nsize = Vector3(0.009, 0.23, 0.009)\nmaterial = SubResource("ExitHousing")\n')
+ for index,x in enumerate([-.24,.24]):
+  nodes.append(f'[node name="Hanger{index+1}" type="MeshInstance3D" parent="ExitSigns/MainEntranceExit"]\nposition = Vector3({x}, 0.265, -0.012)\nmesh = SubResource("ExitHanger")\ncast_shadow = 0\n')
  add('MainEntranceDoorLabel','fire_door_label',(.82,2.65,16.71),(.62,.125),180,'ExitSigns')
  add('LobbyLowExit','exit_directions',(9.58,.56,7.0),(.44,.165),-90,'ExitSigns',emissive=True)
- add('WestLowExit','exit_directions',(-10.93,.56,5.265),(.44,.165),180,'ExitSigns',emissive=True)
  groups=['Lobby','EastCorridor','WestCorridor','DutyRoom','DoorSigns','ExitSigns']
  header='[gd_scene format=3]\n\n'+'\n'.join(resources)+'\n\n'+'\n'.join(subresources)
  header+='\n[node name="CampusWallDetails" type="Node3D"]\n\n'
  header+='\n'.join(f'[node name="{g}" type="Node3D" parent="."]\n' for g in groups)+'\n'
- (ROOT/'scenes/levels/campus_wall_details.tscn').write_text(header+'\n'.join(nodes),encoding='utf-8')
- (OUT/'placement.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+ (ROOT/'scenes/levels/campus_wall_details.tscn').write_text(header+'\n'.join(nodes),encoding='utf-8',newline='\n')
+ (OUT/'placement.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
  print('Placed',len(manifest),'wall features')
 if __name__=='__main__':main()
